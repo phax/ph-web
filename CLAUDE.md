@@ -42,6 +42,8 @@ mvn test -pl ph-network -Dtest=com.helger.network.port.NetworkPortHelperTest
 - **ph-jsch** — SSH/SCP/SFTP via JSch fork (mwiede/jsch)
 - **ph-web-bom** — Bill of Materials with all ph-web artifacts; to be imported by consumers instead of `ph-web-parent-pom`
 
+The library version is available at runtime via `com.helger.web.CWebVersion.BUILD_VERSION` (and `BUILD_TIMESTAMP`) in the `ph-web` module. It is read via `BuildVersionInfo.readFromClassPath` (ph-commons) from `ph-web/src/main/resources/ph-web-version.properties`, which Maven filters (`${project.version}`, `${maven.build.timestamp}`); `ph-web/pom.xml` filters `*.properties` resources only, so do not add `.properties` files there containing `${...}` that must stay literal.
+
 ## Code Conventions
 
 - **Package root:** `com.helger.<module-name>` (e.g., `com.helger.network`, `com.helger.httpclient`)

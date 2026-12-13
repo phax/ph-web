@@ -67,6 +67,10 @@ Note: prior to v9.3.0 the Maven groupId was `com.helger`.
 
 # News and noteworthy
 
+v11.5.3 - work in progress
+* Requires at least ph-commons 12.9.2
+* Added the new class `CWebVersion` in `ph-web` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-web-version.properties`
+
 v11.5.2 - 2026-11-27
 * Documented that the non-proxy hosts (`http.proxy.nonProxyHosts`) are compared exactly and do not support wildcards like `192.168.*`
 * Added `UnifiedResponse.setLastModified (OffsetDateTime)`, which is unambiguous during a daylight saving time change

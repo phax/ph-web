@@ -68,7 +68,7 @@ public class XServletHandlerTRACE implements IXServletHandler
       if (!SensitiveHeaderHelper.isSensitiveHeader (sHeaderName))
         aSB.append (sHeaderName)
            .append (": ")
-           .append (HttpHeaderMap.getUnifiedValue (sHeaderValue, true))
+           .append (HttpHeaderMap.getUnifiedValue (sHeaderValue))
            .append (CHttp.EOL);
     });
 

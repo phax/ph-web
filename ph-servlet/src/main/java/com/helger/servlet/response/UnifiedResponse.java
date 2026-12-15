@@ -195,6 +195,7 @@ public class UnifiedResponse
    * @param aHttpRequest
    *        The main HTTP request
    */
+  @SuppressWarnings ("removal")
   public UnifiedResponse (@NonNull final EHttpVersion eHttpVersion,
                           @NonNull final EHttpMethod eHttpMethod,
                           @NonNull final HttpServletRequest aHttpRequest)
@@ -1104,7 +1105,10 @@ public class UnifiedResponse
    *         <code>false</code> if not.
    * @see UnifiedResponseDefaultSettings#isHttpHeaderValuesQuoteIfNecessary()
    * @since 9.1.4
+   * @deprecated Quoting the whole HTTP header value creates invalid values for most structured
+   *             headers (see ph-commons issue #71). Only parameter values may be quoted.
    */
+  @Deprecated (forRemoval = true, since = "11.5.3")
   public final boolean isHttpHeaderValuesQuoteIfNecessary ()
   {
     return m_bHttpHeaderValuesQuoteIfNecessary;
@@ -1119,8 +1123,11 @@ public class UnifiedResponse
    * @return this for chaining
    * @see #setHttpHeaderValuesUnified(boolean)
    * @since 9.1.4
+   * @deprecated Quoting the whole HTTP header value creates invalid values for most structured
+   *             headers (see ph-commons issue #71). Only parameter values may be quoted.
    */
   @NonNull
+  @Deprecated (forRemoval = true, since = "11.5.3")
   public final UnifiedResponse setHttpHeaderValuesQuoteIfNecessary (final boolean bHttpHeaderValuesQuoteIfNecessary)
   {
     m_bHttpHeaderValuesQuoteIfNecessary = bHttpHeaderValuesQuoteIfNecessary;
@@ -1512,6 +1519,7 @@ public class UnifiedResponse
         }
   }
 
+  @SuppressWarnings ("removal")
   public final void applyToResponse (@NonNull final HttpServletResponse aHttpResponse) throws IOException
   {
     ValueEnforcer.notNull (aHttpResponse, "HttpResponse");

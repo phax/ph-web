@@ -50,7 +50,13 @@ public final class UnifiedResponseDefaultSettings
 {
   /** By default HTTP header value unification is enabled */
   public static final boolean DEFAULT_HTTP_HEADER_VALUES_UNIFIED = true;
-  /** By default HTTP header value quoting is disabled */
+  /**
+   * By default HTTP header value quoting is disabled
+   *
+   * @deprecated Quoting the whole HTTP header value creates invalid values for most structured
+   *             headers (see ph-commons issue #71). Only parameter values may be quoted.
+   */
+  @Deprecated (forRemoval = true, since = "11.5.3")
   public static final boolean DEFAULT_HTTP_HEADER_VALUES_QUOTE_IF_NECESSARY = false;
 
   private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
@@ -337,7 +343,10 @@ public final class UnifiedResponseDefaultSettings
    *         <code>false</code> if not.
    * @see #DEFAULT_HTTP_HEADER_VALUES_QUOTE_IF_NECESSARY
    * @since 9.1.4
+   * @deprecated Quoting the whole HTTP header value creates invalid values for most structured
+   *             headers (see ph-commons issue #71). Only parameter values may be quoted.
    */
+  @Deprecated (forRemoval = true, since = "11.5.3")
   public static boolean isHttpHeaderValuesQuoteIfNecessary ()
   {
     return RW_LOCK.readLockedBoolean (() -> s_bHttpHeaderValuesQuoteIfNecessary);
@@ -351,7 +360,10 @@ public final class UnifiedResponseDefaultSettings
    *        <code>true</code> to enable it, <code>false</code> to disable it.
    * @see #setHttpHeaderValuesUnified(boolean)
    * @since 9.1.4
+   * @deprecated Quoting the whole HTTP header value creates invalid values for most structured
+   *             headers (see ph-commons issue #71). Only parameter values may be quoted.
    */
+  @Deprecated (forRemoval = true, since = "11.5.3")
   public static void setHttpHeaderValuesQuoteIfNecessary (final boolean bHttpHeaderValuesQuoteIfNecessary)
   {
     RW_LOCK.writeLocked (() -> s_bHttpHeaderValuesQuoteIfNecessary = bHttpHeaderValuesQuoteIfNecessary);

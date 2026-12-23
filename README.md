@@ -72,6 +72,7 @@ v11.5.3 - work in progress
 * Added the new class `CWebVersion` in `ph-web` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-web-version.properties`
 * The HTTP `TRACE` handler no longer wraps echoed header values in double quotes (see [ph-commons#71](https://github.com/phax/ph-commons/issues/71))
 * Deprecated the quoting of whole HTTP header values for removal: `UnifiedResponseDefaultSettings.DEFAULT_HTTP_HEADER_VALUES_QUOTE_IF_NECESSARY`, `UnifiedResponseDefaultSettings.isHttpHeaderValuesQuoteIfNecessary`/`setHttpHeaderValuesQuoteIfNecessary` and `UnifiedResponse.isHttpHeaderValuesQuoteIfNecessary`/`setHttpHeaderValuesQuoteIfNecessary`. The default was already `false` (see [ph-commons#71](https://github.com/phax/ph-commons/issues/71))
+* Added the new `HttpClientSettings` property `cookieManagementEnabled` (configuration key `http.cookies.enabled`) to disable the cookie handling of the HTTP client. The default stays `true` (see [phoss-ap#160](https://github.com/phax/phoss-ap/issues/160))
 
 v11.5.2 - 2026-11-27
 * Documented that the non-proxy hosts (`http.proxy.nonProxyHosts`) are compared exactly and do not support wildcards like `192.168.*`

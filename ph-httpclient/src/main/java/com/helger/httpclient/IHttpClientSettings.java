@@ -226,4 +226,11 @@ public interface IHttpClientSettings
    * @since 11.5.0
    */
   boolean isEvictExpiredConnections ();
+
+  /**
+   * @return <code>true</code> if cookies received in HTTP responses are stored and sent back on
+   *         subsequent requests, <code>false</code> if cookies are ignored.
+   * @since 11.5.3
+   */
+  boolean isCookieManagementEnabled ();
 }

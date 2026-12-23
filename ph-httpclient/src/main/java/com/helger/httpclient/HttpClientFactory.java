@@ -985,8 +985,16 @@ public class HttpClientFactory implements IHttpClientProvider
                                              .setRoutePlanner (aRoutePlanner)
                                              .setConnectionReuseStrategy (aConnectionReuseStrategy);
 
-    // Add cookies
-    ret.addRequestInterceptorLast (new RequestAddCookies ());
+    if (m_aSettings.isCookieManagementEnabled ())
+    {
+      // Add cookies
+      ret.addRequestInterceptorLast (new RequestAddCookies ());
+    }
+    else
+    {
+      // Neither store received cookies nor send any
+      ret.disableCookieManagement ();
+    }
 
     // Set retry handler (if needed)
     if (m_aSettings.isDisableAutomaticRetries ())
@@ -1042,8 +1050,16 @@ public class HttpClientFactory implements IHttpClientProvider
             .setRoutePlanner (aRoutePlanner)
             .setConnectionReuseStrategy (aConnectionReuseStrategy);
 
-    // Add cookies
-    aBuilder.addRequestInterceptorLast (new RequestAddCookies ());
+    if (m_aSettings.isCookieManagementEnabled ())
+    {
+      // Add cookies
+      aBuilder.addRequestInterceptorLast (new RequestAddCookies ());
+    }
+    else
+    {
+      // Neither store received cookies nor send any
+      aBuilder.disableCookieManagement ();
+    }
 
     // Set retry handler (if needed)
     if (m_aSettings.isDisableAutomaticRetries ())

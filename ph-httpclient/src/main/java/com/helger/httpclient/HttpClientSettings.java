@@ -78,6 +78,12 @@ public class HttpClientSettings implements IHttpClientSettings, ICloneable <Http
   @Deprecated (forRemoval = true, since = "11.4.0")
   public static final boolean DEFAULT_REVOCATION_CHECK_SOFT_FAIL = false;
   public static final boolean DEFAULT_EVICT_EXPIRED_CONNECTIONS = false;
+  /**
+   * Cookie management is enabled by default for backwards compatibility.
+   *
+   * @since 11.5.3
+   */
+  public static final boolean DEFAULT_COOKIE_MANAGEMENT_ENABLED = true;
 
   private final boolean m_bUseSystemProperties = DEFAULT_USE_SYSTEM_PROPERTIES;
   private boolean m_bUseDNSClientCache = DEFAULT_USE_DNS_CACHE;
@@ -111,6 +117,7 @@ public class HttpClientSettings implements IHttpClientSettings, ICloneable <Http
   private Duration m_aValidateAfterInactivity;
   private Duration m_aEvictIdleConnectionsAfter;
   private boolean m_bEvictExpiredConnections = DEFAULT_EVICT_EXPIRED_CONNECTIONS;
+  private boolean m_bCookieManagementEnabled = DEFAULT_COOKIE_MANAGEMENT_ENABLED;
 
   /**
    * Default constructor.
@@ -163,6 +170,7 @@ public class HttpClientSettings implements IHttpClientSettings, ICloneable <Http
     setValidateAfterInactivity (aSource.getValidateAfterInactivity ());
     setEvictIdleConnectionsAfter (aSource.getEvictIdleConnectionsAfter ());
     setEvictExpiredConnections (aSource.isEvictExpiredConnections ());
+    setCookieManagementEnabled (aSource.isCookieManagementEnabled ());
     return this;
   }
 
@@ -670,6 +678,30 @@ public class HttpClientSettings implements IHttpClientSettings, ICloneable <Http
     return this;
   }
 
+  public final boolean isCookieManagementEnabled ()
+  {
+    return m_bCookieManagementEnabled;
+  }
+
+  /**
+   * Enable or disable the cookie management. If enabled, cookies received in HTTP responses are
+   * stored for the lifetime of the HTTP client and sent back on subsequent requests. If disabled,
+   * received cookies are ignored and no cookies are sent. Disabling it is recommended for clients
+   * talking to stateless services, because a long living HTTP client would otherwise keep sending
+   * outdated cookies.
+   *
+   * @param bCookieManagementEnabled
+   *        <code>true</code> to enable cookie management, <code>false</code> to disable it.
+   * @return this for chaining
+   * @since 11.5.3
+   */
+  @NonNull
+  public final HttpClientSettings setCookieManagementEnabled (final boolean bCookieManagementEnabled)
+  {
+    m_bCookieManagementEnabled = bCookieManagementEnabled;
+    return this;
+  }
+
   @NonNull
   @ReturnsMutableCopy
   public HttpClientSettings getClone ()
@@ -704,6 +736,7 @@ public class HttpClientSettings implements IHttpClientSettings, ICloneable <Http
                                        .append ("ValidateAfterInactivity", m_aValidateAfterInactivity)
                                        .append ("EvictIdleConnectionsAfter", m_aEvictIdleConnectionsAfter)
                                        .append ("EvictExpiredConnections", m_bEvictExpiredConnections)
+                                       .append ("CookieManagementEnabled", m_bCookieManagementEnabled)
                                        .getToString ();
   }
 }

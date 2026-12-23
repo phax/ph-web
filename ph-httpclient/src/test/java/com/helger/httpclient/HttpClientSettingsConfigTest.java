@@ -17,6 +17,7 @@
 package com.helger.httpclient;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -341,5 +342,27 @@ public final class HttpClientSettingsConfigTest
     assertNull (aHCS.getHostnameVerifier ());
     // Difference
     assertNull (aHCS.getSSLContext ());
+  }
+
+  @Test
+  public void testCookieManagementEnabled ()
+  {
+    final ICommonsMap <String, String> aMap = new CommonsHashMap <> ();
+    aMap.put ("off.http.cookies.enabled", "false");
+    aMap.put ("on.http.cookies.enabled", "true");
+    final IConfigWithFallback aConfig = new ConfigWithFallback (new ConfigurationSourceFunction (aMap::get));
+
+    HttpClientSettings aHCS = new HttpClientSettings ();
+    HttpClientSettingsConfig.assignConfigValues (aHCS, aConfig, "off");
+    assertFalse (aHCS.isCookieManagementEnabled ());
+
+    aHCS = new HttpClientSettings ().setCookieManagementEnabled (false);
+    HttpClientSettingsConfig.assignConfigValues (aHCS, aConfig, "on");
+    assertTrue (aHCS.isCookieManagementEnabled ());
+
+    // Not configured - the existing value is kept
+    aHCS = new HttpClientSettings ().setCookieManagementEnabled (false);
+    HttpClientSettingsConfig.assignConfigValues (aHCS, aConfig, "other");
+    assertFalse (aHCS.isCookieManagementEnabled ());
   }
 }

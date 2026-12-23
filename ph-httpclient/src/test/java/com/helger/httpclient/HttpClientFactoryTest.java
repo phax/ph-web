@@ -28,9 +28,11 @@ import java.security.KeyStore;
 import java.time.Duration;
 import java.util.concurrent.atomic.AtomicInteger;
 
+
 import org.apache.hc.client5.http.classic.methods.HttpGet;
 import org.apache.hc.client5.http.config.ConnectionConfig;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.core5.http.Header;
 import org.apache.hc.core5.http.HttpHeaders;
 import org.apache.hc.core5.http.impl.bootstrap.HttpServer;
 import org.apache.hc.core5.http.impl.bootstrap.ServerBootstrap;
@@ -41,6 +43,7 @@ import org.jspecify.annotations.NonNull;
 import org.junit.Test;
 
 import com.helger.base.state.EChange;
+import com.helger.base.wrapper.Wrapper;
 
 /**
  * Test class for class {@link HttpClientFactory}.
@@ -137,5 +140,53 @@ public final class HttpClientFactoryTest
     assertEquals (2, _countRequestsFor503 (new HttpClientSettings ()));
 
     assertEquals (1, _countRequestsFor503 (new HttpClientSettings ().setDisableAutomaticRetries (true)));
+  }
+
+  /**
+   * Send two requests with the same HTTP client to a server that sets a cookie in every response.
+   *
+   * @param aSettings
+   *        The settings to use. May not be <code>null</code>.
+   * @return The value of the <code>Cookie</code> request header of the second request. May be
+   *         <code>null</code>.
+   */
+  private static String _getCookieOfSecondRequest (@NonNull final HttpClientSettings aSettings) throws IOException
+  {
+    final Wrapper <String> aLastCookie = new Wrapper <> ();
+    final HttpServer aServer = ServerBootstrap.bootstrap ()
+                                              .setLocalAddress (InetAddress.getLoopbackAddress ())
+                                              .setListenerPort (0)
+                                              .setCanonicalHostName ("127.0.0.1")
+                                              .register ("*", (aRequest, aResponse, aContext) -> {
+                                                final Header aCookie = aRequest.getFirstHeader (HttpHeaders.COOKIE);
+                                                aLastCookie.set (aCookie == null ? null : aCookie.getValue ());
+                                                aResponse.setCode (200);
+                                                aResponse.addHeader (HttpHeaders.SET_COOKIE, "session=abc; Path=/");
+                                              })
+                                              .create ();
+    aServer.start ();
+    try (final CloseableHttpClient aClient = new HttpClientFactory (aSettings).createHttpClient ())
+    {
+      final String sURL = "http://127.0.0.1:" + aServer.getLocalPort () + '/';
+      for (int i = 0; i < 2; ++i)
+        aClient.execute (new HttpGet (sURL), aResponse -> {
+          EntityUtils.consume (aResponse.getEntity ());
+          return null;
+        });
+      return aLastCookie.get ();
+    }
+    finally
+    {
+      aServer.close (CloseMode.IMMEDIATE);
+    }
+  }
+
+  @Test
+  public void testCookieManagement () throws IOException
+  {
+    // By default cookies are stored and sent back
+    assertEquals ("session=abc", _getCookieOfSecondRequest (new HttpClientSettings ()));
+
+    assertNull (_getCookieOfSecondRequest (new HttpClientSettings ().setCookieManagementEnabled (false)));
   }
 }

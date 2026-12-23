@@ -531,6 +531,21 @@ public class HttpClientSettingsConfig
     }
 
     /**
+     * Get the configuration value whether cookie management is enabled or not.
+     *
+     * @param bDefault
+     *        The default value to be used if the configuration value cannot be parsed as a boolean.
+     * @return Whether cookies are stored and sent back. Reads <code>http.cookies.enabled</code>.
+     *         Never <code>null</code>; may be {@link ETriState#UNDEFINED} if not configured.
+     * @since 11.5.3
+     */
+    @NonNull
+    public ETriState getCookieManagementEnabled (final boolean bDefault)
+    {
+      return _findBoolean ("http.cookies.enabled", bDefault);
+    }
+
+    /**
      * @return The period of inactivity after which a pooled connection is validated. Reads
      *         <code>http.connection.validate-after-inactivity</code>. May be <code>null</code> if
      *         not configured.
@@ -1010,6 +1025,7 @@ public class HttpClientSettingsConfig
    * <li><code>http.keep-alive</code> - whether HTTP keep-alive is used (boolean)</li>
    * <li><code>http.protocol-upgrade.enabled</code> - whether HTTP protocol upgrade is enabled
    * (boolean)</li>
+   * <li><code>http.cookies.enabled</code> - whether cookies are stored and sent back (boolean)</li>
    * </ul>
    *
    * @param aHCS
@@ -1056,6 +1072,16 @@ public class HttpClientSettingsConfig
       if (LOGGER.isDebugEnabled ())
         LOGGER.debug ("Setting configured HttpClientSettings.protocolUpgradeEnabled(" + b + ")");
       aHCS.setProtocolUpgradeEnabled (b);
+    }
+
+    // Use existing value as fallback to avoid changing to default
+    final ETriState eCookieManagementEnabled = aHCC.getCookieManagementEnabled (aHCS.isCookieManagementEnabled ());
+    if (eCookieManagementEnabled.isDefined ())
+    {
+      final boolean b = eCookieManagementEnabled.getAsBooleanValue ();
+      if (LOGGER.isDebugEnabled ())
+        LOGGER.debug ("Setting configured HttpClientSettings.cookieManagementEnabled(" + b + ")");
+      aHCS.setCookieManagementEnabled (b);
     }
   }
 
@@ -1133,6 +1159,7 @@ public class HttpClientSettingsConfig
    * <li><code>http.keep-alive</code> - whether HTTP keep-alive is used (boolean)</li>
    * <li><code>http.protocol-upgrade.enabled</code> - whether HTTP protocol upgrade is enabled
    * (boolean)</li>
+   * <li><code>http.cookies.enabled</code> - whether cookies are stored and sent back (boolean)</li>
    * </ul>
    * </li>
    * </ul>

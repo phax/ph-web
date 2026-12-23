@@ -23,7 +23,7 @@ import com.helger.base.version.BuildVersionInfo;
  * Contains the version of the ph-web library.
  *
  * @author Philip Helger
- * @since 11.5.3
+ * @since 11.6.0
  */
 @Immutable
 public final class CWebVersion

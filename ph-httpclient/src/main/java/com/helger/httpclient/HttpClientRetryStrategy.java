@@ -16,7 +16,7 @@
  */
 package com.helger.httpclient;
 
-import org.apache.hc.client5.http.impl.DefaultHttpRequestRetryStrategy;
+import org.apache.hc.client5.http.impl.DefaultRequestRetryStrategy;
 import org.apache.hc.core5.http.HttpRequest;
 import org.apache.hc.core5.util.TimeValue;
 import org.jspecify.annotations.NonNull;
@@ -26,11 +26,11 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
 /**
- * HTTP client retry handler based on DefaultHttpRequestRetryStrategy
+ * HTTP client retry handler based on DefaultRequestRetryStrategy
  *
  * @author Apache HC
  */
-public class HttpClientRetryStrategy extends DefaultHttpRequestRetryStrategy
+public class HttpClientRetryStrategy extends DefaultRequestRetryStrategy
 {
   private final int m_nMaxRetries;
   private final TimeValue m_aRetryInterval;
@@ -61,12 +61,12 @@ public class HttpClientRetryStrategy extends DefaultHttpRequestRetryStrategy
   }
 
   @Override
-  protected boolean handleAsIdempotent (final HttpRequest request)
+  protected boolean isIdempotent (final HttpRequest request)
   {
     if (m_bRetryAlways)
       return true;
 
-    return super.handleAsIdempotent (request);
+    return super.isIdempotent (request);
   }
 
   @Override

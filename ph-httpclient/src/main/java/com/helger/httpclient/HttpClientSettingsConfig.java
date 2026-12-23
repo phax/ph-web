@@ -537,7 +537,7 @@ public class HttpClientSettingsConfig
      *        The default value to be used if the configuration value cannot be parsed as a boolean.
      * @return Whether cookies are stored and sent back. Reads <code>http.cookies.enabled</code>.
      *         Never <code>null</code>; may be {@link ETriState#UNDEFINED} if not configured.
-     * @since 11.5.3
+     * @since 11.6.0
      */
     @NonNull
     public ETriState getCookieManagementEnabled (final boolean bDefault)

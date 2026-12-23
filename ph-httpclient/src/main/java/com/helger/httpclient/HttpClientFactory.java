@@ -37,8 +37,8 @@ import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManagerFactory;
 
 import org.apache.hc.client5.http.DnsResolver;
-import org.apache.hc.client5.http.HttpRequestRetryStrategy;
 import org.apache.hc.client5.http.HttpRoute;
+import org.apache.hc.client5.http.RequestRetryStrategy;
 import org.apache.hc.client5.http.SchemePortResolver;
 import org.apache.hc.client5.http.SystemDefaultDnsResolver;
 import org.apache.hc.client5.http.auth.AuthScope;
@@ -669,25 +669,14 @@ public class HttpClientFactory implements IHttpClientProvider
     try
     {
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Trying DefaultClientTlsStrategy.createSystemDefault ()");
-      ret = DefaultClientTlsStrategy.createSystemDefault ();
+        LOGGER.debug ("Trying DefaultClientTlsStrategy.createDefault ()");
+      ret = DefaultClientTlsStrategy.createDefault ();
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Using SSL socket factory with an SSL context based on system properties as described in JSSE Reference Guide.");
+        LOGGER.debug ("Using JDK default SSL context.");
     }
     catch (final SSLInitializationException ex)
     {
-      try
-      {
-        if (LOGGER.isDebugEnabled ())
-          LOGGER.debug ("Trying DefaultClientTlsStrategy.createDefault ()");
-        ret = DefaultClientTlsStrategy.createDefault ();
-        if (LOGGER.isDebugEnabled ())
-          LOGGER.debug ("Using SSL socket factory with an SSL context based on the standard JSSE trust material (cacerts file in the security properties directory). System properties are not taken into consideration.");
-      }
-      catch (final SSLInitializationException ex2)
-      {
-        // Fall through
-      }
+      // Fall through
     }
     return ret;
   }
@@ -852,9 +841,9 @@ public class HttpClientFactory implements IHttpClientProvider
   }
 
   @Nullable
-  public HttpRequestRetryStrategy createRequestRetryStrategy (@Nonnegative final int nMaxRetries,
-                                                              @NonNull final TimeValue aRetryInterval,
-                                                              final boolean bRetryAlways)
+  public RequestRetryStrategy createRequestRetryStrategy (@Nonnegative final int nMaxRetries,
+                                                          @NonNull final TimeValue aRetryInterval,
+                                                          final boolean bRetryAlways)
   {
     return new HttpClientRetryStrategy (nMaxRetries, aRetryInterval, bRetryAlways);
   }
@@ -1001,9 +990,9 @@ public class HttpClientFactory implements IHttpClientProvider
       ret.disableAutomaticRetries ();
     else
       if (m_aSettings.hasRetries ())
-        ret.setRetryStrategy (createRequestRetryStrategy (m_aSettings.getRetryCount (),
-                                                          m_aSettings.getRetryIntervalAsTimeValue (),
-                                                          m_aSettings.isRetryAlways ()));
+        ret.setRequestRetryStrategy (createRequestRetryStrategy (m_aSettings.getRetryCount (),
+                                                                 m_aSettings.getRetryIntervalAsTimeValue (),
+                                                                 m_aSettings.isRetryAlways ()));
 
     // Evict stale connections in the background (if needed)
     if (m_aSettings.isEvictExpiredConnections ())
@@ -1066,9 +1055,9 @@ public class HttpClientFactory implements IHttpClientProvider
       aBuilder.disableAutomaticRetries ();
     else
       if (m_aSettings.hasRetries ())
-        aBuilder.setRetryStrategy (createRequestRetryStrategy (m_aSettings.getRetryCount (),
-                                                               m_aSettings.getRetryIntervalAsTimeValue (),
-                                                               m_aSettings.isRetryAlways ()));
+        aBuilder.setRequestRetryStrategy (createRequestRetryStrategy (m_aSettings.getRetryCount (),
+                                                                      m_aSettings.getRetryIntervalAsTimeValue (),
+                                                                      m_aSettings.isRetryAlways ()));
 
     // Evict stale connections in the background (if needed)
     if (m_aSettings.isEvictExpiredConnections ())

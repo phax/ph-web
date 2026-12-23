@@ -1108,7 +1108,7 @@ public class UnifiedResponse
    * @deprecated Quoting the whole HTTP header value creates invalid values for most structured
    *             headers (see ph-commons issue #71). Only parameter values may be quoted.
    */
-  @Deprecated (forRemoval = true, since = "11.5.3")
+  @Deprecated (forRemoval = true, since = "11.6.0")
   public final boolean isHttpHeaderValuesQuoteIfNecessary ()
   {
     return m_bHttpHeaderValuesQuoteIfNecessary;
@@ -1127,7 +1127,7 @@ public class UnifiedResponse
    *             headers (see ph-commons issue #71). Only parameter values may be quoted.
    */
   @NonNull
-  @Deprecated (forRemoval = true, since = "11.5.3")
+  @Deprecated (forRemoval = true, since = "11.6.0")
   public final UnifiedResponse setHttpHeaderValuesQuoteIfNecessary (final boolean bHttpHeaderValuesQuoteIfNecessary)
   {
     m_bHttpHeaderValuesQuoteIfNecessary = bHttpHeaderValuesQuoteIfNecessary;

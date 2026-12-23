@@ -81,7 +81,7 @@ public class HttpClientSettings implements IHttpClientSettings, ICloneable <Http
   /**
    * Cookie management is enabled by default for backwards compatibility.
    *
-   * @since 11.5.3
+   * @since 11.6.0
    */
   public static final boolean DEFAULT_COOKIE_MANAGEMENT_ENABLED = true;
 
@@ -693,7 +693,7 @@ public class HttpClientSettings implements IHttpClientSettings, ICloneable <Http
    * @param bCookieManagementEnabled
    *        <code>true</code> to enable cookie management, <code>false</code> to disable it.
    * @return this for chaining
-   * @since 11.5.3
+   * @since 11.6.0
    */
   @NonNull
   public final HttpClientSettings setCookieManagementEnabled (final boolean bCookieManagementEnabled)

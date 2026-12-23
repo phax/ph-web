@@ -216,8 +216,13 @@ public interface IHttpClientSettings
    * @return The maximum time a pooled connection may stay idle before a background thread evicts
    *         it. May be <code>null</code> to disable the eviction of idle connections.
    * @since 11.5.0
+   * @deprecated httpclient 5.7 deprecated the eviction of idle connections. Configure the
+   *             connection keep-alive appropriately and use {@link #isEvictExpiredConnections()}
+   *             instead. Since 11.6.0 a non-<code>null</code> value only enables the eviction of
+   *             expired connections, the idle time itself is ignored.
    */
   @Nullable
+  @Deprecated (forRemoval = true, since = "11.6.0")
   Duration getEvictIdleConnectionsAfter ();
 
   /**

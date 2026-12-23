@@ -949,6 +949,7 @@ public class HttpClientFactory implements IHttpClientProvider
   }
 
   @NonNull
+  @SuppressWarnings ("removal")
   public HttpClientBuilder createHttpClientBuilder ()
   {
     final TlsSocketStrategy aTlsSocketStrategy = createTlsSocketStrategy ();
@@ -995,11 +996,9 @@ public class HttpClientFactory implements IHttpClientProvider
                                                                  m_aSettings.isRetryAlways ()));
 
     // Evict stale connections in the background (if needed)
-    if (m_aSettings.isEvictExpiredConnections ())
+    // The deprecated "evict idle connections after" setting also enables the eviction of expired connections
+    if (m_aSettings.isEvictExpiredConnections () || m_aSettings.getEvictIdleConnectionsAfter () != null)
       ret.evictExpiredConnections ();
-    final TimeValue aEvictIdleConnectionsAfter = m_aSettings.getEvictIdleConnectionsAfterAsTimeValue ();
-    if (aEvictIdleConnectionsAfter != null)
-      ret.evictIdleConnections (aEvictIdleConnectionsAfter);
 
     // Set user agent (if any)
     if (m_aSettings.hasUserAgent ())
@@ -1015,6 +1014,7 @@ public class HttpClientFactory implements IHttpClientProvider
     return aBuilder.build ();
   }
 
+  @SuppressWarnings ("removal")
   public void applyTo (@NonNull final HttpAsyncClientBuilder aBuilder)
   {
     final DefaultClientTlsStrategy aTlsStrategy = createTlsSocketStrategy ();
@@ -1060,11 +1060,9 @@ public class HttpClientFactory implements IHttpClientProvider
                                                                       m_aSettings.isRetryAlways ()));
 
     // Evict stale connections in the background (if needed)
-    if (m_aSettings.isEvictExpiredConnections ())
+    // The deprecated "evict idle connections after" setting also enables the eviction of expired connections
+    if (m_aSettings.isEvictExpiredConnections () || m_aSettings.getEvictIdleConnectionsAfter () != null)
       aBuilder.evictExpiredConnections ();
-    final TimeValue aEvictIdleConnectionsAfter = m_aSettings.getEvictIdleConnectionsAfterAsTimeValue ();
-    if (aEvictIdleConnectionsAfter != null)
-      aBuilder.evictIdleConnections (aEvictIdleConnectionsAfter);
 
     // Set user agent (if any)
     if (m_aSettings.hasUserAgent ())

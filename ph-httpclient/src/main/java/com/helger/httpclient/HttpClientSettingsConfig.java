@@ -562,8 +562,11 @@ public class HttpClientSettingsConfig
      *         <code>http.connection.evict-idle-after</code>. May be <code>null</code> if not
      *         configured.
      * @since 11.5.0
+     * @deprecated httpclient 5.7 deprecated the eviction of idle connections. Use
+     *             <code>http.connection.evict-expired</code> instead.
      */
     @Nullable
+    @Deprecated (forRemoval = true, since = "11.6.0")
     public Duration getEvictIdleConnectionsAfter ()
     {
       return _findDuration ("http.connection.evict-idle-after");
@@ -842,6 +845,7 @@ public class HttpClientSettingsConfig
    *        The configuration source. May not be <code>null</code>.
    * @since 11.5.0
    */
+  @SuppressWarnings ("removal")
   public static void assignConfigValuesForConnectionPool (@NonNull final HttpClientSettings aHCS,
                                                           @NonNull final HttpClientConfig aHCC)
   {
@@ -858,6 +862,9 @@ public class HttpClientSettingsConfig
     final Duration aEvictIdleConnectionsAfter = aHCC.getEvictIdleConnectionsAfter ();
     if (aEvictIdleConnectionsAfter != null)
     {
+      LOGGER.warn ("The configuration item 'http.connection.evict-idle-after' is deprecated and will be removed in a future version." +
+                   " The idle time is ignored and only the eviction of expired connections is enabled." +
+                   " Use 'http.connection.evict-expired' instead.");
       if (LOGGER.isDebugEnabled ())
         LOGGER.debug ("Setting configured HttpClientSettings.evictIdleConnectionsAfter(" +
                       aEvictIdleConnectionsAfter +

@@ -144,6 +144,7 @@ public class HttpClientSettings implements IHttpClientSettings, ICloneable <Http
    * @return this for chaining.
    */
   @NonNull
+  @SuppressWarnings ("removal")
   public final HttpClientSettings setAllFrom (@NonNull final IHttpClientSettings aSource)
   {
     ValueEnforcer.notNull (aSource, "Source");
@@ -605,7 +606,8 @@ public class HttpClientSettings implements IHttpClientSettings, ICloneable <Http
   @Nullable
   public final TimeValue getValidateAfterInactivityAsTimeValue ()
   {
-    return m_aValidateAfterInactivity == null ? null : TimeValue.ofMilliseconds (m_aValidateAfterInactivity.toMillis ());
+    return m_aValidateAfterInactivity == null ? null
+                                              : TimeValue.ofMilliseconds (m_aValidateAfterInactivity.toMillis ());
   }
 
   /**
@@ -625,13 +627,28 @@ public class HttpClientSettings implements IHttpClientSettings, ICloneable <Http
     return this;
   }
 
+  /**
+   * @return The maximum idle time of a pooled connection. May be <code>null</code>.
+   * @deprecated httpclient 5.7 deprecated the eviction of idle connections. Configure the
+   *             connection keep-alive appropriately and use {@link #isEvictExpiredConnections()}
+   *             instead.
+   */
   @Nullable
+  @Deprecated (forRemoval = true, since = "11.6.0")
   public final Duration getEvictIdleConnectionsAfter ()
   {
     return m_aEvictIdleConnectionsAfter;
   }
 
+  /**
+   * @return The maximum idle time of a pooled connection as a {@link TimeValue}. May be
+   *         <code>null</code>.
+   * @deprecated httpclient 5.7 deprecated the eviction of idle connections. Configure the
+   *             connection keep-alive appropriately and use {@link #isEvictExpiredConnections()}
+   *             instead.
+   */
   @Nullable
+  @Deprecated (forRemoval = true, since = "11.6.0")
   public final TimeValue getEvictIdleConnectionsAfterAsTimeValue ()
   {
     return m_aEvictIdleConnectionsAfter == null ? null
@@ -648,8 +665,14 @@ public class HttpClientSettings implements IHttpClientSettings, ICloneable <Http
    *        connections.
    * @return this for chaining
    * @since 11.5.0
+   * @deprecated httpclient 5.7 deprecated the eviction of idle connections. Configure the
+   *             connection keep-alive appropriately and use
+   *             {@link #setEvictExpiredConnections(boolean)} instead. Since 11.6.0 a non-
+   *             <code>null</code> value only enables the eviction of expired connections, the idle
+   *             time itself is ignored.
    */
   @NonNull
+  @Deprecated (forRemoval = true, since = "11.6.0")
   public final HttpClientSettings setEvictIdleConnectionsAfter (@Nullable final Duration aEvictIdleConnectionsAfter)
   {
     m_aEvictIdleConnectionsAfter = aEvictIdleConnectionsAfter;

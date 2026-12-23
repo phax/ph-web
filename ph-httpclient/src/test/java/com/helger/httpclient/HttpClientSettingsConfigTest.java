@@ -122,6 +122,7 @@ public final class HttpClientSettingsConfigTest
   }
 
   @Test
+  @SuppressWarnings ("removal")
   public void testUnitlessDurationFormat ()
   {
     final HttpClientSettings aHCS = new HttpClientSettings ();

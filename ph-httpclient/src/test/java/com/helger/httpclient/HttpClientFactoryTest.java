@@ -83,6 +83,7 @@ public final class HttpClientFactoryTest
   }
 
   @Test
+  @SuppressWarnings ("removal")
   public void testConnectionPoolSettings () throws IOException
   {
     final HttpClientSettings aSettings = new HttpClientSettings ();

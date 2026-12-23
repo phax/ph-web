@@ -40,6 +40,7 @@ import com.helger.http.tls.ETLSConfigurationMode_2020_02;
 public final class HttpClientSettingsTest
 {
   @Test
+  @SuppressWarnings ("removal")
   public void testClone ()
   {
     final HttpClientSettings x = new HttpClientSettings ();

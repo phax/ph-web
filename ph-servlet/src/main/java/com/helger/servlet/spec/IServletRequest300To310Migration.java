@@ -16,6 +16,8 @@
  */
 package com.helger.servlet.spec;
 
+import com.helger.annotation.style.UnsupportedOperation;
+
 import jakarta.servlet.ServletRequest;
 
 /**
@@ -34,6 +36,7 @@ public interface IServletRequest300To310Migration extends ServletRequest
    * @return a long containing the length of the request body or -1L if the length is not known
    * @since Servlet 3.1
    */
+  @UnsupportedOperation
   default long getContentLengthLong ()
   {
     throw new UnsupportedOperationException ();

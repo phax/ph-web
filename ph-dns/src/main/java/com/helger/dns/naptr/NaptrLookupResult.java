@@ -77,7 +77,7 @@ public class NaptrLookupResult
     ValueEnforcer.notNull (eDnsSecStatus, "DnsSecStatus");
 
     m_eStatus = eStatus;
-    m_aRecords = aRecords;
+    m_aRecords = aRecords.getClone ();
     m_sErrorMessage = sErrorMessage;
     m_eDnsSecStatus = eDnsSecStatus;
   }

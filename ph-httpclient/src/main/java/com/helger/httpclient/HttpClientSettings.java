@@ -51,6 +51,7 @@ import com.helger.security.revocation.ERevocationCheckMode;
  * @since 9.1.8
  */
 @NotThreadSafe
+@ChangeNextMajorRelease ("Use IGenericImplTrait for the fluent setters")
 public class HttpClientSettings implements IHttpClientSettings, ICloneable <HttpClientSettings>
 {
   /**
@@ -75,6 +76,10 @@ public class HttpClientSettings implements IHttpClientSettings, ICloneable <Http
   // Set default to none for backwards compatibility to pre 11.3.0
   @ChangeNextMajorRelease ("Set default to CertificateRevocationCheckerDefaults.getRevocationCheckMode and remove constant")
   public static final ERevocationCheckMode DEFAULT_REVOCATION_CHECK_MODE = ERevocationCheckMode.NONE;
+  /**
+   * @deprecated Not used anymore. The default is taken from
+   *             {@link CertificateRevocationCheckerDefaults#isAllowSoftFail()}.
+   */
   @Deprecated (forRemoval = true, since = "11.4.0")
   public static final boolean DEFAULT_REVOCATION_CHECK_SOFT_FAIL = false;
   public static final boolean DEFAULT_EVICT_EXPIRED_CONNECTIONS = false;

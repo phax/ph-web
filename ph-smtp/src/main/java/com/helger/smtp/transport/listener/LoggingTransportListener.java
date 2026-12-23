@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.lang.clazz.ClassHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -42,6 +43,7 @@ import jakarta.mail.internet.MimeMessage;
  *
  * @author Philip Helger
  */
+@Immutable
 public class LoggingTransportListener implements IEmailDataTransportListener
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (LoggingTransportListener.class);

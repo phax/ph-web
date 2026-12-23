@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EContinue;
 import com.helger.http.CHttpHeader;
@@ -37,6 +38,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 9.1.1
  */
+@NotThreadSafe ("The passed ISimpleURL may be mutable and is shared with callers")
 public class XServletFilterSecurityXFrameOptions implements IXServletLowLevelFilter
 {
   private final EXFrameOptionType m_eType;

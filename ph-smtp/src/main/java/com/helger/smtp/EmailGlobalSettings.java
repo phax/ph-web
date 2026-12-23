@@ -29,6 +29,7 @@ import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.CGlobal;
+import com.helger.base.callback.CallbackList;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.enforce.ValueEnforcer;
@@ -82,8 +83,7 @@ public final class EmailGlobalSettings
   // Transport settings
   @GuardedBy ("RW_LOCK")
   private static ICommonsList <ConnectionListener> s_aConnectionListeners = new CommonsArrayList <> ();
-  @GuardedBy ("RW_LOCK")
-  private static ICommonsList <IEmailDataTransportListener> s_aEmailDataTransportListeners = new CommonsArrayList <> ();
+  private static final CallbackList <IEmailDataTransportListener> EMAIL_DATA_TRANSPORT_LISTENERS = new CallbackList <> ();
 
   private EmailGlobalSettings ()
   {}
@@ -354,7 +354,7 @@ public final class EmailGlobalSettings
   public static void addEmailDataTransportListener (@NonNull final IEmailDataTransportListener aEmailDataTransportListener)
   {
     ValueEnforcer.notNull (aEmailDataTransportListener, "EmailDataTransportListener");
-    RW_LOCK.writeLockedBoolean (() -> s_aEmailDataTransportListeners.add (aEmailDataTransportListener));
+    EMAIL_DATA_TRANSPORT_LISTENERS.add (aEmailDataTransportListener);
   }
 
   /**
@@ -371,7 +371,7 @@ public final class EmailGlobalSettings
     if (aEmailDataTransportListener == null)
       return EChange.UNCHANGED;
 
-    return RW_LOCK.writeLockedGet (() -> s_aEmailDataTransportListeners.removeObject (aEmailDataTransportListener));
+    return EMAIL_DATA_TRANSPORT_LISTENERS.removeObject (aEmailDataTransportListener);
   }
 
   /**
@@ -383,7 +383,7 @@ public final class EmailGlobalSettings
   @NonNull
   public static EChange removeAllEmailDataTransportListeners ()
   {
-    return RW_LOCK.writeLockedGet (s_aEmailDataTransportListeners::removeAll);
+    return EMAIL_DATA_TRANSPORT_LISTENERS.removeAll ();
   }
 
   /**
@@ -393,7 +393,7 @@ public final class EmailGlobalSettings
    */
   public static boolean hasEmailDataTransportListeners ()
   {
-    return RW_LOCK.readLockedBoolean (s_aEmailDataTransportListeners::isNotEmpty);
+    return !EMAIL_DATA_TRANSPORT_LISTENERS.isEmpty ();
   }
 
   /**
@@ -404,7 +404,7 @@ public final class EmailGlobalSettings
   @ReturnsMutableCopy
   public static ICommonsList <IEmailDataTransportListener> getAllEmailDataTransportListeners ()
   {
-    return RW_LOCK.readLockedGet (s_aEmailDataTransportListeners::getClone);
+    return new CommonsArrayList <> (EMAIL_DATA_TRANSPORT_LISTENERS.getAllCallbacks ());
   }
 
   /**
@@ -446,7 +446,7 @@ public final class EmailGlobalSettings
       s_nTimeoutMilliSecs = DEFAULT_TIMEOUT_MILLISECS;
       s_bDebugSMTP = GlobalDebug.isDebugMode ();
       s_aConnectionListeners.clear ();
-      s_aEmailDataTransportListeners.clear ();
+      EMAIL_DATA_TRANSPORT_LISTENERS.removeAll ();
     });
   }
 }

@@ -24,8 +24,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringParser;
 import com.helger.mime.EMimeContentType;
@@ -42,6 +44,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class CharacterEncodingFilter extends AbstractHttpServletFilter
 {
   /** Name of the init parameter for the encoding */
@@ -173,7 +176,11 @@ public class CharacterEncodingFilter extends AbstractHttpServletFilter
             /*
              * Request encoding should always be present (at least from browsers)
              */
-            LOGGER.info ("Changed request encoding from '" + sOldRequestEncoding + "' to '" + m_sEncoding + "'");
+            LOGGER.info ("Changed request encoding from '" +
+                         LogEscapeHelper.getEscaped (sOldRequestEncoding) +
+                         "' to '" +
+                         m_sEncoding +
+                         "'");
           }
       }
     }

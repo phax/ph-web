@@ -146,6 +146,7 @@ public class MockHttpSession implements HttpSession
   }
 
   @Deprecated (forRemoval = false)
+  @Nullable
   public Object getValue (@NonNull final String sName)
   {
     return getAttribute (sName);

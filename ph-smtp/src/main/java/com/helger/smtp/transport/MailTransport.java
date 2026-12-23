@@ -235,6 +235,7 @@ public final class MailTransport
    * @return A non-<code>null</code> map of the failed messages
    */
   @NonNull
+  @ReturnsMutableCopy
   public ICommonsOrderedMap <IMutableEmailData, MailTransportError> send (@Nullable final Collection <IMutableEmailData> aAllMessages)
   {
     final ICommonsOrderedMap <IMutableEmailData, MailTransportError> aFailedMessages = new CommonsLinkedHashMap <> ();
@@ -312,11 +313,11 @@ public final class MailTransport
             final ICommonsSet <String> aInvalid = new CommonsHashSet <> (ex.getInvalidAddresses (), Address::toString);
 
             final ICommonsList <MailSendDetails> aDetails = new CommonsArrayList <> ();
-            Exception ex2;
-            MessagingException bex = ex;
-            while ((ex2 = bex.getNextException ()) != null && ex2 instanceof MessagingException)
+            Exception aNextEx;
+            MessagingException aCurEx = ex;
+            while ((aNextEx = aCurEx.getNextException ()) != null && aNextEx instanceof MessagingException)
             {
-              if (ex2 instanceof final SMTPAddressFailedException aFailedEx)
+              if (aNextEx instanceof final SMTPAddressFailedException aFailedEx)
               {
                 aDetails.add (new MailSendDetails (false,
                                                    aFailedEx.getAddress ().toString (),
@@ -326,7 +327,7 @@ public final class MailTransport
                                                                                       ESMTPErrorCode.FALLBACK)));
               }
               else
-                if (ex2 instanceof final SMTPAddressSucceededException aSuccessEx)
+                if (aNextEx instanceof final SMTPAddressSucceededException aSuccessEx)
                 {
                   aDetails.add (new MailSendDetails (true,
                                                      aSuccessEx.getAddress ().toString (),
@@ -335,7 +336,7 @@ public final class MailTransport
                                                      ESMTPErrorCode.getFromIDOrDefault (aSuccessEx.getReturnCode (),
                                                                                         ESMTPErrorCode.FALLBACK)));
                 }
-              bex = (MessagingException) ex2;
+              aCurEx = (MessagingException) aNextEx;
             }
             // Map addresses to details
             final ICommonsOrderedSet <MailSendDetails> aValidSentExt = new CommonsLinkedHashSet <> ();
@@ -387,8 +388,8 @@ public final class MailTransport
               LOGGER.error ("Error send mail - MessagingException", ex);
 
             final ICommonsOrderedSet <MailSendDetails> aInvalid = new CommonsLinkedHashSet <> ();
-            final Consumer <IEmailAddress> aConsumer = a -> aInvalid.add (new MailSendDetails (false,
-                                                                                               a.getAddress (),
+            final Consumer <IEmailAddress> aConsumer = x -> aInvalid.add (new MailSendDetails (false,
+                                                                                               x.getAddress (),
                                                                                                "<generic error>",
                                                                                                ex.getMessage (),
                                                                                                ESMTPErrorCode.FALLBACK));

@@ -25,6 +25,7 @@ import org.apache.hc.core5.http.message.StatusLine;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.http.CHttp;
 
 /**
@@ -33,6 +34,7 @@ import com.helger.http.CHttp;
  * @author Philip Helger
  * @since 8.7.2
  */
+@Immutable
 public class ResponseHandlerHttpEntity implements HttpClientResponseHandler <HttpEntity>
 {
   /** The global default instance. */

@@ -24,6 +24,8 @@ import java.nio.charset.StandardCharsets;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
@@ -34,6 +36,7 @@ import jakarta.servlet.WriteListener;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpServletResponseWrapper;
 
+@NotThreadSafe
 public class LoggingHttpServletResponseWrapper extends HttpServletResponseWrapper
 {
   private final LoggingServletOutpuStream m_aOS = new LoggingServletOutpuStream ();
@@ -91,7 +94,7 @@ public class LoggingHttpServletResponseWrapper extends HttpServletResponseWrappe
     return m_aOS.m_aBAOS.toByteArray ();
   }
 
-  public void writeContentTo (@NonNull final OutputStream aOS) throws IOException
+  public void writeContentTo (@NonNull @WillNotClose final OutputStream aOS) throws IOException
   {
     _flushWriter ();
     if (!m_aDelegate.isCommitted () && m_aOS.m_aBAOS.isNotEmpty ())

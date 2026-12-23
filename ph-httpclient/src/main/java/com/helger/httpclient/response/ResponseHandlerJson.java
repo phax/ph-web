@@ -18,6 +18,7 @@ package com.helger.httpclient.response;
 
 import java.util.function.Function;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.json.IJson;
 
 /**
@@ -25,6 +26,7 @@ import com.helger.json.IJson;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ResponseHandlerJson extends AbstractResponseHandlerJson <IJson, ResponseHandlerJson>
 {
   public ResponseHandlerJson ()

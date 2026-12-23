@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 
 /**
@@ -30,6 +31,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @author Philip Helger
  * @since 9.5.0
  */
+@NotThreadSafe
 public class LoggingNaptrLookupTimeExceededCallback implements INaptrLookupTimeExceededCallback
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (LoggingNaptrLookupTimeExceededCallback.class);

@@ -23,7 +23,9 @@ import java.io.ObjectOutputStream;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.MustImplementEqualsAndHashcode;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.scope.singleton.AbstractSingleton;
 import com.helger.web.scope.ISessionWebScope;
@@ -36,6 +38,7 @@ import com.helger.web.scope.mgr.WebScopeManager;
  * @author Philip Helger
  */
 @MustImplementEqualsAndHashcode
+@ThreadSafe
 public abstract class AbstractSessionWebSingleton extends AbstractSingleton implements IWebSingleton
 {
   protected AbstractSessionWebSingleton ()
@@ -117,6 +120,7 @@ public abstract class AbstractSessionWebSingleton extends AbstractSingleton impl
    *         web scope.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static final ICommonsList <AbstractSessionWebSingleton> getAllSessionSingletons ()
   {
     return getAllSingletons (_getStaticScope (false), AbstractSessionWebSingleton.class);

@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.CheckForSigned;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsList;
 
 public interface IProxySettingsProvider
@@ -39,6 +40,7 @@ public interface IProxySettingsProvider
    *         found.
    */
   @Nullable
+  @ReturnsMutableCopy
   ICommonsList <IProxySettings> getAllProxySettings (@Nullable String sProtocol,
                                                      @Nullable String sHostName,
                                                      @CheckForSigned int nPort);

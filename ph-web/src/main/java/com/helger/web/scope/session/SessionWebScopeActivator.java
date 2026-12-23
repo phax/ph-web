@@ -27,6 +27,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.DevelopersNote;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.lang.clazz.ClassHelper;
@@ -46,6 +47,7 @@ import jakarta.servlet.http.HttpSessionEvent;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class SessionWebScopeActivator implements
                                             HttpSessionActivationListener,
                                             ISessionWebScopeDontPassivate,

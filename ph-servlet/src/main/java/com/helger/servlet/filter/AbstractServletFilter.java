@@ -19,6 +19,7 @@ package com.helger.servlet.filter;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -32,6 +33,7 @@ import jakarta.servlet.ServletException;
  * @author Philip Helger
  * @since 8.8.0
  */
+@NotThreadSafe
 public abstract class AbstractServletFilter implements Filter
 {
   private FilterConfig m_aFilterConfig;

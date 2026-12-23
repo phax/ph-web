@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringParser;
 import com.helger.collection.commons.CommonsArrayList;
@@ -47,6 +48,7 @@ import com.helger.xml.microdom.util.MicroHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public class FailedMailDataMicroTypeConverter implements IMicroTypeConverter <FailedMailData>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (FailedMailDataMicroTypeConverter.class);

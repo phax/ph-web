@@ -19,6 +19,7 @@ package com.helger.useragent.servlet;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -33,6 +34,7 @@ import jakarta.servlet.http.HttpServletRequest;
  * @author Philip Helger
  * @since 10.3.0
  */
+@NotThreadSafe
 public class UAProfileHeaderProviderHttpServletRequest implements IUAProfileHeaderProvider
 {
   private final HttpServletRequest m_aHttpRequest;

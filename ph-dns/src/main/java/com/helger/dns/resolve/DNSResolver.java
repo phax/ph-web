@@ -29,6 +29,7 @@ import org.xbill.DNS.Address;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.dns.ip.IPV4Addr;
 
 /**
@@ -82,6 +83,7 @@ public final class DNSResolver
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public static InetAddress [] resolveAllByName (@Nullable final String sHostName)
   {
     if (LOGGER.isDebugEnabled ())

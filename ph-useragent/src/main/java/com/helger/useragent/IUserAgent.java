@@ -34,6 +34,7 @@ public interface IUserAgent
   /**
    * @return The original user agent string as sent by the browser.
    */
+  @NonNull
   String getAsString ();
 
   /**

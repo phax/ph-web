@@ -25,11 +25,13 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.DevelopersNote;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.collection.commons.CommonsHashSet;
 import com.helger.collection.commons.ICommonsSet;
 import com.helger.scope.IGlobalScope;
@@ -67,6 +69,7 @@ public final class WebScopeManager
   private static final AtomicBoolean SESSION_PASSIVATION_ALLOWED = new AtomicBoolean (DEFAULT_SESSION_PASSIVATION_ALLOWED);
 
   private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+  @GuardedBy ("RW_LOCK")
   private static final ICommonsSet <String> SESSION_IN_INVALIDATION = new CommonsHashSet <> ();
 
   @PresentForCodeCoverage
@@ -444,7 +447,9 @@ public final class WebScopeManager
     }
     catch (final ClassCastException ex)
     {
-      LOGGER.warn ("Request scope object is not a request web scope: " + aRequestScope, ex);
+      LOGGER.warn ("Request scope object is not a request web scope: " +
+                   LogEscapeHelper.getEscaped (aRequestScope.toString ()),
+                   ex);
       return null;
     }
   }

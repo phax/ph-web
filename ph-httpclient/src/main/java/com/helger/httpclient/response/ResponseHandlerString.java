@@ -27,6 +27,7 @@ import org.apache.hc.core5.http.io.HttpClientResponseHandler;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.httpclient.HttpClientHelper;
 import com.helger.mime.IMimeType;
@@ -37,6 +38,7 @@ import com.helger.mime.IMimeType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ResponseHandlerString implements HttpClientResponseHandler <String>
 {
   private final ContentType m_aDefault;

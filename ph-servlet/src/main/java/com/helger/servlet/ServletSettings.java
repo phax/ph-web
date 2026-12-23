@@ -16,11 +16,14 @@
  */
 package com.helger.servlet;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Global Servlet settings.
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class ServletSettings
 {
   public static final boolean DEFAULT_ENCODE_URLS = true;

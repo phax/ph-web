@@ -28,7 +28,7 @@ import com.helger.base.hashcode.HashCodeGenerator;
  */
 public final class MockSessionWebSingleton extends AbstractSessionWebSingleton
 {
-  private int i = 0;
+  private int m_nCounter = 0;
 
   @Deprecated (forRemoval = false)
   @UsedViaReflection
@@ -43,12 +43,12 @@ public final class MockSessionWebSingleton extends AbstractSessionWebSingleton
 
   public void inc ()
   {
-    i++;
+    m_nCounter++;
   }
 
   public int get ()
   {
-    return i;
+    return m_nCounter;
   }
 
   // For testing!
@@ -59,12 +59,12 @@ public final class MockSessionWebSingleton extends AbstractSessionWebSingleton
       return true;
     if (o == null || !getClass ().equals (o.getClass ()))
       return false;
-    return i == ((MockSessionWebSingleton) o).i;
+    return m_nCounter == ((MockSessionWebSingleton) o).m_nCounter;
   }
 
   @Override
   public int hashCode ()
   {
-    return new HashCodeGenerator (this).append (i).getHashCode ();
+    return new HashCodeGenerator (this).append (m_nCounter).getHashCode ();
   }
 }

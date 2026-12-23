@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.base.id.IHasID;
 import com.helger.base.lang.EnumHelper;
 import com.helger.base.string.StringHelper;
 
@@ -28,7 +29,7 @@ import com.helger.base.string.StringHelper;
  *
  * @author Philip Helger
  */
-public enum EXMLSitemapChangeFequency
+public enum EXMLSitemapChangeFequency implements IHasID <String>
 {
   ALWAYS ("always"),
   HOURLY ("hourly"),
@@ -52,6 +53,17 @@ public enum EXMLSitemapChangeFequency
     return m_sText;
   }
 
+  /**
+   * @return The ID of the change frequency. Identical to {@link #getText()}.
+   * @since 11.6.0
+   */
+  @NonNull
+  @Nonempty
+  public String getID ()
+  {
+    return m_sText;
+  }
+
   @Nullable
   public static EXMLSitemapChangeFequency getFromTextOrNull (@Nullable final String sText)
   {
@@ -59,5 +71,17 @@ public enum EXMLSitemapChangeFequency
       return null;
 
     return EnumHelper.findFirst (EXMLSitemapChangeFequency.class, x -> x.m_sText.equals (sText));
+  }
+
+  /**
+   * @param sID
+   *        The ID to search. May be <code>null</code>.
+   * @return <code>null</code> if no such change frequency exists.
+   * @since 11.6.0
+   */
+  @Nullable
+  public static EXMLSitemapChangeFequency getFromIDOrNull (@Nullable final String sID)
+  {
+    return EnumHelper.getFromIDOrNull (EXMLSitemapChangeFequency.class, sID);
   }
 }

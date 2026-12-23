@@ -37,34 +37,34 @@ public final class TunnelConnectionManagerTest
   @Test
   public void testGetTunnel ()
   {
-    try (final TunnelConnectionManager manager = new TunnelConnectionManager (new DefaultSessionFactory ()))
+    try (final TunnelConnectionManager aManager = new TunnelConnectionManager (new DefaultSessionFactory ()))
     {
-      assertNotNull (manager);
+      assertNotNull (aManager);
 
-      final List <String> pathAndSpecList = new ArrayList <> ();
-      pathAndSpecList.add ("joe@crabshack|crab:10:imitationcrab:20");
-      pathAndSpecList.add ("bob@redlobster|lobster:15:tail:20");
+      final List <String> aPathAndSpecList = new ArrayList <> ();
+      aPathAndSpecList.add ("joe@crabshack|crab:10:imitationcrab:20");
+      aPathAndSpecList.add ("bob@redlobster|lobster:15:tail:20");
       try
       {
-        manager.setTunnelConnections (pathAndSpecList);
+        aManager.setTunnelConnections (aPathAndSpecList);
       }
-      catch (final JSchException e)
+      catch (final JSchException ex)
       {
-        LOGGER.info ("unable to set pathAndSpecList: ", e);
-        fail ("unable to setPathAndSpecList: " + e.getMessage ());
+        LOGGER.info ("unable to set pathAndSpecList: ", ex);
+        fail ("unable to setPathAndSpecList: " + ex.getMessage ());
       }
 
-      Tunnel tunnel = manager.getTunnel ("imitationcrab", 20);
-      assertEquals ("crab", tunnel.getLocalAlias ());
-      assertEquals (10, tunnel.getLocalPort ());
-      tunnel = manager.getTunnel ("tail", 20);
-      assertEquals ("lobster", tunnel.getLocalAlias ());
-      assertEquals (15, tunnel.getLocalPort ());
+      Tunnel aTunnel = aManager.getTunnel ("imitationcrab", 20);
+      assertEquals ("crab", aTunnel.getLocalAlias ());
+      assertEquals (10, aTunnel.getLocalPort ());
+      aTunnel = aManager.getTunnel ("tail", 20);
+      assertEquals ("lobster", aTunnel.getLocalAlias ());
+      assertEquals (15, aTunnel.getLocalPort ());
     }
-    catch (final JSchException e)
+    catch (final JSchException ex)
     {
-      LOGGER.info ("unable to create TunnelConnectionManager: ", e);
-      fail ("unable to create TunnelConnectionManager: " + e.getMessage ());
+      LOGGER.info ("unable to create TunnelConnectionManager: ", ex);
+      fail ("unable to create TunnelConnectionManager: " + ex.getMessage ());
     }
   }
 }

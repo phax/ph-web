@@ -27,6 +27,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -36,6 +37,7 @@ import com.helger.base.enforce.ValueEnforcer;
  * @author Philip Helger
  * @since 9.1.9
  */
+@Immutable
 public class PrivateKeyStrategyFromAliasCaseSensitive implements PrivateKeyStrategy
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (PrivateKeyStrategyFromAliasCaseSensitive.class);

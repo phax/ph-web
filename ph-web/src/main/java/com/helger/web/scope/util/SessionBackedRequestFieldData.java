@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.scope.IScope;
 import com.helger.scope.mgr.ScopeManager;
 import com.helger.web.scope.mgr.WebScopeManager;
@@ -30,6 +31,7 @@ import com.helger.web.scope.mgr.WebScopeManager;
  *
  * @author Philip Helger
  */
+@Immutable
 public class SessionBackedRequestFieldData extends RequestFieldData
 {
   public SessionBackedRequestFieldData (@NonNull final String sFieldName)
@@ -67,6 +69,7 @@ public class SessionBackedRequestFieldData extends RequestFieldData
   }
 
   @Override
+  @NonNull
   public String getDefaultValue ()
   {
     final String sSuperDefaultValue = super.getDefaultValue ();

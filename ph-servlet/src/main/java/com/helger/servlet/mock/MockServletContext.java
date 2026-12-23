@@ -33,6 +33,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.UnsupportedOperation;
@@ -88,12 +89,18 @@ public class MockServletContext implements IServletContext310To400Migration
   private final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
   private final IReadableResourceProvider m_aResourceProvider;
   private final String m_sResourceBasePath;
+  @GuardedBy ("m_aRWLock")
   private String m_sContextPath;
+  @GuardedBy ("m_aRWLock")
   private final ICommonsMap <String, ServletContext> m_aContexts = new CommonsHashMap <> ();
+  @GuardedBy ("m_aRWLock")
   private final ICommonsOrderedMap <String, String> m_aInitParameters = new CommonsLinkedHashMap <> ();
+  @GuardedBy ("m_aRWLock")
   private final ICommonsMap <String, Object> m_aAttributes = new CommonsHashMap <> ();
+  @GuardedBy ("m_aRWLock")
   private String m_sServletContextName = DEFAULT_SERVLET_CONTEXT_NAME;
   private final MockServletPool m_aServletPool;
+  @GuardedBy ("m_aRWLock")
   private boolean m_bInvalidated = false;
 
   /**
@@ -240,6 +247,7 @@ public class MockServletContext implements IServletContext310To400Migration
 
   @UnsupportedOperation
   @Deprecated (forRemoval = false)
+  @Nullable
   public ICommonsSet <String> getResourcePaths (final String sPath)
   {
     throw new UnsupportedOperationException ();
@@ -504,78 +512,88 @@ public class MockServletContext implements IServletContext310To400Migration
   }
 
   @UnsupportedOperation
+  @Nullable
   public Dynamic addServlet (final String servletName, final String className)
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @Nullable
   public Dynamic addServlet (final String servletName, final Servlet servlet)
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @Nullable
   public Dynamic addServlet (final String servletName, final Class <? extends Servlet> servletClass)
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @NonNull
   public <T extends Servlet> T createServlet (final Class <T> clazz) throws ServletException
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @Nullable
   public ServletRegistration getServletRegistration (final String servletName)
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @NonNull
   public ICommonsMap <String, ? extends ServletRegistration> getServletRegistrations ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
-  public FilterRegistration.Dynamic addFilter (final String filterName, final String className)
+  public FilterRegistration.@Nullable Dynamic addFilter (final String filterName, final String className)
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
-  public FilterRegistration.Dynamic addFilter (final String filterName, final Filter filter)
+  public FilterRegistration.@Nullable Dynamic addFilter (final String filterName, final Filter filter)
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
-  public FilterRegistration.Dynamic addFilter (final String filterName, final Class <? extends Filter> filterClass)
+  public FilterRegistration.@Nullable Dynamic addFilter (final String filterName, final Class <? extends Filter> filterClass)
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @NonNull
   public <T extends Filter> T createFilter (final Class <T> clazz) throws ServletException
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @Nullable
   public FilterRegistration getFilterRegistration (final String filterName)
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @NonNull
   public ICommonsMap <String, ? extends FilterRegistration> getFilterRegistrations ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @NonNull
   public SessionCookieConfig getSessionCookieConfig ()
   {
     throw new UnsupportedOperationException ();
@@ -588,12 +606,14 @@ public class MockServletContext implements IServletContext310To400Migration
   }
 
   @UnsupportedOperation
+  @NonNull
   public ICommonsSet <SessionTrackingMode> getDefaultSessionTrackingModes ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @NonNull
   public ICommonsSet <SessionTrackingMode> getEffectiveSessionTrackingModes ()
   {
     throw new UnsupportedOperationException ();
@@ -618,17 +638,20 @@ public class MockServletContext implements IServletContext310To400Migration
   }
 
   @UnsupportedOperation
+  @NonNull
   public <T extends EventListener> T createListener (final Class <T> clazz) throws ServletException
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @Nullable
   public JspConfigDescriptor getJspConfigDescriptor ()
   {
     throw new UnsupportedOperationException ();
   }
 
+  @Nullable
   public ClassLoader getClassLoader ()
   {
     return getClass ().getClassLoader ();
@@ -641,6 +664,7 @@ public class MockServletContext implements IServletContext310To400Migration
   }
 
   @Override
+  @NonNull
   public String getVirtualServerName ()
   {
     return "Mock Server";

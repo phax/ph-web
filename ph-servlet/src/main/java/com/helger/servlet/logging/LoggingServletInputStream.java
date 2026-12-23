@@ -20,6 +20,7 @@ import java.io.IOException;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
 import com.helger.servlet.io.AbstractServletInputStream;
 
@@ -31,15 +32,15 @@ class LoggingServletInputStream extends AbstractServletInputStream
   private final ServletInputStream m_aRemainingIS;
 
   /**
-   * @param content
+   * @param aContent
    *        The buffered content that is returned first.
    * @param aRemainingIS
    *        The original input stream that delivers the content that was not buffered. May be
    *        <code>null</code> if the complete content was buffered.
    */
-  LoggingServletInputStream (final byte [] content, @Nullable final ServletInputStream aRemainingIS)
+  LoggingServletInputStream (final byte [] aContent, @Nullable @WillCloseWhenClosed final ServletInputStream aRemainingIS)
   {
-    m_aIS = new NonBlockingByteArrayInputStream (content);
+    m_aIS = new NonBlockingByteArrayInputStream (aContent);
     m_aRemainingIS = aRemainingIS;
   }
 

@@ -22,7 +22,6 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.concurrent.NotThreadSafe;
-import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.email.IEmailAddress;
 import com.helger.base.enforce.ValueEnforcer;
@@ -82,35 +81,35 @@ public class EmailData implements IMutableEmailData
   }
 
   @NonNull
-  public final EmailData setFrom (@Nullable final IEmailAddress sFrom)
+  public final EmailData setFrom (@Nullable final IEmailAddress aFrom)
   {
-    m_aFrom = sFrom;
+    m_aFrom = aFrom;
     return this;
   }
 
   @NonNull
-  @ReturnsMutableCopy
+  @ReturnsMutableObject
   public final ICommonsList <IEmailAddress> replyTo ()
   {
     return m_aReplyTo;
   }
 
   @NonNull
-  @ReturnsMutableCopy
+  @ReturnsMutableObject
   public final ICommonsList <IEmailAddress> to ()
   {
     return m_aTo;
   }
 
   @NonNull
-  @ReturnsMutableCopy
+  @ReturnsMutableObject
   public final ICommonsList <IEmailAddress> cc ()
   {
     return m_aCc;
   }
 
   @NonNull
-  @ReturnsMutableCopy
+  @ReturnsMutableObject
   public final ICommonsList <IEmailAddress> bcc ()
   {
     return m_aBcc;
@@ -156,6 +155,7 @@ public class EmailData implements IMutableEmailData
   }
 
   @Nullable
+  @ReturnsMutableObject
   public IMutableEmailAttachmentList getAttachments ()
   {
     return m_aAttachments;

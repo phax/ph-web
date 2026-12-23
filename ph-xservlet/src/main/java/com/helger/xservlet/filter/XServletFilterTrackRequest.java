@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.scope.mgr.ScopeManager;
 import com.helger.web.scope.IRequestWebScope;
 import com.helger.xservlet.requesttrack.RequestTracker;
@@ -33,6 +34,7 @@ import com.helger.xservlet.requesttrack.RequestTracker;
  * @author Philip Helger
  * @since 9.0.0
  */
+@NotThreadSafe
 public final class XServletFilterTrackRequest implements IXServletHighLevelFilter
 {
   /** The name of the request attribute uniquely identifying the request ID */

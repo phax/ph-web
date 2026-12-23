@@ -16,6 +16,7 @@
  */
 package com.helger.httpclient.response;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.json.IJsonObject;
 
 /**
@@ -24,6 +25,7 @@ import com.helger.json.IJsonObject;
  * @author Philip Helger
  * @since 10.4.0
  */
+@NotThreadSafe
 public class ResponseHandlerJsonObject extends AbstractResponseHandlerJson <IJsonObject, ResponseHandlerJsonObject>
 {
   public ResponseHandlerJsonObject ()

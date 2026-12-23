@@ -95,6 +95,7 @@ import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.id.factory.GlobalIDFactory;
 import com.helger.base.state.EChange;
@@ -313,7 +314,7 @@ public class HttpClientFactory implements IHttpClientProvider
       final TrustStoreSource rhs = (TrustStoreSource) o;
       return m_aPath.equals (rhs.m_aPath) &&
              m_sType.equals (rhs.m_sType) &&
-             m_sPassword.equals (rhs.m_sPassword) &&
+             EqualsHelper.equals (m_sPassword, rhs.m_sPassword) &&
              m_nLastModifiedMillis == rhs.m_nLastModifiedMillis &&
              m_nSize == rhs.m_nSize;
     }
@@ -884,6 +885,7 @@ public class HttpClientFactory implements IHttpClientProvider
     return new DefaultRoutePlanner (aSchemePortResolver)
     {
       @Override
+      @Nullable
       protected HttpHost determineProxy (@NonNull final HttpHost aTarget,
                                          @NonNull final HttpContext aContext) throws HttpException
       {

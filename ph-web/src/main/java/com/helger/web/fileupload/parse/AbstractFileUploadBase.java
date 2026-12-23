@@ -29,8 +29,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.CheckForSigned;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringParser;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -75,6 +77,7 @@ import com.helger.web.progress.IProgressListener;
  * @author Sean C. Sullivan
  * @version $Id: FileUploadBase.java 963609 2010-07-13 06:56:47Z jochen $
  */
+@NotThreadSafe
 public abstract class AbstractFileUploadBase
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (AbstractFileUploadBase.class);
@@ -362,7 +365,7 @@ public abstract class AbstractFileUploadBase
           catch (final Exception ex)
           {
             // ignore it
-            LOGGER.error ("Failed to delete fileItem " + aFileItem, ex);
+            LOGGER.error ("Failed to delete fileItem " + LogEscapeHelper.getEscaped (aFileItem.toString ()), ex);
           }
         }
       }
@@ -377,6 +380,7 @@ public abstract class AbstractFileUploadBase
    * @return The boundary, as a byte array.
    */
   @Nullable
+  @ReturnsMutableCopy
   protected byte [] getBoundary (@NonNull final String sContentType)
   {
     // Parameter parser can handle null input
@@ -575,7 +579,7 @@ public abstract class AbstractFileUploadBase
     if (nColonOffset == -1)
     {
       // This header line is malformed, skip it.
-      LOGGER.warn ("Found malformed HTTP header line '" + sHeader + "'");
+      LOGGER.warn ("Found malformed HTTP header line '" + LogEscapeHelper.getEscaped (sHeader) + "'");
       return;
     }
     final String sHeaderName = sHeader.substring (0, nColonOffset).trim ();

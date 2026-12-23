@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.jsch.session.ISessionFactory;
 import com.helger.jsch.session.SessionManager;
 import com.jcraft.jsch.ChannelSftp;
@@ -33,6 +34,7 @@ import com.jcraft.jsch.JSchException;
  *
  * @see com.jcraft.jsch.ChannelSftp
  */
+@NotThreadSafe
 public class SftpRunner implements AutoCloseable
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SftpRunner.class);

@@ -19,6 +19,7 @@ package com.helger.web.encoding;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.codec.IEncoder;
 import com.helger.base.enforce.ValueEnforcer;
 
@@ -29,6 +30,7 @@ import com.helger.base.enforce.ValueEnforcer;
  *
  * @author Philip Helger
  */
+@Immutable
 public class AndroidFilenameEncoder implements IEncoder <String, String>
 {
   public static final char DEFAULT_REPLACEMENT_CHAR = '_';

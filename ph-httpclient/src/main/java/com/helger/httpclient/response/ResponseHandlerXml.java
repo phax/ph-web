@@ -31,6 +31,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.httpclient.HttpClientHelper;
 import com.helger.xml.serialize.read.DOMReader;
 
@@ -39,6 +40,7 @@ import com.helger.xml.serialize.read.DOMReader;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ResponseHandlerXml implements HttpClientResponseHandler <Document>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ResponseHandlerXml.class);

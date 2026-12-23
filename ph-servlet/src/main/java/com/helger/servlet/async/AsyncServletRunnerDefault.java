@@ -20,6 +20,8 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -29,6 +31,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 8.8.0
  */
+@Immutable
 public class AsyncServletRunnerDefault implements IAsyncServletRunner
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (AsyncServletRunnerDefault.class);

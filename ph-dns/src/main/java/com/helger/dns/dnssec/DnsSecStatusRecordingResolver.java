@@ -36,6 +36,7 @@ import org.xbill.DNS.dnssec.ValidatingResolver;
 
 import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringImplode;
@@ -140,21 +141,25 @@ public class DnsSecStatusRecordingResolver implements Resolver
     return m_aRWLock.readLockedGet (() -> m_sBogusReason);
   }
 
+  @UnsupportedOperation
   public void setPort (final int nPort)
   {
     throw new UnsupportedOperationException (READ_ONLY_MSG);
   }
 
+  @UnsupportedOperation
   public void setTCP (final boolean bFlag)
   {
     throw new UnsupportedOperationException (READ_ONLY_MSG);
   }
 
+  @UnsupportedOperation
   public void setIgnoreTruncation (final boolean bFlag)
   {
     throw new UnsupportedOperationException (READ_ONLY_MSG);
   }
 
+  @UnsupportedOperation
   public void setEDNS (final int nVersion,
                        final int nPayloadSize,
                        final int nFlags,
@@ -163,21 +168,25 @@ public class DnsSecStatusRecordingResolver implements Resolver
     throw new UnsupportedOperationException (READ_ONLY_MSG);
   }
 
+  @UnsupportedOperation
   public void setTSIGKey (@Nullable final TSIG aKey)
   {
     throw new UnsupportedOperationException (READ_ONLY_MSG);
   }
 
+  @UnsupportedOperation
   public void setTimeout (@NonNull final Duration aTimeout)
   {
     throw new UnsupportedOperationException (READ_ONLY_MSG);
   }
 
+  @NonNull
   public Duration getTimeout ()
   {
     return m_aValidatingResolver.getTimeout ();
   }
 
+  @NonNull
   public CompletionStage <Message> sendAsync (@NonNull final Message aQuery, @NonNull final Executor aExecutor)
   {
     return m_aValidatingResolver.sendAsync (aQuery, aExecutor).thenApply (aResponse -> {

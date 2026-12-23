@@ -27,9 +27,9 @@ public enum EDestinationOS
 
   private final char m_cSep;
 
-  EDestinationOS (final char separator)
+  EDestinationOS (final char cSep)
   {
-    m_cSep = separator;
+    m_cSep = cSep;
   }
 
   @NonNull
@@ -42,7 +42,7 @@ public enum EDestinationOS
   public String joinPath (@NonNull final String [] aParts, @Nonnegative final int nOfs, @Nonnegative final int nLen)
   {
     final StringBuilder aSB = new StringBuilder ();
-    for (int i = nOfs, end = nOfs + nLen; i < end; i++)
+    for (int i = nOfs, nEnd = nOfs + nLen; i < nEnd; i++)
     {
       if (i > nOfs)
         aSB.append (m_cSep);

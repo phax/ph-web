@@ -21,6 +21,7 @@ import java.io.File;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.CGlobal;
@@ -38,6 +39,7 @@ import com.helger.web.scope.singleton.AbstractGlobalWebSingleton;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class GlobalDiskFileItemFactory extends AbstractGlobalWebSingleton implements IFileItemFactory
 {
   private final DiskFileItemFactory m_aFactory = new DiskFileItemFactory (CGlobal.BYTES_PER_MEGABYTE, null);

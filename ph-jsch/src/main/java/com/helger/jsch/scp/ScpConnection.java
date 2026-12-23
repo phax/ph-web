@@ -29,6 +29,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
 import com.helger.base.io.stream.StreamHelper;
@@ -45,6 +46,7 @@ import com.jcraft.jsch.Session;
  *
  * @author LTHEISEN
  */
+@NotThreadSafe
 public class ScpConnection implements Closeable
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ScpConnection.class);
@@ -140,24 +142,24 @@ public class ScpConnection implements Closeable
   {
     if (LOGGER.isTraceEnabled ())
       LOGGER.trace ("wait for ack");
-    final int b = m_aIS.read ();
+    final int nAck = m_aIS.read ();
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("ack response: '" + b + "'");
+      LOGGER.debug ("ack response: '" + nAck + "'");
 
-    if (b == 1 || b == 2)
+    if (nAck == 1 || nAck == 2)
     {
       final StringBuilder aSB = new StringBuilder ();
-      int c;
-      while ((c = m_aIS.read ()) != '\n')
+      int nChar;
+      while ((nChar = m_aIS.read ()) != '\n')
       {
-        if (c == -1)
+        if (nChar == -1)
           break;
-        aSB.append ((char) c);
+        aSB.append ((char) nChar);
       }
       throw new IOException (aSB.toString ());
     }
 
-    return b;
+    return nAck;
   }
 
   public void close () throws IOException
@@ -170,9 +172,9 @@ public class ScpConnection implements Closeable
         m_aEntryStack.pop ().complete ();
       }
     }
-    catch (final IOException e)
+    catch (final IOException ex)
     {
-      aToThrow = e;
+      aToThrow = ex;
     }
 
     StreamHelper.close (m_aOS);
@@ -224,30 +226,30 @@ public class ScpConnection implements Closeable
       closeEntry ();
     }
 
-    final ScpEntry entry = _parseMessage ();
-    if (entry == null)
+    final ScpEntry aEntry = _parseMessage ();
+    if (aEntry == null)
       return null;
 
-    if (entry.isEndOfDirectory ())
+    if (aEntry.isEndOfDirectory ())
     {
       while (!m_aEntryStack.isEmpty ())
       {
-        final boolean isDirectory = m_aEntryStack.peek ().isDirectoryEntry ();
+        final boolean bIsDirectory = m_aEntryStack.peek ().isDirectoryEntry ();
         closeEntry ();
-        if (isDirectory)
+        if (bIsDirectory)
           break;
       }
     }
     else
-      if (entry.isDirectory ())
+      if (aEntry.isDirectory ())
       {
         m_aEntryStack.push (new InputDirectoryEntry ());
       }
       else
       {
-        m_aEntryStack.push (new EntryInputStream (entry));
+        m_aEntryStack.push (new EntryInputStream (aEntry));
       }
-    return entry;
+    return aEntry;
   }
 
   /**
@@ -266,55 +268,55 @@ public class ScpConnection implements Closeable
   @Nullable
   private ScpEntry _parseMessage () throws IOException
   {
-    final int ack = _checkAck ();
-    if (ack == -1)
+    final int nAck = _checkAck ();
+    if (nAck == -1)
     {
       // end of stream
       return null;
     }
 
-    final char type = (char) ack;
+    final char cType = (char) nAck;
 
-    final ScpEntry scpEntry;
-    if (type == 'E')
+    final ScpEntry aScpEntry;
+    if (cType == 'E')
     {
-      scpEntry = ScpEntry.newEndOfDirectory ();
+      aScpEntry = ScpEntry.newEndOfDirectory ();
       // read and discard the \n
       _readMessageSegment ();
     }
     else
-      if (type == 'C' || type == 'D')
+      if (cType == 'C' || cType == 'D')
       {
-        final String mode = _readMessageSegment ();
-        final String sizeString = _readMessageSegment ();
-        if (sizeString == null)
+        final String sMode = _readMessageSegment ();
+        final String sSize = _readMessageSegment ();
+        if (sSize == null)
           return null;
 
-        final long size = Long.parseLong (sizeString);
-        final String name = _readMessageSegment ();
-        if (name == null)
+        final long nSize = Long.parseLong (sSize);
+        final String sName = _readMessageSegment ();
+        if (sName == null)
           return null;
 
-        scpEntry = type == 'C' ? ScpEntry.newFile (name, size, mode) : ScpEntry.newDirectory (name, mode);
+        aScpEntry = cType == 'C' ? ScpEntry.newFile (sName, nSize, sMode) : ScpEntry.newDirectory (sName, sMode);
       }
       else
       {
-        throw new UnsupportedOperationException ("unknown protocol message type " + type);
+        throw new IllegalStateException ("unknown protocol message type " + cType);
       }
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("read '" + scpEntry.getAsString () + "'");
-    return scpEntry;
+      LOGGER.debug ("read '" + aScpEntry.getAsString () + "'");
+    return aScpEntry;
   }
 
-  public void putNextEntry (final String name) throws IOException
+  public void putNextEntry (final String sName) throws IOException
   {
-    putNextEntry (ScpEntry.newDirectory (name));
+    putNextEntry (ScpEntry.newDirectory (sName));
   }
 
-  public void putNextEntry (final String name, final long size) throws IOException
+  public void putNextEntry (final String sName, final long nSize) throws IOException
   {
-    putNextEntry (ScpEntry.newFile (name, size));
+    putNextEntry (ScpEntry.newFile (sName, nSize));
   }
 
   public void putNextEntry (@NonNull final ScpEntry aEntry) throws IOException
@@ -332,8 +334,8 @@ public class ScpConnection implements Closeable
     }
     if (!m_aEntryStack.isEmpty ())
     {
-      final ICurrentEntry currentEntry = m_aEntryStack.peek ();
-      if (!currentEntry.isDirectoryEntry ())
+      final ICurrentEntry aCurrentEntry = m_aEntryStack.peek ();
+      if (!aCurrentEntry.isDirectoryEntry ())
       {
         // auto close previous file entry
         closeEntry ();
@@ -350,20 +352,20 @@ public class ScpConnection implements Closeable
     }
   }
 
-  @NonNull
+  @Nullable
   private String _readMessageSegment () throws IOException
   {
     try (final NonBlockingByteArrayOutputStream aBAOS = new NonBlockingByteArrayOutputStream (1024))
     {
       while (true)
       {
-        final byte b = (byte) m_aIS.read ();
+        final byte nByte = (byte) m_aIS.read ();
         // end of stream
-        if (b == -1)
+        if (nByte == -1)
           return null;
-        if (b == ' ' || b == '\n')
+        if (nByte == ' ' || nByte == '\n')
           break;
-        aBAOS.write (b);
+        aBAOS.write (nByte);
       }
       return aBAOS.getAsString (StandardCharsets.US_ASCII);
     }
@@ -377,16 +379,16 @@ public class ScpConnection implements Closeable
     m_aOS.flush ();
   }
 
-  private void _writeMessage (final String message) throws IOException
+  private void _writeMessage (final String sMessage) throws IOException
   {
-    _writeMessage (message.getBytes (StandardCharsets.US_ASCII));
+    _writeMessage (sMessage.getBytes (StandardCharsets.US_ASCII));
   }
 
-  private void _writeMessage (final byte... message) throws IOException
+  private void _writeMessage (final byte... aMessage) throws IOException
   {
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("writing message: '" + new String (message, StandardCharsets.US_ASCII) + "'");
-    m_aOS.write (message);
+      LOGGER.debug ("writing message: '" + new String (aMessage, StandardCharsets.US_ASCII) + "'");
+    m_aOS.write (aMessage);
     m_aOS.flush ();
     _checkAck ();
   }
@@ -418,9 +420,9 @@ public class ScpConnection implements Closeable
 
   private class OutputDirectoryEntry implements ICurrentEntry
   {
-    private OutputDirectoryEntry (final ScpEntry entry) throws IOException
+    private OutputDirectoryEntry (final ScpEntry aEntry) throws IOException
     {
-      _writeMessage ("D" + entry.getMode () + " 0 " + entry.getName () + "\n");
+      _writeMessage ("D" + aEntry.getMode () + " 0 " + aEntry.getName () + "\n");
     }
 
     public void complete () throws IOException
@@ -440,9 +442,9 @@ public class ScpConnection implements Closeable
     private long m_nIOCount;
     private boolean m_bClosed;
 
-    public EntryInputStream (final ScpEntry entry) throws IOException
+    public EntryInputStream (final ScpEntry aEntry) throws IOException
     {
-      m_aEntry = entry;
+      m_aEntry = aEntry;
       m_nIOCount = 0L;
 
       _writeAck ();
@@ -515,12 +517,12 @@ public class ScpConnection implements Closeable
     private long m_nIOCount;
     private boolean m_bClosed;
 
-    public EntryOutputStream (final ScpEntry entry) throws IOException
+    public EntryOutputStream (final ScpEntry aEntry) throws IOException
     {
-      m_aEntry = entry;
+      m_aEntry = aEntry;
       m_nIOCount = 0L;
 
-      _writeMessage ("C" + entry.getMode () + " " + entry.getSize () + " " + entry.getName () + "\n");
+      _writeMessage ("C" + aEntry.getMode () + " " + aEntry.getSize () + " " + aEntry.getName () + "\n");
       m_bClosed = false;
     }
 
@@ -541,11 +543,11 @@ public class ScpConnection implements Closeable
       close ();
     }
 
-    private void _increment (@Nonnegative final int n) throws IOException
+    private void _increment (@Nonnegative final int nCount) throws IOException
     {
-      if (m_nIOCount + n > m_aEntry.getSize ())
+      if (m_nIOCount + nCount > m_aEntry.getSize ())
         throw new IOException ("too many bytes written for file " + m_aEntry.getName ());
-      m_nIOCount += n;
+      m_nIOCount += nCount;
     }
 
     private boolean _isComplete ()
@@ -559,10 +561,10 @@ public class ScpConnection implements Closeable
     }
 
     @Override
-    public void write (final int b) throws IOException
+    public void write (final int nByte) throws IOException
     {
       _increment (1);
-      m_aOS.write (b);
+      m_aOS.write (nByte);
     }
 
     @Override

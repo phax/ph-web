@@ -32,6 +32,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ETriState;
@@ -50,6 +51,7 @@ import com.helger.typeconvert.impl.TypeConverter;
  * @author Philip Helger
  * @since 10.0.0
  */
+@Immutable
 public class HttpClientSettingsConfig
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (HttpClientSettingsConfig.class);

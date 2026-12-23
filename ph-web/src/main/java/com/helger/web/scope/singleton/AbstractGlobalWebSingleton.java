@@ -19,6 +19,8 @@ package com.helger.web.scope.singleton;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.scope.singleton.AbstractSingleton;
 import com.helger.web.scope.IGlobalWebScope;
@@ -31,6 +33,7 @@ import com.helger.web.scope.mgr.WebScopeManager;
  * @see com.helger.web.scope.mgr.EWebScope#GLOBAL
  * @author Philip Helger
  */
+@ThreadSafe
 public abstract class AbstractGlobalWebSingleton extends AbstractSingleton implements IWebSingleton
 {
   protected AbstractGlobalWebSingleton ()
@@ -102,6 +105,7 @@ public abstract class AbstractGlobalWebSingleton extends AbstractSingleton imple
    *         scope.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static final ICommonsList <AbstractGlobalWebSingleton> getAllGlobalSingletons ()
   {
     return getAllSingletons (_getStaticScope (false), AbstractGlobalWebSingleton.class);

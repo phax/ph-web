@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.io.iface.IHasInputStream;
 import com.helger.base.state.ISuccessIndicator;
 import com.helger.web.fileupload.exception.FileUploadException;
@@ -133,6 +134,8 @@ public interface IFileItem extends DataSource, IHasInputStream
   /**
    * @return The contents of the file item as an array of bytes.
    */
+  @Nullable
+  @ReturnsMutableObject
   byte [] directGet ();
 
   /**
@@ -190,6 +193,7 @@ public interface IFileItem extends DataSource, IHasInputStream
    *
    * @return The name of the form field.
    */
+  @Nullable
   String getFieldName ();
 
   /**

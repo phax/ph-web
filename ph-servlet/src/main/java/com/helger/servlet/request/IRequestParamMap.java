@@ -130,9 +130,11 @@ public interface IRequestParamMap extends IHasSize
   }
 
   @Nullable
+  @ReturnsMutableCopy
   ICommonsOrderedMap <String, String> getValueMap (@NonNull @Nonempty String... aPath);
 
   @Nullable
+  @ReturnsMutableCopy
   ICommonsOrderedMap <String, String> getValueTrimmedMap (@NonNull @Nonempty String... aPath);
 
   /**

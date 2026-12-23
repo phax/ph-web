@@ -25,7 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.callback.CallbackList;
@@ -49,7 +49,7 @@ import jakarta.servlet.http.HttpServletRequest;
  * @author Philip Helger
  * @since 9.0.0
  */
-@Immutable
+@ThreadSafe
 public final class RequestTracker extends AbstractGlobalWebSingleton
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (RequestTracker.class);

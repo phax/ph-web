@@ -53,41 +53,41 @@ public final class SshProxyTest
   @Test
   public void testSshProxy ()
   {
-    final Proxy proxy = null;
-    Session session = null;
-    Channel channel = null;
+    final Proxy aProxy = null;
+    Session aSession = null;
+    Channel aChannel = null;
     try
     {
-      final ISessionFactory proxySessionFactory = s_aSessionFactory.newSessionFactoryBuilder ()
-                                                                   .setHostname ("localhost")
-                                                                   .setPort (ISessionFactory.SSH_PORT)
-                                                                   .build ();
-      final ISessionFactory destinationSessionFactory = s_aSessionFactory.newSessionFactoryBuilder ()
-                                                                         .setProxy (new SshProxy (proxySessionFactory))
-                                                                         .build ();
-      session = destinationSessionFactory.createSession ();
-      if (!session.isConnected ())
-        session.connect ();
+      final ISessionFactory aProxySessionFactory = s_aSessionFactory.newSessionFactoryBuilder ()
+                                                                    .setHostname ("localhost")
+                                                                    .setPort (ISessionFactory.SSH_PORT)
+                                                                    .build ();
+      final ISessionFactory aDestinationSessionFactory = s_aSessionFactory.newSessionFactoryBuilder ()
+                                                                          .setProxy (new SshProxy (aProxySessionFactory))
+                                                                          .build ();
+      aSession = aDestinationSessionFactory.createSession ();
+      if (!aSession.isConnected ())
+        aSession.connect ();
 
-      channel = session.openChannel ("exec");
-      ((ChannelExec) channel).setCommand ("echo " + EXPECTED);
-      final InputStream inputStream = channel.getInputStream ();
-      channel.connect ();
+      aChannel = aSession.openChannel ("exec");
+      ((ChannelExec) aChannel).setCommand ("echo " + EXPECTED);
+      final InputStream aIS = aChannel.getInputStream ();
+      aChannel.connect ();
 
       // echo adds \n
-      assertEquals (EXPECTED + "\n", StreamHelper.getAllBytesAsString (inputStream, StandardCharsets.UTF_8));
+      assertEquals (EXPECTED + "\n", StreamHelper.getAllBytesAsString (aIS, StandardCharsets.UTF_8));
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed for proxy " + proxy, e);
-      fail (e.getMessage ());
+      LOGGER.error ("failed for proxy " + aProxy, ex);
+      fail (ex.getMessage ());
     }
     finally
     {
-      if (channel != null && channel.isConnected ())
-        channel.disconnect ();
-      if (session != null && session.isConnected ())
-        session.disconnect ();
+      if (aChannel != null && aChannel.isConnected ())
+        aChannel.disconnect ();
+      if (aSession != null && aSession.isConnected ())
+        aSession.disconnect ();
     }
   }
 }

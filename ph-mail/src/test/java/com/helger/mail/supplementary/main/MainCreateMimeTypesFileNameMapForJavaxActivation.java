@@ -54,7 +54,7 @@ public final class MainCreateMimeTypesFileNameMapForJavaxActivation
   public static void main (final String [] args) throws Exception
   {
     final String sDestPath = "src/main/resources/META-INF/mime.types";
-    Writer w = null;
+    Writer aWriter = null;
     try
     {
       // build map from MimeType to list of extensions
@@ -70,29 +70,29 @@ public final class MainCreateMimeTypesFileNameMapForJavaxActivation
         }
 
       // write file in format iso-8859-1!
-      w = new PrintWriter (new File (sDestPath), StandardCharsets.ISO_8859_1.name ());
+      aWriter = new PrintWriter (new File (sDestPath), StandardCharsets.ISO_8859_1.name ());
 
       // write header
       for (final String sLine : VendorInfo.getFileHeaderLines ())
-        w.write ("# " + sLine + '\n');
-      w.write ("#\n");
-      w.write ("# Created on: " + ZonedDateTime.now (Clock.systemUTC ()).toString () + "\n");
-      w.write ("# Created by: " + MainCreateMimeTypesFileNameMapForJavaxActivation.class.getName () + "\n");
-      w.write ("#\n");
+        aWriter.write ("# " + sLine + '\n');
+      aWriter.write ("#\n");
+      aWriter.write ("# Created on: " + ZonedDateTime.now (Clock.systemUTC ()).toString () + "\n");
+      aWriter.write ("# Created by: " + MainCreateMimeTypesFileNameMapForJavaxActivation.class.getName () + "\n");
+      aWriter.write ("#\n");
 
       // write MIME type mapping
       for (final Map.Entry <String, ICommonsOrderedSet <String>> aEntry : aMap.getSortedByKey (Comparator.naturalOrder ())
                                                                               .entrySet ())
-        w.write ("type=" + aEntry.getKey () + " exts=" + StringImplode.getImploded (',', aEntry.getValue ()) + "\n");
+        aWriter.write ("type=" + aEntry.getKey () + " exts=" + StringImplode.getImploded (',', aEntry.getValue ()) + "\n");
 
       // done
-      w.flush ();
-      w.close ();
+      aWriter.flush ();
+      aWriter.close ();
       LOGGER.info ("Done creating " + sDestPath);
     }
     finally
     {
-      StreamHelper.close (w);
+      StreamHelper.close (aWriter);
     }
   }
 }

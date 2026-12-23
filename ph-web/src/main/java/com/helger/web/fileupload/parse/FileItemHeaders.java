@@ -22,6 +22,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.concurrent.SimpleReadWriteLock;
@@ -51,11 +52,13 @@ public class FileItemHeaders implements IFileItemHeaders
   /**
    * Map of <code>String</code> keys to a <code>List</code> of <code>String</code> instances.
    */
+  @GuardedBy ("m_aRWLock")
   private final ICommonsMap <String, ICommonsList <String>> m_aHeaderNameToValueListMap = new CommonsHashMap <> ();
 
   /**
    * List to preserve order of headers as added.
    */
+  @GuardedBy ("m_aRWLock")
   private final ICommonsOrderedSet <String> m_aHeaderNameList = new CommonsLinkedHashSet <> ();
 
   @Nullable

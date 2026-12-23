@@ -101,6 +101,7 @@ public class RequestFieldDataMultiValue extends AbstractRequestFieldData
    * @return <code>null</code> if no such request value is present
    */
   @Nullable
+  @ReturnsMutableCopy
   protected final ICommonsList <String> getRequestValuesWithoutDefault ()
   {
     return getParams ().getAsStringList (getFieldName (), null);
@@ -113,6 +114,7 @@ public class RequestFieldDataMultiValue extends AbstractRequestFieldData
    * @return A single request value as string.
    */
   @NonNull
+  @ReturnsMutableCopy
   public final ICommonsList <String> getRequestValues ()
   {
     return getParams ().getAsStringList (getFieldName (), getDefaultValues ());

@@ -24,7 +24,9 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EContinue;
 import com.helger.base.string.StringHelper;
 import com.helger.cache.regex.RegExHelper;
@@ -52,6 +54,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class XServletHandlerToSimpleHandler implements IXServletHandler
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (XServletHandlerToSimpleHandler.class);
@@ -92,7 +95,10 @@ public final class XServletHandlerToSimpleHandler implements IXServletHandler
                              @NonNull final UnifiedResponse aUnifiedResponse,
                              @NonNull final Throwable t) throws IOException, ServletException
   {
-    LOGGER.error ("An exception was caught in servlet processing for URL '" + aRequestScope.getURLEncoded () + "'", t);
+    LOGGER.error ("An exception was caught in servlet processing for URL '" +
+                  LogEscapeHelper.getEscaped (aRequestScope.getURLEncoded ()) +
+                  "'",
+                  t);
 
     // Invoke exception handler
     if (m_aSimpleHandler.onException (aRequestScope, aUnifiedResponse, t).isContinue ())
@@ -128,7 +134,7 @@ public final class XServletHandlerToSimpleHandler implements IXServletHandler
         {
           if (LOGGER.isDebugEnabled ())
             LOGGER.debug ("Requested resource was modified after the If-Unmodified-Since date: " +
-                          aRequestScope.getPathWithinServlet ());
+                          LogEscapeHelper.getEscaped (aRequestScope.getPathWithinServlet ()));
 
           // Was modified since the passed time - precondition failed (RFC 9110 section 13.1.4)
           m_aStatsModifiedIfUnmodifiedSince.increment ();
@@ -150,7 +156,8 @@ public final class XServletHandlerToSimpleHandler implements IXServletHandler
         if (aLastModification.compareTo (aRequestIfModifiedSince) <= 0)
         {
           if (LOGGER.isDebugEnabled ())
-            LOGGER.debug ("Requested resource was not modified: " + aRequestScope.getPathWithinServlet ());
+            LOGGER.debug ("Requested resource was not modified: " +
+                          LogEscapeHelper.getEscaped (aRequestScope.getPathWithinServlet ()));
 
           // Was not modified since the passed time
           m_aStatsNotModifiedIfModifiedSince.increment ();
@@ -177,7 +184,7 @@ public final class XServletHandlerToSimpleHandler implements IXServletHandler
         final ICommonsList <String> aAllETags = RegExHelper.getSplitToList (sRequestETags, ",\\s+");
         if (aAllETags.isEmpty ())
         {
-          LOGGER.warn ("Empty ETag list found (" + sRequestETags + ")");
+          LOGGER.warn ("Empty ETag list found (" + LogEscapeHelper.getEscaped (sRequestETags) + ")");
         }
         else
         {
@@ -186,7 +193,8 @@ public final class XServletHandlerToSimpleHandler implements IXServletHandler
             if (sSupportedETag.equals (sCurrentETag))
             {
               if (LOGGER.isDebugEnabled ())
-                LOGGER.debug ("Requested resource has the same E-Tag: " + aRequestScope.getPathWithinServlet ());
+                LOGGER.debug ("Requested resource has the same E-Tag: " +
+                              LogEscapeHelper.getEscaped (aRequestScope.getPathWithinServlet ()));
 
               // We have a matching ETag
               m_aStatsNotModifiedIfNonMatch.increment ();
@@ -215,7 +223,8 @@ public final class XServletHandlerToSimpleHandler implements IXServletHandler
     if (m_aSimpleHandler.initRequestState (aRequestScope, aUnifiedResponse).isBreak ())
     {
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Cancelled request after initRequestState with response " + aUnifiedResponse);
+        LOGGER.debug ("Cancelled request after initRequestState with response " +
+                      LogEscapeHelper.getEscaped (aUnifiedResponse.toString ()));
 
       // May e.g. be an 404 error for some not-found resource
     }
@@ -249,7 +258,8 @@ public final class XServletHandlerToSimpleHandler implements IXServletHandler
           m_aSimpleHandler.handleRequest (aRequestScope, aUnifiedResponse);
 
           if (LOGGER.isDebugEnabled ())
-            LOGGER.debug ("Successfully handled request: " + aRequestScope.getPathWithinServlet ());
+            LOGGER.debug ("Successfully handled request: " +
+                          LogEscapeHelper.getEscaped (aRequestScope.getPathWithinServlet ()));
         }
         catch (final ForcedRedirectException ex)
         {

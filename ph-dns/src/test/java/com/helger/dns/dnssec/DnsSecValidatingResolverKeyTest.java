@@ -27,6 +27,7 @@ import org.junit.Test;
 
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.dns.config.DNSConfig;
+import com.helger.unittest.support.TestHelper;
 
 /**
  * Test class for class {@link DnsSecValidatingResolverKey}.
@@ -53,6 +54,8 @@ public final class DnsSecValidatingResolverKeyTest
     assertEquals (a, b);
     assertEquals (a.hashCode (), b.hashCode ());
     assertNotNull (a.toString ());
+    TestHelper.testDefaultImplementationWithEqualContentObject (a, b);
+    TestHelper.testDefaultImplementationWithDifferentContentObject (a, _key (DNSConfig.DNS_GOOGLE_1));
 
     // The order of the DNS servers matters
     assertFalse (a.equals (_key (DNSConfig.DNS_CLOUDFLARE_1, DNSConfig.DNS_GOOGLE_1)));

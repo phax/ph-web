@@ -68,16 +68,30 @@ Note: prior to v9.3.0 the Maven groupId was `com.helger`.
 # News and noteworthy
 
 v11.6.0 - work in progress
-* Requires at least ph-commons 12.9.2
+* Requires at least ph-commons 12.9.4
+* Updated to Apache httpclient 5.7, httpcore 5.5.1 and JSch 2.28.9
 * Added the new class `CWebVersion` in `ph-web` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-web-version.properties`
 * The HTTP `TRACE` handler no longer wraps echoed header values in double quotes (see [ph-commons#71](https://github.com/phax/ph-commons/issues/71))
-* Deprecated the quoting of whole HTTP header values for removal: `UnifiedResponseDefaultSettings.DEFAULT_HTTP_HEADER_VALUES_QUOTE_IF_NECESSARY`, `UnifiedResponseDefaultSettings.isHttpHeaderValuesQuoteIfNecessary`/`setHttpHeaderValuesQuoteIfNecessary` and `UnifiedResponse.isHttpHeaderValuesQuoteIfNecessary`/`setHttpHeaderValuesQuoteIfNecessary`. The default was already `false` (see [ph-commons#71](https://github.com/phax/ph-commons/issues/71))
-* Added the new `HttpClientSettings` property `cookieManagementEnabled` (configuration key `http.cookies.enabled`) to disable the cookie handling of the HTTP client. The default stays `true` (see [phoss-ap#160](https://github.com/phax/phoss-ap/issues/160))
-* `HttpClientRetryStrategy` is now based on `DefaultRequestRetryStrategy` instead of the deprecated `DefaultHttpRequestRetryStrategy` of httpclient 5.7, and `HttpClientFactory.createRequestRetryStrategy` returns a `RequestRetryStrategy`
+* Deprecated the quoting of whole HTTP header values for removal: `UnifiedResponseDefaultSettings.DEFAULT_HTTP_HEADER_VALUES_QUOTE_IF_NECESSARY`, `UnifiedResponseDefaultSettings.isHttpHeaderValuesQuoteIfNecessary`/`setHttpHeaderValuesQuoteIfNecessary` and `UnifiedResponse.isHttpHeaderValuesQuoteIfNecessary`/`setHttpHeaderValuesQuoteIfNecessary`.
+  The default was already `false` (see [ph-commons#71](https://github.com/phax/ph-commons/issues/71))
+* Added the new `HttpClientSettings` property `cookieManagementEnabled` (configuration key `http.cookies.enabled`) to disable the cookie handling of the HTTP client.
+  The default stays `true` (see [phoss-ap#160](https://github.com/phax/phoss-ap/issues/160)).
+  `IHttpClientSettings.isCookieManagementEnabled ()` is a `default` method, so that existing implementations keep compiling
+* `HttpClientRetryStrategy` is now based on `DefaultRequestRetryStrategy` instead of the deprecated `DefaultHttpRequestRetryStrategy` of httpclient 5.7, and `HttpClientFactory.createRequestRetryStrategy` returns a `RequestRetryStrategy`.
+  **Migration:** this is an incompatible change for code that overrides `createRequestRetryStrategy` or relies on the superclass of `HttpClientRetryStrategy`.
+  Subclasses that override `handleAsIdempotent` keep working, but the method is deprecated for removal - override `isIdempotent` instead
 * Deprecated the `HttpClientSettings` property `evictIdleConnectionsAfter` (configuration key `http.connection.evict-idle-after`) for removal, because httpclient 5.7 deprecated the eviction of idle connections.
   A configured value now only enables the eviction of expired connections, the idle time itself is ignored.
   If the configuration key is used, a warning is logged.
   Use `evictExpiredConnections` (configuration key `http.connection.evict-expired`) instead.
+* Values controlled by a remote party (request URL, headers, parameters, cookies, upload file names, User-Agent and UAProf headers) are escaped with `LogEscapeHelper` before they are logged
+* `NetworkPortHelper.checkPortOpen` reports every `ConnectException` as `PORT_IS_CLOSED` and no longer evaluates exception message texts; other `IOException`s are reported as `GENERIC_IO_ERROR`
+* `NaptrResolver` and `NaptrLookupResult` now copy the passed record list, so that they are really immutable
+* `EXMLSitemapChangeFequency` now implements `IHasID<String>` and has the new method `getFromIDOrNull`
+* `AbstractSessionFactoryBuilder` (ph-jsch) now implements `IBuilder<ISessionFactory>`
+* `EmailGlobalSettings` stores the email data transport listeners in a `CallbackList`, so the same listener is registered only once
+* Added missing thread-safety, nullability, stream ownership, `@GuardedBy` and collection return annotations, and annotated planned API changes with `@ChangeNextMajorRelease`
+* All methods that always throw an `UnsupportedOperationException` are annotated with `@UnsupportedOperation`
 
 v11.5.2 - 2026-11-27
 * Documented that the non-proxy hosts (`http.proxy.nonProxyHosts`) are compared exactly and do not support wildcards like `192.168.*`

@@ -29,7 +29,7 @@ import org.xbill.DNS.Lookup;
  *
  * @author Philip Helger
  */
-public class ENaptrLookupStatusTest
+public final class ENaptrLookupStatusTest
 {
   @Test
   public void testSuccessful ()

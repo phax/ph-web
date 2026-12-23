@@ -35,6 +35,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.CGlobal;
@@ -94,6 +95,7 @@ import jakarta.servlet.http.Part;
  * @author Philip Helger
  */
 @NotThreadSafe
+@ChangeNextMajorRelease ("Use IGenericImplTrait for the fluent setters")
 public class MockHttpServletRequest implements HttpServletRequest, IHasLocale
 {
   public static final boolean DEFAULT_INVOKE_HTTP_LISTENER = true;
@@ -725,6 +727,7 @@ public class MockHttpServletRequest implements HttpServletRequest, IHasLocale
   }
 
   @Deprecated (forRemoval = false)
+  @Nullable
   public String getRealPath (@NonNull final String sPath)
   {
     return getServletContext ().getRealPath (sPath);
@@ -801,6 +804,7 @@ public class MockHttpServletRequest implements HttpServletRequest, IHasLocale
   }
 
   @Nullable
+  @ReturnsMutableCopy
   public Cookie [] getCookies ()
   {
     return ArrayHelper.getCopy (m_aCookies);
@@ -867,8 +871,8 @@ public class MockHttpServletRequest implements HttpServletRequest, IHasLocale
   @NonNull
   public Enumeration <String> getHeaders (@Nullable final String sName)
   {
-    final ICommonsList <String> vals = m_aHeaders.getAllHeaderValues (sName);
-    return EnumerationHelper.getEnumeration (vals);
+    final ICommonsList <String> aValues = m_aHeaders.getAllHeaderValues (sName);
+    return EnumerationHelper.getEnumeration (aValues);
   }
 
   @NonNull
@@ -1125,12 +1129,14 @@ public class MockHttpServletRequest implements HttpServletRequest, IHasLocale
   // Servlet 3.0 API
 
   @UnsupportedOperation
+  @NonNull
   public AsyncContext startAsync ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @NonNull
   public AsyncContext startAsync (final ServletRequest servletRequest, final ServletResponse servletResponse)
   {
     throw new UnsupportedOperationException ();
@@ -1148,11 +1154,13 @@ public class MockHttpServletRequest implements HttpServletRequest, IHasLocale
   }
 
   @UnsupportedOperation
+  @NonNull
   public AsyncContext getAsyncContext ()
   {
     throw new UnsupportedOperationException ();
   }
 
+  @NonNull
   public DispatcherType getDispatcherType ()
   {
     return DispatcherType.REQUEST;
@@ -1177,12 +1185,14 @@ public class MockHttpServletRequest implements HttpServletRequest, IHasLocale
   }
 
   @UnsupportedOperation
+  @NonNull
   public ICommonsCollection <Part> getParts () throws IOException, ServletException
   {
     throw new UnsupportedOperationException ();
   }
 
   @UnsupportedOperation
+  @Nullable
   public Part getPart (final String name) throws IOException, ServletException
   {
     throw new UnsupportedOperationException ();
@@ -1277,12 +1287,15 @@ public class MockHttpServletRequest implements HttpServletRequest, IHasLocale
     return getContentLength ();
   }
 
+  @NonNull
   public String changeSessionId ()
   {
     m_sSessionID = GlobalIDFactory.getNewStringID ();
     return m_sSessionID;
   }
 
+  @NonNull
+  @UnsupportedOperation
   public <T extends HttpUpgradeHandler> T upgrade (final Class <T> handlerClass) throws IOException, ServletException
   {
     throw new UnsupportedOperationException ("upgrade is not supported!");
@@ -1290,16 +1303,22 @@ public class MockHttpServletRequest implements HttpServletRequest, IHasLocale
 
   // Servlet Spec 6.0
 
+  @NonNull
+  @UnsupportedOperation
   public String getRequestId ()
   {
     throw new UnsupportedOperationException ();
   }
 
+  @NonNull
+  @UnsupportedOperation
   public String getProtocolRequestId ()
   {
     throw new UnsupportedOperationException ();
   }
 
+  @NonNull
+  @UnsupportedOperation
   public ServletConnection getServletConnection ()
   {
     throw new UnsupportedOperationException ();

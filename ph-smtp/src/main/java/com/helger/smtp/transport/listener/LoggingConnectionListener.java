@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.callback.ICallback;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -35,6 +36,7 @@ import jakarta.mail.event.ConnectionListener;
  *
  * @author Philip Helger
  */
+@Immutable
 public class LoggingConnectionListener implements ConnectionListener, ICallback
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (LoggingConnectionListener.class);

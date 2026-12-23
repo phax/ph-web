@@ -19,12 +19,15 @@ package com.helger.jsch.session;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.base.builder.IBuilder;
 import com.helger.collection.commons.ICommonsMap;
 import com.jcraft.jsch.JSch;
 import com.jcraft.jsch.Proxy;
 import com.jcraft.jsch.UserInfo;
 
-public abstract class AbstractSessionFactoryBuilder
+@NotThreadSafe
+public abstract class AbstractSessionFactoryBuilder implements IBuilder <ISessionFactory>
 {
   protected ICommonsMap <String, String> m_aConfig;
   protected String m_sHostname;
@@ -34,21 +37,21 @@ public abstract class AbstractSessionFactoryBuilder
   protected String m_sUsername;
   protected UserInfo m_aUserInfo;
 
-  protected AbstractSessionFactoryBuilder (final JSch jsch,
-                                           final String username,
-                                           final String hostname,
-                                           final int port,
-                                           final Proxy proxy,
-                                           final ICommonsMap <String, String> config,
-                                           final UserInfo userInfo)
+  protected AbstractSessionFactoryBuilder (final JSch aJSch,
+                                           final String sUsername,
+                                           final String sHostname,
+                                           final int nPort,
+                                           final Proxy aProxy,
+                                           final ICommonsMap <String, String> aConfig,
+                                           final UserInfo aUserInfo)
   {
-    m_aJsch = jsch;
-    m_sUsername = username;
-    m_sHostname = hostname;
-    m_nPort = port;
-    m_aProxy = proxy;
-    m_aConfig = config;
-    m_aUserInfo = userInfo;
+    m_aJsch = aJSch;
+    m_sUsername = sUsername;
+    m_sHostname = sHostname;
+    m_nPort = nPort;
+    m_aProxy = aProxy;
+    m_aConfig = aConfig;
+    m_aUserInfo = aUserInfo;
   }
 
   /**

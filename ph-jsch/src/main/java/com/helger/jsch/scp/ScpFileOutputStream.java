@@ -21,9 +21,11 @@ import java.io.OutputStream;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.jsch.session.ISessionFactory;
 import com.jcraft.jsch.JSchException;
 
+@NotThreadSafe
 public class ScpFileOutputStream extends OutputStream
 {
   private final ScpOutputStream m_aOS;
@@ -50,9 +52,9 @@ public class ScpFileOutputStream extends OutputStream
   }
 
   @Override
-  public void write (final int b) throws IOException
+  public void write (final int nByte) throws IOException
   {
-    m_aOS.write (b);
+    m_aOS.write (nByte);
   }
 
   @Override

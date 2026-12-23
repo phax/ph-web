@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.functional.IThrowingConsumer;
@@ -135,6 +136,7 @@ public class XServletHandlerRegistry
    *         In another handler is already registered for one of the destination methods.
    * @see #copyHandlerToAll(EHttpMethod)
    */
+  @NonNull
   public EChange copyHandler (@NonNull final EHttpMethod eFromMethod,
                               @NonNull @Nonempty final Set <EHttpMethod> aToMethods)
   {
@@ -178,6 +180,7 @@ public class XServletHandlerRegistry
 
   @NonNull
   @ReturnsMutableCopy
+  @ChangeNextMajorRelease ("Return ICommonsSet")
   public Set <EHttpMethod> getAllowedHTTPMethods ()
   {
     // Return all methods for which handlers are registered

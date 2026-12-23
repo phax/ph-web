@@ -38,6 +38,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.CGlobal;
@@ -46,6 +47,7 @@ import com.helger.base.debug.GlobalDebug;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.iface.IHasInputStream;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.numeric.mutable.MutableLong;
 import com.helger.base.state.EChange;
 import com.helger.base.string.StringHelper;
@@ -84,6 +86,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  */
 @NotThreadSafe
+@ChangeNextMajorRelease ("Use IGenericImplTrait for the fluent setters")
 public class UnifiedResponse
 {
   /** By default content is not allowed on redirect */
@@ -249,9 +252,10 @@ public class UnifiedResponse
         final StringBuilder aSB = new StringBuilder ();
         // Don't log credentials or cookie values
         aSB.append ("  Request Headers: " +
-                    SensitiveHeaderHelper.getMaskedHeaderMap (m_aRequestHeaderMap)
-                                         .getAllHeaders ()
-                                         .getSortedByKey (Comparator.naturalOrder ()));
+                    LogEscapeHelper.getEscaped (SensitiveHeaderHelper.getMaskedHeaderMap (m_aRequestHeaderMap)
+                                                                     .getAllHeaders ()
+                                                                     .getSortedByKey (Comparator.naturalOrder ())
+                                                                     .toString ()));
         if (m_aCookies != null && m_aCookies.isNotEmpty ())
           aSB.append ("\n  Response Cookie names: " + m_aCookies.copyOfKeySet ().getSorted (Comparator.naturalOrder ()));
         if (m_aResponseHeaderMap.isNotEmpty ())

@@ -24,6 +24,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.diagnostics.error.level.EErrorLevel;
@@ -36,6 +37,7 @@ import com.helger.diagnostics.log.LogHelper;
  * @author Philip Helger
  * @since 9.0.0
  */
+@NotThreadSafe
 public class LoggingParallelRunningRequestCallback implements IParallelRunningRequestCallback
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (LoggingParallelRunningRequestCallback.class);

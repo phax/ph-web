@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.email.EmailAddress;
 import com.helger.base.email.IEmailAddress;
 import com.helger.base.enforce.ValueEnforcer;
@@ -87,6 +88,7 @@ public final class InternetAddressHelper
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public static InternetAddress [] getAsInternetAddressArray (@NonNull final ICommonsList <? extends IEmailAddress> aAddresses,
                                                               @Nullable final Charset aCharset) throws AddressException
   {

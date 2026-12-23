@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.CollectionHelper;
 import com.helger.collection.commons.CommonsArrayList;
@@ -51,6 +52,7 @@ public class ChildrenProviderNetworkInterface implements IChildrenProvider <Netw
   }
 
   @Nullable
+  @ReturnsMutableCopy
   public ICommonsCollection <NetworkInterface> getAllChildren (@NonNull final NetworkInterface aCurrent)
   {
     final Enumeration <NetworkInterface> aSubIFs = aCurrent.getSubInterfaces ();

@@ -24,7 +24,7 @@ import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.GuardedBy;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -36,7 +36,7 @@ import com.helger.servlet.request.RequestHelper;
  *
  * @author Philip Helger
  */
-@Immutable
+@ThreadSafe
 public class StaticServerInfo
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (StaticServerInfo.class);

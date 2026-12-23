@@ -24,6 +24,7 @@ import com.helger.annotation.concurrent.ELockType;
 import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.MustBeLocked;
 import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
@@ -63,6 +64,7 @@ public class FailedMailQueue
     STATS_COUNTER_ADD.increment ();
   }
 
+  @ChangeNextMajorRelease ("Return EChange")
   public void add (@NonNull final FailedMailData aFailedMailData)
   {
     ValueEnforcer.notNull (aFailedMailData, "FailedMailData");

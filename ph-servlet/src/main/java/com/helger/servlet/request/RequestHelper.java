@@ -30,7 +30,9 @@ import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.url.CURL;
 import com.helger.http.CHttpHeader;
@@ -353,7 +355,10 @@ public final class RequestHelper
     {
       // Can e.g. happen for "Request(GET //localhost:90/)"
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Having empty request URI '" + sRequestURI + "' from request " + aHttpRequest);
+        LOGGER.debug ("Having empty request URI '" +
+                      LogEscapeHelper.getEscaped (sRequestURI) +
+                      "' from request " +
+                      LogEscapeHelper.getEscaped (aHttpRequest.toString ()));
       return "/";
     }
     // Always use the context path
@@ -728,7 +733,10 @@ public final class RequestHelper
     if (ret != null)
       return ret;
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("Unknown HTTP request method '" + sMethod + "' used in request " + aHttpRequest);
+      LOGGER.debug ("Unknown HTTP request method '" +
+                    LogEscapeHelper.getEscaped (sMethod) +
+                    "' used in request " +
+                    LogEscapeHelper.getEscaped (aHttpRequest.toString ()));
     return eDefault;
   }
 
@@ -797,6 +805,7 @@ public final class RequestHelper
    * @param aHttpRequest
    *        Source HTTP request. May not be <code>null</code>.
    * @return -1 if no or an invalid content length is set in the header
+   * @deprecated Since 11.4.3; use {@link SafeHttpServletRequest#getContentLengthLong()} instead
    */
   @CheckForSigned
   @Deprecated (forRemoval = true, since = "11.4.3")
@@ -869,6 +878,7 @@ public final class RequestHelper
    * @return <code>null</code> if the passed request does not contain any client certificate
    */
   @Nullable
+  @ReturnsMutableObject
   public static X509Certificate [] getRequestClientCertificates (@NonNull final HttpServletRequest aHttpRequest)
   {
     return _getRequestAttr (aHttpRequest, SERVLET_ATTR_CLIENT_CERTIFICATE, X509Certificate [].class);

@@ -137,13 +137,13 @@ public class ParameterParser
   @Nullable
   private String _parseToken (final char cTerminator1, final char cTerminator2)
   {
-    char ch;
+    char cChar;
     m_nIndex1 = m_nPos;
     m_nIndex2 = m_nPos;
     while (_hasChar ())
     {
-      ch = m_aChars[m_nPos];
-      if (ch == cTerminator1 || ch == cTerminator2)
+      cChar = m_aChars[m_nPos];
+      if (cChar == cTerminator1 || cChar == cTerminator2)
         break;
       m_nIndex2++;
       m_nPos++;
@@ -163,20 +163,20 @@ public class ParameterParser
   @Nullable
   private String _parseQuotedToken (final char cTerminator)
   {
-    char ch;
+    char cChar;
     m_nIndex1 = m_nPos;
     m_nIndex2 = m_nPos;
     boolean bQuoted = false;
     boolean bCharEscaped = false;
     while (_hasChar ())
     {
-      ch = m_aChars[m_nPos];
-      if (!bQuoted && cTerminator == ch)
+      cChar = m_aChars[m_nPos];
+      if (!bQuoted && cTerminator == cChar)
         break;
 
-      if (!bCharEscaped && ch == '"')
+      if (!bCharEscaped && cChar == '"')
         bQuoted = !bQuoted;
-      bCharEscaped = (!bCharEscaped && ch == '\\');
+      bCharEscaped = (!bCharEscaped && cChar == '\\');
       m_nIndex2++;
       m_nPos++;
     }

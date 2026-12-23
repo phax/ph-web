@@ -22,6 +22,7 @@ import java.net.PasswordAuthentication;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.base.enforce.ValueEnforcer;
 
@@ -30,6 +31,7 @@ import com.helger.base.enforce.ValueEnforcer;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HttpProxyAuthenticator extends Authenticator
 {
   private final EHttpProxyType m_eProxyType;

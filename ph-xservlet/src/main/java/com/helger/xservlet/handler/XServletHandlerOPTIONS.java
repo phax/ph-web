@@ -21,6 +21,7 @@ import java.util.function.Supplier;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.http.CHttpHeader;
@@ -40,6 +41,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 9.0.0
  */
+@Immutable
 public class XServletHandlerOPTIONS implements IXServletHandler
 {
   private final Supplier <String> m_aAllowProvider;

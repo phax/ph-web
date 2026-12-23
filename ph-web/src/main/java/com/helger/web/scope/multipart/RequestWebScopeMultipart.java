@@ -18,6 +18,7 @@ package com.helger.web.scope.multipart;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.state.EChange;
 import com.helger.base.tostring.ToStringGenerator;
@@ -32,6 +33,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class RequestWebScopeMultipart extends RequestWebScope
 {
   private boolean m_bParsedMultipart = false;
@@ -44,6 +46,7 @@ public class RequestWebScopeMultipart extends RequestWebScope
 
   @Override
   @OverrideOnDemand
+  @NonNull
   protected EChange addSpecialRequestParams ()
   {
     // Parse as multipart if the Content-Type matches, and add each item into

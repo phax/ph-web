@@ -214,6 +214,7 @@ public class RequestParamMap implements IRequestParamMap
   }
 
   @Nullable
+  @ReturnsMutableCopy
   public ICommonsOrderedMap <String, String> getValueMap (@NonNull @Nonempty final String... aPath)
   {
     final ICommonsOrderedMap <String, RequestParamMapItem> aMap = _getChildMapFully (aPath);
@@ -223,6 +224,7 @@ public class RequestParamMap implements IRequestParamMap
   }
 
   @Nullable
+  @ReturnsMutableCopy
   public ICommonsOrderedMap <String, String> getValueTrimmedMap (@NonNull @Nonempty final String... aPath)
   {
     final ICommonsOrderedMap <String, RequestParamMapItem> aMap = _getChildMapFully (aPath);

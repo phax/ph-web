@@ -18,6 +18,7 @@ package com.helger.smtp.transport.listener;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.smtp.listener.EmailDataTransportEvent;
 import com.helger.smtp.listener.IEmailDataTransportListener;
@@ -27,6 +28,7 @@ import com.helger.smtp.listener.IEmailDataTransportListener;
  *
  * @author Philip Helger
  */
+@Immutable
 public class DoNothingTransportListener implements IEmailDataTransportListener
 {
   @Override

@@ -18,6 +18,7 @@ package com.helger.web.fileupload.parse;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.web.fileupload.IFileItemFactory;
 
 /**
@@ -41,6 +42,7 @@ import com.helger.web.fileupload.IFileItemFactory;
  * @author Sean C. Sullivan
  * @version $Id: FileUpload.java 479484 2006-11-27 01:06:53Z jochen $
  */
+@NotThreadSafe
 public class FileUpload extends AbstractFileUploadBase
 {
   /**

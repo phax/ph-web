@@ -21,6 +21,7 @@ import java.nio.charset.Charset;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.ContainsSoftMigration;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.codec.base64.Base64;
@@ -36,6 +37,7 @@ import jakarta.activation.FileTypeMap;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class EmailAttachmentMicroTypeConverter implements IMicroTypeConverter <EmailAttachment>
 {
   private static final String ATTR_FILENAME = "filename";

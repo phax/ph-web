@@ -19,6 +19,7 @@ package com.helger.servlet.async;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.EHttpMethod;
 import com.helger.http.EHttpVersion;
 import com.helger.servlet.SafeHttpServletRequest;
@@ -33,6 +34,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 8.8.0
  */
+@NotThreadSafe
 public class ExtAsyncContext
 {
   private final AsyncContext m_aAsyncContext;

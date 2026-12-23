@@ -26,6 +26,9 @@ import org.xbill.DNS.Name;
 import org.xbill.DNS.SimpleResolver;
 import org.xbill.DNS.config.ResolverConfigProvider;
 
+import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsImmutableObject;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.ICommonsList;
 
@@ -35,6 +38,7 @@ import com.helger.collection.commons.ICommonsList;
  *
  * @author Philip Helger
  */
+@Immutable
 public class CustomServerConfigProvider implements ResolverConfigProvider
 {
   private final ICommonsList <InetSocketAddress> m_aServers;
@@ -49,12 +53,14 @@ public class CustomServerConfigProvider implements ResolverConfigProvider
   {}
 
   @NonNull
+  @ReturnsMutableCopy
   public List <InetSocketAddress> servers ()
   {
     return m_aServers.getClone ();
   }
 
   @NonNull
+  @ReturnsImmutableObject
   public List <Name> searchPaths ()
   {
     return Collections.emptyList ();

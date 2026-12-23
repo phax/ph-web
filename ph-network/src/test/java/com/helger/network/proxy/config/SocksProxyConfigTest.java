@@ -24,6 +24,8 @@ import java.net.Proxy;
 
 import org.junit.Test;
 
+import com.helger.unittest.support.TestHelper;
+
 /**
  * Test class for class {@link SocksProxyConfig}.
  *
@@ -52,6 +54,15 @@ public final class SocksProxyConfigTest
     {
       SocksProxyConfig.deactivateGlobally ();
     }
+  }
+
+  @Test
+  public void testEqualsHashCode ()
+  {
+    final SocksProxyConfig aPC = new SocksProxyConfig ("myserver", 4711);
+    TestHelper.testDefaultImplementationWithEqualContentObject (aPC, new SocksProxyConfig ("myserver", 4711));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aPC, new SocksProxyConfig ("myserver2", 4711));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aPC, new SocksProxyConfig ("myserver", 4712));
   }
 
   @Test

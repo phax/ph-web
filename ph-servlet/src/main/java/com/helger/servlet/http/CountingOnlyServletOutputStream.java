@@ -21,6 +21,7 @@ import java.io.IOException;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.servlet.io.AbstractServletOutputStream;
 
@@ -30,6 +31,7 @@ import com.helger.servlet.io.AbstractServletOutputStream;
  * @author Servlet Spec 3.1
  * @since 8.8.0
  */
+@NotThreadSafe
 public class CountingOnlyServletOutputStream extends AbstractServletOutputStream
 {
   private long m_nContentLength = 0;

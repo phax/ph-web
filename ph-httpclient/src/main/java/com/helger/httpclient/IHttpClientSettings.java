@@ -234,8 +234,12 @@ public interface IHttpClientSettings
 
   /**
    * @return <code>true</code> if cookies received in HTTP responses are stored and sent back on
-   *         subsequent requests, <code>false</code> if cookies are ignored.
+   *         subsequent requests, <code>false</code> if cookies are ignored. The default
+   *         implementation returns {@link HttpClientSettings#DEFAULT_COOKIE_MANAGEMENT_ENABLED}.
    * @since 11.6.0
    */
-  boolean isCookieManagementEnabled ();
+  default boolean isCookieManagementEnabled ()
+  {
+    return HttpClientSettings.DEFAULT_COOKIE_MANAGEMENT_ENABLED;
+  }
 }

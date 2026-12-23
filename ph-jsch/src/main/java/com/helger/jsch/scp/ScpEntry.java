@@ -23,7 +23,9 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 
+@Immutable
 public class ScpEntry
 {
   public enum EType
@@ -71,6 +73,7 @@ public class ScpEntry
     return m_sMode;
   }
 
+  @Nullable
   public String getName ()
   {
     return m_sName;

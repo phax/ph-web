@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
@@ -51,6 +52,7 @@ public interface IRequestParamContainer extends IAttributeContainerAny <String>
    *         value is an array of {@link IFileItem} it is not considered in the returned map!
    */
   @NonNull
+  @ReturnsMutableCopy
   default ICommonsMap <String, IFileItem> getAllUploadedFileItems ()
   {
     final ICommonsMap <String, IFileItem> ret = new CommonsHashMap <> ();
@@ -68,6 +70,7 @@ public interface IRequestParamContainer extends IAttributeContainerAny <String>
    *         objects from file uploads. The key of the map is the field name.
    */
   @NonNull
+  @ReturnsMutableCopy
   default ICommonsMap <String, IFileItem []> getAllUploadedFileItemsComplete ()
   {
     final ICommonsMap <String, IFileItem []> ret = new CommonsHashMap <> ();
@@ -90,6 +93,7 @@ public interface IRequestParamContainer extends IAttributeContainerAny <String>
    *         the content of {@link IFileItem} arrays.
    */
   @NonNull
+  @ReturnsMutableCopy
   default ICommonsList <IFileItem> getAllUploadedFileItemValues ()
   {
     final ICommonsList <IFileItem> ret = new CommonsArrayList <> ();

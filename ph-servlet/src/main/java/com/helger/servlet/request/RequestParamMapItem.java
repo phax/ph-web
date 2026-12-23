@@ -127,10 +127,10 @@ public final class RequestParamMapItem
       // Create a copy
       return new RequestParamMapItem (aItem);
     }
-    if (o instanceof final String s)
+    if (o instanceof final String sValue)
     {
       final RequestParamMapItem ret = new RequestParamMapItem ();
-      ret.m_sValue = s;
+      ret.m_sValue = sValue;
       return ret;
     }
     if (o instanceof final Map <?, ?> aMap)

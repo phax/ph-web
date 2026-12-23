@@ -29,6 +29,7 @@ import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.reflection.GenericReflection;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
@@ -118,6 +119,9 @@ public final class ServletHelper
     }
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @Nullable
   public static Object getRequestAttribute (@NonNull final ServletRequest aServletRequest,
@@ -138,6 +142,9 @@ public final class ServletHelper
     }
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @Nullable
   public static <T> T getRequestAttributeAs (@NonNull final ServletRequest aServletRequest,
@@ -146,6 +153,9 @@ public final class ServletHelper
     return GenericReflection.uncheckedCast (getRequestAttribute (aServletRequest, sAttrName));
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @NonNull
   @ReturnsMutableCopy
@@ -166,6 +176,9 @@ public final class ServletHelper
     }
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @NonNull
   @ReturnsMutableCopy
@@ -187,6 +200,9 @@ public final class ServletHelper
     }
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @Nullable
   public static String getRequestHeader (@NonNull final HttpServletRequest aServletRequest,
@@ -207,6 +223,9 @@ public final class ServletHelper
     }
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @CheckForSigned
   public static long getRequestDateHeader (@NonNull final HttpServletRequest aServletRequest,
@@ -482,6 +501,7 @@ public final class ServletHelper
    */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @Nullable
+  @ReturnsMutableObject
   public static Cookie [] getRequestCookies (@Nullable final HttpServletRequest aHttpRequest)
   {
     Cookie [] ret = null;
@@ -507,6 +527,7 @@ public final class ServletHelper
    * @param aCharset
    *        Character set to use. May be <code>null</code>.
    * @since 9.1.9
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
    */
   @Deprecated (forRemoval = true, since = "11.4.3")
   public static void setRequestCharacterEncoding (@NonNull final HttpServletRequest aHttpRequest,
@@ -523,6 +544,7 @@ public final class ServletHelper
    * @param sCharset
    *        Character set to use. May be <code>null</code>.
    * @since 9.1.9
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
    */
   @Deprecated (forRemoval = true, since = "11.4.3")
   public static void setRequestCharacterEncoding (@NonNull final HttpServletRequest aHttpRequest,
@@ -563,6 +585,9 @@ public final class ServletHelper
     return sPath;
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @CheckForSigned
   public static long getRequestContentLength (@NonNull final HttpServletRequest aHttpRequest)
@@ -581,6 +606,9 @@ public final class ServletHelper
     }
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @Nullable
   public static String getRequestContentType (@NonNull final HttpServletRequest aHttpRequest)
@@ -598,6 +626,9 @@ public final class ServletHelper
     }
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @Nullable
   public static String getRequestMethod (@NonNull final HttpServletRequest aHttpRequest)
@@ -615,6 +646,9 @@ public final class ServletHelper
     }
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @Nullable
   public static String getRequestProtocol (@NonNull final HttpServletRequest aHttpRequest)
@@ -632,6 +666,9 @@ public final class ServletHelper
     }
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @Nullable
   public static String getRequestScheme (@NonNull final HttpServletRequest aHttpRequest)
@@ -649,6 +686,9 @@ public final class ServletHelper
     }
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @Nullable
   public static String getRequestServerName (@NonNull final HttpServletRequest aHttpRequest)
@@ -666,6 +706,9 @@ public final class ServletHelper
     }
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @CheckForSigned
   public static int getRequestServerPort (@NonNull final HttpServletRequest aHttpRequest)
@@ -683,6 +726,9 @@ public final class ServletHelper
     }
   }
 
+  /**
+   * @deprecated Since 11.4.3; wrap the request with {@link SafeHttpServletRequest} instead
+   */
   @Deprecated (forRemoval = true, since = "11.4.3")
   @Nullable
   public static HttpSession getRequestSession (@NonNull final HttpServletRequest aHttpRequest, final boolean bCreate)

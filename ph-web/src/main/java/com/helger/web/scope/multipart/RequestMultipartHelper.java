@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.io.stream.StreamHelper;
@@ -46,6 +47,7 @@ import com.helger.web.progress.ProgressListenerProvider;
 
 import jakarta.servlet.http.HttpServletRequest;
 
+@ThreadSafe
 public final class RequestMultipartHelper
 {
   /**

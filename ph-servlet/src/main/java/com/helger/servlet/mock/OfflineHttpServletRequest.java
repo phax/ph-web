@@ -19,6 +19,7 @@ package com.helger.servlet.mock;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.servlet.annotation.IsOffline;
 
 import jakarta.servlet.ServletContext;
@@ -44,96 +45,125 @@ public class OfflineHttpServletRequest extends MockHttpServletRequest
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getScheme ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getServerName ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getProtocol ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @UnsupportedOperation
   public int getServerPort ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getMethod ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getPathInfo ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getPathTranslated ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getQueryString ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getRemoteHost ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getRemoteAddr ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getAuthType ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @UnsupportedOperation
   public int getRemotePort ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getRemoteUser ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getContentType ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @UnsupportedOperation
   public int getContentLength ()
   {
     throw new UnsupportedOperationException ();
   }
 
   @Override
+  @Nullable
+  @UnsupportedOperation
   public String getServletPath ()
   {
     throw new UnsupportedOperationException ();

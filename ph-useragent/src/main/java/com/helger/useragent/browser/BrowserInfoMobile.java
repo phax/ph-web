@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.base.version.Version;
 
@@ -29,6 +30,7 @@ import com.helger.base.version.Version;
  *
  * @author Philip Helger
  */
+@Immutable
 public class BrowserInfoMobile extends BrowserInfo
 {
   /** Is it not */

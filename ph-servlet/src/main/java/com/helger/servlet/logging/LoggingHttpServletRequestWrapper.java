@@ -31,6 +31,7 @@ import java.util.Set;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.CGlobal;
@@ -47,6 +48,7 @@ import jakarta.servlet.ServletInputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletRequestWrapper;
 
+@NotThreadSafe
 public class LoggingHttpServletRequestWrapper extends HttpServletRequestWrapper
 {
   /**
@@ -98,6 +100,7 @@ public class LoggingHttpServletRequestWrapper extends HttpServletRequestWrapper
   }
 
   @Override
+  @NonNull
   public ServletInputStream getInputStream () throws IOException
   {
     if (ArrayHelper.isEmpty (m_aContent))
@@ -107,6 +110,7 @@ public class LoggingHttpServletRequestWrapper extends HttpServletRequestWrapper
   }
 
   @Override
+  @NonNull
   public BufferedReader getReader () throws IOException
   {
     if (ArrayHelper.isEmpty (m_aContent))
@@ -193,9 +197,9 @@ public class LoggingHttpServletRequestWrapper extends HttpServletRequestWrapper
       }
       return StringHelper.isEmpty (sNormalizedContent) ? "[EMPTY]" : sNormalizedContent;
     }
-    catch (final IOException e)
+    catch (final IOException ex)
     {
-      throw new IllegalStateException (e);
+      throw new IllegalStateException (ex);
     }
   }
 

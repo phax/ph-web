@@ -27,7 +27,9 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.clone.ICloneable;
 import com.helger.base.concurrent.ThreadHelper;
@@ -44,6 +46,7 @@ import com.jcraft.jsch.Session;
  *
  * @see com.jcraft.jsch.ChannelExec
  */
+@NotThreadSafe
 public class CommandRunner implements AutoCloseable, ICloneable <CommandRunner>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (CommandRunner.class);
@@ -91,7 +94,7 @@ public class CommandRunner implements AutoCloseable, ICloneable <CommandRunner>
    * are comfortable with buffering up all of that data in memory. Otherwise, use
    * {@link #open(String)}, which allows you to work with the underlying streams.
    *
-   * @param command
+   * @param sCommand
    *        The command to execute
    * @return The resulting data
    * @throws JSchException
@@ -100,14 +103,15 @@ public class CommandRunner implements AutoCloseable, ICloneable <CommandRunner>
    *         If unable to read the result data
    */
   @NonNull
-  public ExecuteResult execute (final String command) throws JSchException, IOException
+  public ExecuteResult execute (final String sCommand) throws JSchException, IOException
   {
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("executing " + command + " on " + m_aSessionManager.getAsString ());
+      LOGGER.debug ("executing " + sCommand + " on " + m_aSessionManager.getAsString ());
 
     final Session aSession = m_aSessionManager.getSession ();
 
-    // Using the synchronized BAOS is okay here
+    // The synchronised ByteArrayOutputStream is used on purpose: the JSch session thread writes
+    // into it, while this thread reads it afterwards
     try (final ByteArrayOutputStream aStdErr = new ByteArrayOutputStream ();
          final ByteArrayOutputStream aStdOut = new ByteArrayOutputStream ())
     {
@@ -115,7 +119,7 @@ public class CommandRunner implements AutoCloseable, ICloneable <CommandRunner>
       ChannelExecWrapper aChannel = null;
       try
       {
-        aChannel = new ChannelExecWrapper (aSession, command, null, aStdOut, aStdErr);
+        aChannel = new ChannelExecWrapper (aSession, sCommand, null, aStdOut, aStdErr);
       }
       finally
       {
@@ -167,11 +171,11 @@ public class CommandRunner implements AutoCloseable, ICloneable <CommandRunner>
     private final String m_sStderr;
     private final String m_sStdout;
 
-    public ExecuteResult (final int exitCode, final String stdout, final String stderr)
+    public ExecuteResult (final int nExitCode, final String sStdout, final String sStderr)
     {
-      m_nExitCode = exitCode;
-      m_sStderr = stderr;
-      m_sStdout = stdout;
+      m_nExitCode = nExitCode;
+      m_sStderr = sStderr;
+      m_sStdout = sStdout;
     }
 
     /**
@@ -190,6 +194,7 @@ public class CommandRunner implements AutoCloseable, ICloneable <CommandRunner>
      *
      * @return The text written to STDERR
      */
+    @Nullable
     public String getStderr ()
     {
       return m_sStderr;
@@ -201,6 +206,7 @@ public class CommandRunner implements AutoCloseable, ICloneable <CommandRunner>
      *
      * @return The text written to STDOUT
      */
+    @Nullable
     public String getStdout ()
     {
       return m_sStdout;
@@ -227,9 +233,9 @@ public class CommandRunner implements AutoCloseable, ICloneable <CommandRunner>
 
     public ChannelExecWrapper (@NonNull final Session aSession,
                                @NonNull final String sCommand,
-                               @Nullable final InputStream aStdIn,
-                               @Nullable final OutputStream aStdOut,
-                               @Nullable final OutputStream aStdErr) throws JSchException
+                               @Nullable @WillCloseWhenClosed final InputStream aStdIn,
+                               @Nullable @WillCloseWhenClosed final OutputStream aStdOut,
+                               @Nullable @WillCloseWhenClosed final OutputStream aStdErr) throws JSchException
     {
       m_sCommand = sCommand;
       m_aChannel = (ChannelExec) aSession.openChannel ("exec");
@@ -275,11 +281,11 @@ public class CommandRunner implements AutoCloseable, ICloneable <CommandRunner>
           StreamHelper.close (m_aStdIn);
           StreamHelper.close (m_aStdOut);
           StreamHelper.close (m_aStdErr);
-          int i = 0;
+          int nWaitCount = 0;
           while (!m_aChannel.isClosed ())
           {
             if (LOGGER.isTraceEnabled ())
-              LOGGER.trace ("waiting for exit " + (i++));
+              LOGGER.trace ("waiting for exit " + (nWaitCount++));
             ThreadHelper.sleep (50);
           }
           nExitCode = m_aChannel.getExitStatus ();

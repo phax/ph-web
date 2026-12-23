@@ -30,6 +30,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.httpclient.HttpClientHelper;
 import com.helger.xml.microdom.IMicroDocument;
@@ -40,6 +41,7 @@ import com.helger.xml.microdom.serialize.MicroReader;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ResponseHandlerMicroDom implements HttpClientResponseHandler <IMicroDocument>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ResponseHandlerMicroDom.class);

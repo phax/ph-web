@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.jcraft.jsch.JSchException;
@@ -33,6 +34,7 @@ import com.jcraft.jsch.Session;
  * time you obtain your session through a call to {@link #getSession()} the current session will
  * have its connection verified, and will reconnect if necessary.
  */
+@NotThreadSafe
 public class SessionManager implements AutoCloseable
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SessionManager.class);

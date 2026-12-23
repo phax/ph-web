@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.string.StringHelper;
 import com.helger.cache.regex.RegExHelper;
@@ -40,6 +41,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+@NotThreadSafe
 public class LoggingFilter extends AbstractHttpServletFilter
 {
   private static final AtomicBoolean ENABLED = new AtomicBoolean (true);
@@ -121,19 +123,19 @@ public class LoggingFilter extends AbstractHttpServletFilter
 
   @NonNull
   @OverrideOnDemand
-  protected String getResponseDescription (@NonNull final LoggingHttpServletResponseWrapper responseWrapper)
+  protected String getResponseDescription (@NonNull final LoggingHttpServletResponseWrapper aResponseWrapper)
   {
     final LoggingResponse aLoggingResponse = new LoggingResponse ();
-    aLoggingResponse.setStatus (responseWrapper.getStatus ());
-    aLoggingResponse.setHeaders (SensitiveHeaderHelper.getMaskedHeaderMap (ResponseHelper.getResponseHeaderMap (responseWrapper)));
-    final String content = responseWrapper.getContentAsString ();
+    aLoggingResponse.setStatus (aResponseWrapper.getStatus ());
+    aLoggingResponse.setHeaders (SensitiveHeaderHelper.getMaskedHeaderMap (ResponseHelper.getResponseHeaderMap (aResponseWrapper)));
+    final String sContent = aResponseWrapper.getContentAsString ();
     if (m_aLogger.isTraceEnabled () || m_nMaxContentSize <= 0)
     {
-      aLoggingResponse.setBody (content);
+      aLoggingResponse.setBody (sContent);
     }
     else
     {
-      aLoggingResponse.setBody (content.substring (0, Math.min (content.length (), m_nMaxContentSize)));
+      aLoggingResponse.setBody (sContent.substring (0, Math.min (sContent.length (), m_nMaxContentSize)));
     }
     return aLoggingResponse.getAsJson ().getAsJsonString ();
   }

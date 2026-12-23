@@ -27,6 +27,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
@@ -46,6 +47,7 @@ import com.helger.io.file.FileHelper;
  * @author gaxzerow
  * @version $Id: DeferredFileOutputStream.java 736890 2009-01-23 02:02:22Z niallp $
  */
+@NotThreadSafe
 public class DeferredFileOutputStream extends AbstractThresholdingOutputStream
 {
   /**
@@ -96,6 +98,7 @@ public class DeferredFileOutputStream extends AbstractThresholdingOutputStream
    *            if an error occurs.
    */
   @Override
+  @NonNull
   protected OutputStream getStream () throws IOException
   {
     return m_aCurrentOS;

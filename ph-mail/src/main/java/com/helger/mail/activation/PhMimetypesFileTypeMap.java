@@ -16,6 +16,7 @@
  */
 package com.helger.mail.activation;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.io.resource.ClassPathResource;
 
 import jakarta.activation.MimetypesFileTypeMap;
@@ -31,6 +32,7 @@ import jakarta.activation.MimetypesFileTypeMap;
  * @author Philip Helger
  * @since 9.1.5
  */
+@ThreadSafe ("The modifying methods of MimetypesFileTypeMap are synchronised")
 public class PhMimetypesFileTypeMap extends MimetypesFileTypeMap
 {
   public PhMimetypesFileTypeMap ()

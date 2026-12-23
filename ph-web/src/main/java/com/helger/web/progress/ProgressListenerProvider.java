@@ -20,6 +20,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.spi.ServiceLoaderHelper;
 
 /**
@@ -27,6 +28,7 @@ import com.helger.base.spi.ServiceLoaderHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class ProgressListenerProvider
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ProgressListenerProvider.class);

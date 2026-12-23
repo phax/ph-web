@@ -21,6 +21,7 @@ import java.nio.charset.Charset;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.ContainsSoftMigration;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.string.StringParser;
@@ -35,6 +36,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverter;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class SMTPSettingsMicroTypeConverter implements IMicroTypeConverter <SMTPSettings>
 {
   private static final String ATTR_HOST = "host";

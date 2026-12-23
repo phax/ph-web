@@ -19,6 +19,7 @@ package com.helger.useragent.uaprofile;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsCollection;
 
 /**
@@ -29,9 +30,11 @@ import com.helger.collection.commons.ICommonsCollection;
 public interface IUAProfileHeaderProvider
 {
   @NonNull
+  @ReturnsMutableCopy
   ICommonsCollection <String> getAllHeaderNames ();
 
   @NonNull
+  @ReturnsMutableCopy
   ICommonsCollection <String> getHeaders (@Nullable String sName);
 
   @Nullable

@@ -19,16 +19,18 @@ package com.helger.jsch.tunnel;
 import java.io.Closeable;
 import java.io.IOException;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.collection.commons.CommonsHashMap;
+import com.helger.collection.commons.ICommonsMap;
 import com.helger.jsch.session.ISessionFactory;
 import com.jcraft.jsch.JSchException;
 import com.jcraft.jsch.Session;
@@ -37,27 +39,28 @@ import com.jcraft.jsch.Session;
  * A TunnelConnection represents an ssh connection that opens one or more
  * {@link com.helger.jsch.tunnel.Tunnel Tunnel's}.
  */
+@NotThreadSafe
 public class TunnelConnection implements Closeable
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (TunnelConnection.class);
 
-  private final Map <String, Tunnel> m_aTunnelsByDestination;
+  private final ICommonsMap <String, Tunnel> m_aTunnelsByDestination;
   private final ISessionFactory m_aSessionFactory;
   private final Iterable <Tunnel> m_aTunnels;
   private Session m_aSession;
 
   @NonNull
   @Nonempty
-  private static String _hostnamePortKey (final String hostname, final int port)
+  private static String _hostnamePortKey (final String sHostname, final int nPort)
   {
-    return hostname + ":" + port;
+    return sHostname + ":" + nPort;
   }
 
   @NonNull
   @Nonempty
-  private static String _hostnamePortKey (@NonNull final Tunnel tunnel)
+  private static String _hostnamePortKey (@NonNull final Tunnel aTunnel)
   {
-    return _hostnamePortKey (tunnel.getDestinationHostname (), tunnel.getDestinationPort ());
+    return _hostnamePortKey (aTunnel.getDestinationHostname (), aTunnel.getDestinationPort ());
   }
 
   /**
@@ -66,54 +69,54 @@ public class TunnelConnection implements Closeable
    * {@link com.helger.jsch.tunnel.Tunnel#Tunnel(int, String, int) Tunnel(localPort,
    * destinationHostname, destinationPort)}.
    *
-   * @param sessionFactory
+   * @param aSessionFactory
    *        The sessionFactory
-   * @param localPort
+   * @param nLocalPort
    *        The local port to bind to
-   * @param destinationHostname
+   * @param sDestinationHostname
    *        The destination hostname to tunnel to
-   * @param destinationPort
+   * @param nDestinationPort
    *        The destination port to tunnel to
    */
-  public TunnelConnection (final ISessionFactory sessionFactory,
-                           final int localPort,
-                           final String destinationHostname,
-                           final int destinationPort)
+  public TunnelConnection (final ISessionFactory aSessionFactory,
+                           final int nLocalPort,
+                           final String sDestinationHostname,
+                           final int nDestinationPort)
   {
-    this (sessionFactory, new Tunnel (localPort, destinationHostname, destinationPort));
+    this (aSessionFactory, new Tunnel (nLocalPort, sDestinationHostname, nDestinationPort));
   }
 
   /**
    * Creates a TunnelConnection using the the <code>sessionFactory</code> to obtain its ssh
    * connection with a list of {@link com.helger.jsch.tunnel.Tunnel Tunnel's}.
    *
-   * @param sessionFactory
+   * @param aSessionFactory
    *        The sessionFactory
-   * @param tunnels
+   * @param aTunnels
    *        The tunnels
    */
-  public TunnelConnection (final ISessionFactory sessionFactory, final Tunnel... tunnels)
+  public TunnelConnection (final ISessionFactory aSessionFactory, final Tunnel... aTunnels)
   {
-    this (sessionFactory, Arrays.asList (tunnels));
+    this (aSessionFactory, Arrays.asList (aTunnels));
   }
 
   /**
    * Creates a TunnelConnection using the the <code>sessionFactory</code> to obtain its ssh
    * connection with a list of {@link com.helger.jsch.tunnel.Tunnel Tunnel's}.
    *
-   * @param sessionFactory
+   * @param aSessionFactory
    *        The sessionFactory
-   * @param tunnels
+   * @param aTunnels
    *        The tunnels
    */
-  public TunnelConnection (final ISessionFactory sessionFactory, final List <Tunnel> tunnels)
+  public TunnelConnection (final ISessionFactory aSessionFactory, final List <Tunnel> aTunnels)
   {
-    m_aSessionFactory = sessionFactory;
-    m_aTunnels = tunnels;
-    m_aTunnelsByDestination = new HashMap <> ();
+    m_aSessionFactory = aSessionFactory;
+    m_aTunnels = aTunnels;
+    m_aTunnelsByDestination = new CommonsHashMap <> ();
 
-    for (final Tunnel tunnel : tunnels)
-      m_aTunnelsByDestination.put (_hostnamePortKey (tunnel), tunnel);
+    for (final Tunnel aTunnel : aTunnels)
+      m_aTunnelsByDestination.put (_hostnamePortKey (aTunnel), aTunnel);
   }
 
   /**
@@ -128,9 +131,9 @@ public class TunnelConnection implements Closeable
     m_aSession = null;
 
     // unnecessary, but seems right to undo what we did
-    for (final Tunnel tunnel : m_aTunnels)
+    for (final Tunnel aTunnel : m_aTunnels)
     {
-      tunnel.setAssignedLocalPort (0);
+      aTunnel.setAssignedLocalPort (0);
     }
   }
 
@@ -138,15 +141,16 @@ public class TunnelConnection implements Closeable
    * Returns the tunnel matching the supplied values, or <code>null</code> if there isn't one that
    * matches.
    *
-   * @param destinationHostname
+   * @param sDestinationHostname
    *        The tunnels destination hostname
-   * @param destinationPort
+   * @param nDestinationPort
    *        The tunnels destination port
    * @return The tunnel matching the supplied values
    */
-  public Tunnel getTunnel (final String destinationHostname, final int destinationPort)
+  @Nullable
+  public Tunnel getTunnel (final String sDestinationHostname, final int nDestinationPort)
   {
-    return m_aTunnelsByDestination.get (_hostnamePortKey (destinationHostname, destinationPort));
+    return m_aTunnelsByDestination.get (_hostnamePortKey (sDestinationHostname, nDestinationPort));
   }
 
   /**
@@ -218,9 +222,9 @@ public class TunnelConnection implements Closeable
   @Nonempty
   public String getAsString ()
   {
-    final StringBuilder ret = new StringBuilder (m_aSessionFactory.getAsString ());
-    for (final Tunnel tunnel : m_aTunnels)
-      ret.append (" -L ").append (tunnel);
-    return ret.toString ();
+    final StringBuilder aSB = new StringBuilder (m_aSessionFactory.getAsString ());
+    for (final Tunnel aTunnel : m_aTunnels)
+      aSB.append (" -L ").append (aTunnel);
+    return aSB.toString ();
   }
 }

@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.base.version.Version;
 import com.helger.useragent.spider.WebSpiderInfo;
@@ -30,6 +31,7 @@ import com.helger.useragent.spider.WebSpiderInfo;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BrowserInfoSpider extends BrowserInfo
 {
   /** Is it not */
@@ -55,6 +57,7 @@ public class BrowserInfoSpider extends BrowserInfo
   }
 
   @Override
+  @Nullable
   public String getDisplayText (@NonNull final Locale aContentLocale)
   {
     return getSearchEngineName ();

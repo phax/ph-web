@@ -25,6 +25,8 @@ import java.net.URL;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 import jakarta.activation.DataHandler;
 import jakarta.activation.DataSource;
 
@@ -39,6 +41,7 @@ import jakarta.activation.DataSource;
  * @author Jitendra Kotamraju
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractStreamingDataHandler extends DataHandler implements Closeable
 {
   private String m_sHrefCid;

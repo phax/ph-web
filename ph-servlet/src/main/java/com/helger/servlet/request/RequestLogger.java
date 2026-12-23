@@ -26,6 +26,7 @@ import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringImplode;
 import com.helger.cache.clazz.AnnotationUsageCache;
@@ -129,7 +130,11 @@ public final class RequestLogger
   {
     aSB.append ("Request:\n");
     for (final Map.Entry <String, String> aEntry : aRequestFieldMap.entrySet ())
-      aSB.append ("  ").append (aEntry.getKey ()).append (" = ").append (aEntry.getValue ()).append ('\n');
+      aSB.append ("  ")
+         .append (aEntry.getKey ())
+         .append (" = ")
+         .append (LogEscapeHelper.getEscaped (aEntry.getValue ()))
+         .append ('\n');
   }
 
   public static void debugAppendRequestHeader (@NonNull final HttpHeaderMap aRequestHeaderMap,
@@ -137,10 +142,11 @@ public final class RequestLogger
   {
     aSB.append ("Headers:\n");
     // Also iterate the sensitive headers - we want all for debugging
-    aRequestHeaderMap.forEachHeaderLine (x -> aSB.append ("  ").append (x).append ('\n'), true);
+    aRequestHeaderMap.forEachHeaderLine (x -> aSB.append ("  ").append (LogEscapeHelper.getEscaped (x)).append ('\n'), true);
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public static ICommonsOrderedMap <String, String> getRequestParameterMap (@NonNull final HttpServletRequest aHttpRequest)
   {
     final SafeHttpServletRequest aSafeHttpRequest = SafeHttpServletRequest.wrap (aHttpRequest);
@@ -156,7 +162,11 @@ public final class RequestLogger
   {
     aSB.append ("Request parameters:\n");
     for (final Map.Entry <String, String> aEntry : aRequestParameterMap.entrySet ())
-      aSB.append ("  ").append (aEntry.getKey ()).append (" = '").append (aEntry.getValue ()).append ("'\n");
+      aSB.append ("  ")
+         .append (LogEscapeHelper.getEscaped (aEntry.getKey ()))
+         .append (" = '")
+         .append (LogEscapeHelper.getEscaped (aEntry.getValue ()))
+         .append ("'\n");
   }
 
   @NonNull
@@ -187,7 +197,7 @@ public final class RequestLogger
       {
         // Don't log the cookie values - they may contain the session ID
         aSB.append ("  ")
-           .append (aCookie.getName ())
+           .append (LogEscapeHelper.getEscaped (aCookie.getName ()))
            .append (" = ")
            .append (SensitiveHeaderHelper.MASKED_VALUE)
            .append ('\n');

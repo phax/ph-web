@@ -20,12 +20,15 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.jsch.session.ISessionFactory;
 import com.jcraft.jsch.JSchException;
 
+@NotThreadSafe
 public class ScpFileInputStream extends InputStream
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ScpFileInputStream.class);
@@ -42,11 +45,13 @@ public class ScpFileInputStream extends InputStream
     m_aScpEntry = m_aIS.getNextEntry ();
   }
 
+  @Nullable
   public String getMode ()
   {
     return m_aScpEntry.getMode ();
   }
 
+  @Nullable
   public String getName ()
   {
     return m_aScpEntry.getName ();

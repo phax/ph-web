@@ -40,7 +40,7 @@ import com.helger.dns.naptr.NaptrLookup.NaptrLookupBuilder;
  *
  * @author Philip Helger
  */
-public class NaptrLookupTest
+public final class NaptrLookupTest
 {
   @Test
   public void testELookupNetworkMode ()

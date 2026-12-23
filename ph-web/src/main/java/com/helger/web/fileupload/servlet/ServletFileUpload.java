@@ -20,6 +20,7 @@ import java.io.IOException;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.web.fileupload.IFileItem;
@@ -53,6 +54,7 @@ import jakarta.servlet.http.HttpServletRequest;
  * @author Sean C. Sullivan
  * @version $Id: ServletFileUpload.java 479484 2006-11-27 01:06:53Z jochen $
  */
+@NotThreadSafe
 public class ServletFileUpload extends FileUpload
 {
   /**

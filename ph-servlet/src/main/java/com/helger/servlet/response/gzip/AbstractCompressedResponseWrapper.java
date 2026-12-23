@@ -89,9 +89,9 @@ public abstract class AbstractCompressedResponseWrapper extends StatusAwareHttpR
       {
         m_aCompressedOS.doNotCompress ("requested from response wrapper");
       }
-      catch (final IOException e)
+      catch (final IOException ex)
       {
-        throw new IllegalStateException (e);
+        throw new IllegalStateException (ex);
       }
   }
 

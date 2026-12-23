@@ -26,12 +26,14 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.jsch.session.ISessionFactory;
 import com.jcraft.jsch.JSchException;
 
+@NotThreadSafe ("The path array is not copied")
 public class ScpFile
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ScpFile.class);
@@ -52,68 +54,68 @@ public class ScpFile
     m_aPath = aPath;
   }
 
-  public void copyFrom (@NonNull final File file) throws IOException, JSchException
+  public void copyFrom (@NonNull final File aFile) throws IOException, JSchException
   {
-    copyFrom (file, null);
+    copyFrom (aFile, null);
   }
 
-  public void copyFrom (@NonNull final File file, @Nullable final String mode) throws IOException, JSchException
+  public void copyFrom (@NonNull final File aFile, @Nullable final String sMode) throws IOException, JSchException
   {
-    try (final FileInputStream from = new FileInputStream (file);
-         final ScpFileOutputStream to = mode == null ? getOutputStream (file.length ())
-                                                     : getOutputStream (file.length (), mode))
+    try (final FileInputStream aFromIS = new FileInputStream (aFile);
+         final ScpFileOutputStream aToOS = sMode == null ? getOutputStream (aFile.length ())
+                                                         : getOutputStream (aFile.length (), sMode))
     {
-      StreamHelper.copyInputStreamToOutputStream (from, to);
+      StreamHelper.copyInputStreamToOutputStream (aFromIS, aToOS);
     }
   }
 
   public void copyTo (@NonNull final File aFile) throws JSchException, IOException
   {
-    try (final ScpFileInputStream from = getInputStream ())
+    try (final ScpFileInputStream aFromIS = getInputStream ())
     {
-      final String name = from.getName ();
-      final String mode = from.getMode ();
-      File file = aFile;
-      if (file.isDirectory ())
+      final String sName = aFromIS.getName ();
+      final String sMode = aFromIS.getMode ();
+      File aTargetFile = aFile;
+      if (aTargetFile.isDirectory ())
       {
         // The name is provided by the remote server and must not escape the target directory
-        if (StringHelper.isEmpty (name) ||
-            ".".equals (name) ||
-            "..".equals (name) ||
-            name.indexOf ('/') >= 0 ||
-            name.indexOf ('\\') >= 0)
-          throw new IOException ("Invalid file name '" + name + "' received from remote server");
-        file = new File (file, name);
+        if (StringHelper.isEmpty (sName) ||
+            ".".equals (sName) ||
+            "..".equals (sName) ||
+            sName.indexOf ('/') >= 0 ||
+            sName.indexOf ('\\') >= 0)
+          throw new IOException ("Invalid file name '" + sName + "' received from remote server");
+        aTargetFile = new File (aTargetFile, sName);
       }
 
-      try (final FileOutputStream to = new FileOutputStream (file))
+      try (final FileOutputStream aToOS = new FileOutputStream (aTargetFile))
       {
-        StreamHelper.copyInputStreamToOutputStream (from, to);
+        StreamHelper.copyInputStreamToOutputStream (aFromIS, aToOS);
       }
 
       // attempt to set file mode - after the file was created
-      final int userPerm = Character.getNumericValue (mode.charAt (1));
-      final int otherPerm = Character.getNumericValue (mode.charAt (3));
-      if ((userPerm & 1) == 1)
+      final int nUserPerm = Character.getNumericValue (sMode.charAt (1));
+      final int nOtherPerm = Character.getNumericValue (sMode.charAt (3));
+      if ((nUserPerm & 1) == 1)
       {
-        final boolean bOwnerOnly = (otherPerm & 1) != 1;
-        final boolean bSuccess = file.setExecutable (true, bOwnerOnly);
-        if (!bSuccess)
-          LOGGER.debug ("Failed to call setExecutable(true, " + bOwnerOnly + ") on " + file);
+        final boolean bOwnerOnly = (nOtherPerm & 1) != 1;
+        final boolean bSuccess = aTargetFile.setExecutable (true, bOwnerOnly);
+        if (!bSuccess && LOGGER.isDebugEnabled ())
+          LOGGER.debug ("Failed to call setExecutable(true, " + bOwnerOnly + ") on " + aTargetFile);
       }
-      if ((userPerm & 2) == 2)
+      if ((nUserPerm & 2) == 2)
       {
-        final boolean bOwnerOnly = (otherPerm & 2) != 2;
-        final boolean bSuccess = file.setWritable (true, bOwnerOnly);
-        if (!bSuccess)
-          LOGGER.debug ("Failed to call setWritable(true, " + bOwnerOnly + ") on " + file);
+        final boolean bOwnerOnly = (nOtherPerm & 2) != 2;
+        final boolean bSuccess = aTargetFile.setWritable (true, bOwnerOnly);
+        if (!bSuccess && LOGGER.isDebugEnabled ())
+          LOGGER.debug ("Failed to call setWritable(true, " + bOwnerOnly + ") on " + aTargetFile);
       }
-      if ((userPerm & 4) == 4)
+      if ((nUserPerm & 4) == 4)
       {
-        final boolean bOwnerOnly = (otherPerm & 4) != 4;
-        final boolean bSuccess = file.setReadable (true, bOwnerOnly);
-        if (!bSuccess)
-          LOGGER.debug ("Failed to call setReadable(true, " + bOwnerOnly + ") on " + file);
+        final boolean bOwnerOnly = (nOtherPerm & 4) != 4;
+        final boolean bSuccess = aTargetFile.setReadable (true, bOwnerOnly);
+        if (!bSuccess && LOGGER.isDebugEnabled ())
+          LOGGER.debug ("Failed to call setReadable(true, " + bOwnerOnly + ") on " + aTargetFile);
       }
     }
   }
@@ -138,22 +140,22 @@ public class ScpFile
   }
 
   @NonNull
-  private ScpFileOutputStream _getOutputStream (final ScpEntry scpEntry) throws JSchException, IOException
+  private ScpFileOutputStream _getOutputStream (final ScpEntry aScpEntry) throws JSchException, IOException
   {
-    return new ScpFileOutputStream (m_aSessionFactory, getDirectory (), scpEntry);
+    return new ScpFileOutputStream (m_aSessionFactory, getDirectory (), aScpEntry);
   }
 
   @NonNull
-  public ScpFileOutputStream getOutputStream (final long size) throws JSchException, IOException
+  public ScpFileOutputStream getOutputStream (final long nSize) throws JSchException, IOException
   {
-    return _getOutputStream (ScpEntry.newFile (getFilename (), size));
+    return _getOutputStream (ScpEntry.newFile (getFilename (), nSize));
   }
 
   @NonNull
-  public ScpFileOutputStream getOutputStream (final long size,
-                                              @Nullable final String mode) throws JSchException, IOException
+  public ScpFileOutputStream getOutputStream (final long nSize,
+                                              @Nullable final String sMode) throws JSchException, IOException
   {
-    return _getOutputStream (ScpEntry.newFile (getFilename (), size, mode));
+    return _getOutputStream (ScpEntry.newFile (getFilename (), nSize, sMode));
   }
 
   @NonNull

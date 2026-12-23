@@ -22,6 +22,7 @@ import java.io.OutputStream;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.iface.IHasInputStream;
@@ -35,6 +36,7 @@ import jakarta.activation.DataSource;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class InputStreamProviderDataSource implements IExtendedDataSource
 {
   private final IHasInputStream m_aISP;

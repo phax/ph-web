@@ -22,7 +22,9 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.url.CURL;
 import com.helger.servlet.response.UnifiedResponse;
@@ -34,6 +36,7 @@ import com.helger.xservlet.handler.simple.IXServletSimpleHandler;
  *
  * @author Philip Helger
  */
+@Immutable
 public class RedirectToServletXServletHandler implements IXServletSimpleHandler
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (RedirectToServletXServletHandler.class);
@@ -95,7 +98,7 @@ public class RedirectToServletXServletHandler implements IXServletSimpleHandler
     final String sRedirectURL = getRedirectURL (aRequestScope);
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("Sending redirect to '" + sRedirectURL + "'");
+      LOGGER.debug ("Sending redirect to '" + LogEscapeHelper.getEscaped (sRedirectURL) + "'");
 
     aUnifiedResponse.setRedirect (sRedirectURL);
   }

@@ -81,8 +81,8 @@ import jakarta.mail.internet.MimeMessage;
  */
 public final class MainTransport implements ConnectionListener, TransportListener
 {
-  static String msgText = "This is a message body.\nHere's the second line.";
-  static String msgText2 = "\nThis was sent by transport.java demo program.";
+  static String s_sMsgText = "This is a message body.\nHere's the second line.";
+  static String s_sMsgText2 = "\nThis was sent by transport.java demo program.";
 
   public static void main (final String [] args)
   {
@@ -150,7 +150,7 @@ public final class MainTransport implements ConnectionListener, TransportListene
       msg.setRecipients (Message.RecipientType.TO, toAddr);
       msg.setSubject ("JavaMail APIs transport.java Test");
       msg.setSentDate (new Date ()); // Date: header
-      msg.setContent (msgText + msgText2, "text/plain");
+      msg.setContent (s_sMsgText + s_sMsgText2, "text/plain");
       msg.saveChanges ();
 
       // get the smtp transport for the address

@@ -46,18 +46,18 @@ public final class TunnelConnectionTest
   private static ISessionFactory s_aSessionFactory;
   private static NonBlockingProperties s_aProperties;
 
-  private final String expected = "This will be amazing if it works";
+  private final String m_sExpected = "This will be amazing if it works";
   // Must be a StringBuffer
-  private StringBuffer serviceBuffer;
-  private final int servicePort = 59703;
-  private Thread serviceThread;
+  private StringBuffer m_aServiceBuffer;
+  private final int m_nServicePort = 59703;
+  private Thread m_aServiceThread;
 
-  private final ReentrantLock serviceLock = new ReentrantLock ();
-  private final Condition serviceBufferReady = serviceLock.newCondition ();
-  private final Condition serviceConnectAccepted = serviceLock.newCondition ();
-  private final Condition serviceConnected = serviceLock.newCondition ();
-  private final Condition serviceReady = serviceLock.newCondition ();
-  private final Condition serviceWrittenTo = serviceLock.newCondition ();
+  private final ReentrantLock m_aServiceLock = new ReentrantLock ();
+  private final Condition m_aServiceBufferReady = m_aServiceLock.newCondition ();
+  private final Condition m_aServiceConnectAccepted = m_aServiceLock.newCondition ();
+  private final Condition m_aServiceConnected = m_aServiceLock.newCondition ();
+  private final Condition m_aServiceReady = m_aServiceLock.newCondition ();
+  private final Condition m_aServiceWrittenTo = m_aServiceLock.newCondition ();
 
   @BeforeClass
   public static void initializeClass ()
@@ -68,7 +68,7 @@ public final class TunnelConnectionTest
   @After
   public void afterTest () throws InterruptedException
   {
-    serviceThread.join ();
+    m_aServiceThread.join ();
   }
 
   @Before
@@ -77,132 +77,132 @@ public final class TunnelConnectionTest
     // skip tests if properties not set
     Assume.assumeNotNull (s_aProperties);
 
-    serviceBuffer = new StringBuffer ();
-    serviceThread = new Thread (() -> {
-      serviceLock.lock ();
-      try (final ServerSocket serverSocket = new ServerSocket (servicePort))
+    m_aServiceBuffer = new StringBuffer ();
+    m_aServiceThread = new Thread (() -> {
+      m_aServiceLock.lock ();
+      try (final ServerSocket aServerSocket = new ServerSocket (m_nServicePort))
       {
-        LOGGER.info ("opening service on port " + servicePort);
-        serviceReady.signalAll ();
-        serviceConnected.await ();
+        LOGGER.info ("opening service on port " + m_nServicePort);
+        m_aServiceReady.signalAll ();
+        m_aServiceConnected.await ();
         LOGGER.info ("waiting for connection");
-        try (InputStream inputStream = serverSocket.accept ().getInputStream ())
+        try (InputStream aIS = aServerSocket.accept ().getInputStream ())
         {
-          serviceConnectAccepted.signalAll ();
+          m_aServiceConnectAccepted.signalAll ();
           LOGGER.info ("connected, now wait for write");
-          serviceWrittenTo.await ();
+          m_aServiceWrittenTo.await ();
           LOGGER.info ("accepted connection, now read data");
-          final String data = StreamHelper.getAllBytesAsString (inputStream, StandardCharsets.UTF_8);
-          LOGGER.info ("read " + data);
-          serviceBuffer.append (data);
-          serviceBufferReady.signalAll ();
+          final String sData = StreamHelper.getAllBytesAsString (aIS, StandardCharsets.UTF_8);
+          LOGGER.info ("read " + sData);
+          m_aServiceBuffer.append (sData);
+          m_aServiceBufferReady.signalAll ();
         }
       }
-      catch (final Exception e)
+      catch (final Exception ex)
       {
-        LOGGER.error ("failed to open service on port " + servicePort + ": ", e);
+        LOGGER.error ("failed to open service on port " + m_nServicePort + ": ", ex);
       }
       finally
       {
-        serviceLock.unlock ();
-        LOGGER.info ("closing down service on port " + servicePort);
+        m_aServiceLock.unlock ();
+        LOGGER.info ("closing down service on port " + m_nServicePort);
       }
     });
     LOGGER.info ("starting service");
-    serviceThread.start ();
+    m_aServiceThread.start ();
 
-    serviceLock.lock ();
+    m_aServiceLock.lock ();
     try
     {
       LOGGER.info ("wait for serviceReady");
-      serviceReady.await (); // wait for service to open socket
+      m_aServiceReady.await (); // wait for service to open socket
       LOGGER.info ("service is ready now!");
     }
     finally
     {
-      serviceLock.unlock ();
+      m_aServiceLock.unlock ();
     }
   }
 
   @Test
   public void testService ()
   {
-    assertEquals (expected, _writeToService (servicePort, expected));
+    assertEquals (m_sExpected, _writeToService (m_nServicePort, m_sExpected));
   }
 
   @Test
   public void testConnection ()
   {
-    final int tunnelPort1 = 59701;
-    try (TunnelConnection tunnelConnection = new TunnelConnection (s_aSessionFactory,
-                                                                   new Tunnel (tunnelPort1, "localhost", servicePort)))
+    final int nTunnelPort1 = 59701;
+    try (TunnelConnection aTunnelConnection = new TunnelConnection (s_aSessionFactory,
+                                                                    new Tunnel (nTunnelPort1, "localhost", m_nServicePort)))
     {
-      tunnelConnection.open ();
+      aTunnelConnection.open ();
 
-      assertEquals (expected, _writeToService (tunnelPort1, expected));
+      assertEquals (m_sExpected, _writeToService (nTunnelPort1, m_sExpected));
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.info ("failed:", e);
-      fail (e.getMessage ());
+      LOGGER.info ("failed:", ex);
+      fail (ex.getMessage ());
     }
   }
 
   @Test
   public void testDynamicPortConnection ()
   {
-    final String hostname = "localhost";
-    try (TunnelConnection tunnelConnection = new TunnelConnection (s_aSessionFactory,
-                                                                   new Tunnel (hostname, servicePort)))
+    final String sHostname = "localhost";
+    try (TunnelConnection aTunnelConnection = new TunnelConnection (s_aSessionFactory,
+                                                                    new Tunnel (sHostname, m_nServicePort)))
     {
-      tunnelConnection.open ();
+      aTunnelConnection.open ();
 
-      assertEquals (expected,
-                    _writeToService (tunnelConnection.getTunnel (hostname, servicePort).getAssignedLocalPort (),
-                                     expected));
+      assertEquals (m_sExpected,
+                    _writeToService (aTunnelConnection.getTunnel (sHostname, m_nServicePort).getAssignedLocalPort (),
+                                     m_sExpected));
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed:", e);
-      fail (e.getMessage ());
+      LOGGER.error ("failed:", ex);
+      fail (ex.getMessage ());
     }
   }
 
-  private String _writeToService (final int port, final String data)
+  private String _writeToService (final int nPort, final String sData)
   {
-    serviceLock.lock ();
+    m_aServiceLock.lock ();
     try
     {
-      LOGGER.info ("connecting to service through port: " + port);
-      try (final Socket socket = new Socket ("localhost", port))
+      LOGGER.info ("connecting to service through port: " + nPort);
+      try (final Socket aSocket = new Socket ("localhost", nPort))
       {
         LOGGER.info ("connected");
-        serviceConnected.signalAll ();
-        serviceConnectAccepted.await ();
+        m_aServiceConnected.signalAll ();
+        m_aServiceConnectAccepted.await ();
         LOGGER.info ("now write to service");
 
-        try (final OutputStream outputStream = socket.getOutputStream ())
+        try (final OutputStream aOS = aSocket.getOutputStream ())
         {
-          StreamHelper.writeStream (outputStream, data, StandardCharsets.UTF_8);
+          StreamHelper.writeStream (aOS, sData, StandardCharsets.UTF_8);
         }
 
         LOGGER.info ("service written to");
-        serviceWrittenTo.signalAll ();
+        m_aServiceWrittenTo.signalAll ();
         LOGGER.info ("wait for serviceBuffer");
         // wait for buffer to be updated
-        serviceBufferReady.await ();
-        return serviceBuffer.toString ();
+        m_aServiceBufferReady.await ();
+        return m_aServiceBuffer.toString ();
       }
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed:", e);
-      fail (e.getMessage ());
+      LOGGER.error ("failed:", ex);
+      fail (ex.getMessage ());
       return null;
     }
     finally
     {
-      serviceLock.unlock ();
+      m_aServiceLock.unlock ();
       LOGGER.info ("close");
     }
   }

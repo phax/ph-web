@@ -93,7 +93,7 @@
             </signaturesArtifact>
           </signaturesArtifacts>
           <excludes>
-            <!-- uses ByteArrayOutputStream -->
+            <!-- uses the synchronised ByteArrayOutputStream on purpose, because the JSch session thread writes into it while the caller reads it afterwards -->
             <exclude>**/CommandRunner.class</exclude>
           </excludes>
         </configuration>

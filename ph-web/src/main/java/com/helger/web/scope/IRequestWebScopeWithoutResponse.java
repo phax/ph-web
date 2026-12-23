@@ -67,6 +67,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    * @return A cached request param map for this request. Never <code>null</code>.
    */
   @NonNull
+  @ReturnsMutableObject
   IRequestParamMap getRequestParamMap ();
 
   @Nullable
@@ -132,6 +133,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    *
    * @return a <code>String</code> containing the protocol name and version number
    */
+  @Nullable
   default String getProtocol ()
   {
     return getRequest ().getProtocol ();
@@ -153,6 +155,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    *
    * @return a <code>String</code> containing the name of the scheme used to make this request
    */
+  @Nullable
   default String getScheme ()
   {
     return getRequest ().getScheme ();
@@ -165,6 +168,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    *
    * @return a <code>String</code> containing the name of the server
    */
+  @Nullable
   default String getServerName ()
   {
     return getRequest ().getServerName ();
@@ -188,6 +192,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    *
    * @return a <code>String</code> containing the IP address of the client that sent the request
    */
+  @Nullable
   default String getRemoteAddr ()
   {
     return getRequest ().getRemoteAddr ();
@@ -201,6 +206,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    *
    * @return a <code>String</code> containing the fully qualified name of the client
    */
+  @Nullable
   default String getRemoteHost ()
   {
     return getRequest ().getRemoteHost ();
@@ -235,6 +241,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    * @return a <code>String</code> containing the host name of the IP on which the request was
    *         received.
    */
+  @Nullable
   default String getLocalName ()
   {
     return getRequest ().getLocalName ();
@@ -245,6 +252,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    *
    * @return a <code>String</code> containing the IP address on which the request was received.
    */
+  @Nullable
   default String getLocalAddr ()
   {
     return getRequest ().getLocalAddr ();
@@ -275,6 +283,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    *         (suitable for == comparison) or the container-specific string indicating the
    *         authentication scheme, or <code>null</code> if the request was not authenticated.
    */
+  @Nullable
   default String getAuthType ()
   {
     return getRequest ().getAuthType ();
@@ -288,6 +297,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    *         <code>null</code> if the request has no cookies
    */
   @Nullable
+  @ReturnsMutableObject
   default Cookie [] getCookies ()
   {
     return getRequest ().getCookies ();
@@ -300,6 +310,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    * @return a <code>String</code> specifying the name of the method with which this request was
    *         made
    */
+  @Nullable
   default String getMethod ()
   {
     return getRequest ().getMethod ();
@@ -327,6 +338,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    *         that comes after the servlet path but before the query string in the request URL; or
    *         <code>null</code> if the URL does not have any extra path information
    */
+  @Nullable
   default String getPathInfo ()
   {
     return RequestHelper.getPathInfo (getRequest ());
@@ -344,6 +356,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    * @return a <code>String</code> specifying the real path, or <code>null</code> if the URL does
    *         not have any extra path information
    */
+  @Nullable
   default String getPathTranslated ()
   {
     return getRequest ().getPathTranslated ();
@@ -369,6 +382,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    * @return a <code>String</code> containing the query string or <code>null</code> if the URL
    *         contains no query string. The value is not decoded by the container.
    */
+  @Nullable
   default String getQueryString ()
   {
     return getRequest ().getQueryString ();
@@ -383,6 +397,7 @@ public interface IRequestWebScopeWithoutResponse extends IRequestScope, IWebScop
    * @return a <code>String</code> specifying the login of the user making this request, or
    *         <code>null</code> if the user login is not known
    */
+  @Nullable
   default String getRemoteUser ()
   {
     return getRequest ().getRemoteUser ();

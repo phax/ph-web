@@ -21,6 +21,8 @@ import java.io.InputStream;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 import jakarta.activation.DataSource;
 
 /**
@@ -28,6 +30,7 @@ import jakarta.activation.DataSource;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class DataSourceStreamingDataHandler extends AbstractStreamingDataHandler
 {
   public DataSourceStreamingDataHandler (@NonNull final DataSource aDataSource)
@@ -36,6 +39,7 @@ public class DataSourceStreamingDataHandler extends AbstractStreamingDataHandler
   }
 
   @Override
+  @NonNull
   public InputStream readOnce () throws IOException
   {
     return getInputStream ();

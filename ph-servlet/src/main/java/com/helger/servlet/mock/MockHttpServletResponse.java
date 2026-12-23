@@ -28,6 +28,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
@@ -388,6 +389,7 @@ public class MockHttpServletResponse implements HttpServletResponse
    * @return the associated header values, or an empty List if none
    */
   @NonNull
+  @ReturnsMutableCopy
   public ICommonsList <String> getHeaders (@Nullable final String sName)
   {
     return m_aHeaders.getAllHeaderValues (sName);
@@ -422,12 +424,14 @@ public class MockHttpServletResponse implements HttpServletResponse
   }
 
   @Deprecated (forRemoval = false)
+  @Nullable
   public String encodeUrl (@Nullable final String sUrl)
   {
     return encodeURL (sUrl);
   }
 
   @Deprecated (forRemoval = false)
+  @Nullable
   public String encodeRedirectUrl (@Nullable final String sUrl)
   {
     return encodeRedirectURL (sUrl);
@@ -585,7 +589,7 @@ public class MockHttpServletResponse implements HttpServletResponse
    */
   private class ResponsePrintWriter extends PrintWriter
   {
-    public ResponsePrintWriter (@NonNull final Writer aOut)
+    public ResponsePrintWriter (@NonNull @WillCloseWhenClosed final Writer aOut)
     {
       super (aOut, true);
     }

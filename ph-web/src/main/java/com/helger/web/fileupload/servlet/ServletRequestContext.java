@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.CheckForSigned;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.servlet.SafeHttpServletRequest;
@@ -39,6 +40,7 @@ import jakarta.servlet.http.HttpServletRequest;
  * @since FileUpload 1.1
  * @version $Id: ServletRequestContext.java 479262 2006-11-26 03:09:24Z niallp $
  */
+@NotThreadSafe ("The passed HttpServletRequest is mutable and shared with the caller")
 public class ServletRequestContext implements IRequestContext
 {
   /**

@@ -22,12 +22,14 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.web.progress.IProgressListener;
 
 /**
  * Internal class, which is used to invoke the {@link IProgressListener}.
  */
+@NotThreadSafe
 public class MultipartProgressNotifier
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (MultipartProgressNotifier.class);

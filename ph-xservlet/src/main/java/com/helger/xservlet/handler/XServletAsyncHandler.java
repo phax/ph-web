@@ -22,7 +22,9 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.ICommonsMap;
 import com.helger.http.EHttpMethod;
@@ -48,6 +50,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 9.0.0
  */
+@NotThreadSafe ("The static async servlet runner is set without synchronisation")
 public final class XServletAsyncHandler implements IXServletHandler
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (XServletAsyncHandler.class);
@@ -128,7 +131,8 @@ public final class XServletAsyncHandler implements IXServletHandler
       }
       catch (final Exception ex)
       {
-        LOGGER.error ("Error processing async request " + aExtAsyncCtx.getRequest (), ex);
+        LOGGER.error ("Error processing async request " + LogEscapeHelper.getEscaped (aExtAsyncCtx.getRequest ().toString ()),
+                      ex);
 
         try
         {

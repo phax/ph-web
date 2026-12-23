@@ -19,6 +19,7 @@ package com.helger.useragent.browser;
 import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.misc.Translatable;
 import com.helger.text.IMultilingualText;
@@ -51,6 +52,7 @@ public enum EBrowserText implements IHasDisplayText
     m_aTP = TextHelper.create_DE_EN (sDE, sEN);
   }
 
+  @Nullable
   public String getDisplayText (@NonNull final Locale aContentLocale)
   {
     return DefaultTextResolver.getTextStatic (this, m_aTP, aContentLocale);

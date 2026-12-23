@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.VisibleForTesting;
@@ -81,6 +82,7 @@ public class DiskFileItemFactory implements IFileItemFactory
    * All temporary files that were not yet deleted. Entries are removed as soon as the file item
    * deletes or moves its temporary file.
    */
+  @GuardedBy ("m_aRWLock")
   private final ICommonsOrderedSet <File> m_aTempFiles = new CommonsLinkedHashSet <> ();
 
   @VisibleForTesting

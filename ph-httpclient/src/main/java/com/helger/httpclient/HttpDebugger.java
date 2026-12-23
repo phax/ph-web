@@ -26,14 +26,14 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.ThreadSafe;
 
 /**
  * Some debugging for HTTP requests. Currently used in {@link HttpClientManager}.
  *
  * @author Philip Helger
  */
-@Immutable
+@ThreadSafe
 public final class HttpDebugger
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (HttpDebugger.class);

@@ -19,7 +19,6 @@ package com.helger.jsch.session;
 import java.io.File;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -31,8 +30,11 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.WillClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
+import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.CommonsHashMap;
+import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.commons.ICommonsMap;
 import com.helger.jsch.JSchInit;
 import com.jcraft.jsch.Identity;
@@ -59,6 +61,7 @@ import com.jcraft.jsch.UserInfo;
  * <code>"/id_dsa"</code>, and <code>"/id_ecdsa"</code> if they exist.</li>
  * </ul>
  */
+@NotThreadSafe
 public class DefaultSessionFactory implements ISessionFactory
 {
   public static final String PROPERTY_JSCH_DOT_SSH = "jsch.dotSsh";
@@ -90,16 +93,16 @@ public class DefaultSessionFactory implements ISessionFactory
   /**
    * Constructs a DefaultSessionFactory with the supplied properties.
    *
-   * @param username
+   * @param sUsername
    *        The username
-   * @param hostname
+   * @param sHostname
    *        The hostname
-   * @param port
+   * @param nPort
    *        The port
    */
-  public DefaultSessionFactory (@Nullable final String username,
-                                @Nullable final String hostname,
-                                @CheckForSigned final int port)
+  public DefaultSessionFactory (@Nullable final String sUsername,
+                                @Nullable final String sHostname,
+                                @CheckForSigned final int nPort)
   {
     JSchInit.init ();
     m_aJSch = new JSch ();
@@ -108,47 +111,47 @@ public class DefaultSessionFactory implements ISessionFactory
     {
       _setDefaultIdentities ();
     }
-    catch (final JSchException e)
+    catch (final JSchException ex)
     {
-      LOGGER.warn ("Unable to set default identities: ", e);
+      LOGGER.warn ("Unable to set default identities: ", ex);
     }
 
     try
     {
       _setDefaultKnownHosts ();
     }
-    catch (final JSchException e)
+    catch (final JSchException ex)
     {
-      LOGGER.warn ("Unable to set default known_hosts: ", e);
+      LOGGER.warn ("Unable to set default known_hosts: ", ex);
     }
 
-    if (username == null)
+    if (sUsername == null)
       m_sUsername = System.getProperty ("user.name").toLowerCase (Locale.US);
     else
-      m_sUsername = username;
+      m_sUsername = sUsername;
 
-    if (hostname == null)
+    if (sHostname == null)
       m_sHostname = "localhost";
     else
-      m_sHostname = hostname;
+      m_sHostname = sHostname;
 
-    if (port < 0)
+    if (nPort < 0)
       m_nPort = SSH_PORT;
     else
-      m_nPort = port;
+      m_nPort = nPort;
   }
 
-  private DefaultSessionFactory (final JSch jsch,
-                                 final String username,
-                                 final String hostname,
-                                 final int port,
-                                 final Proxy proxy)
+  private DefaultSessionFactory (final JSch aJSch,
+                                 final String sUsername,
+                                 final String sHostname,
+                                 final int nPort,
+                                 final Proxy aProxy)
   {
-    m_aJSch = jsch;
-    m_sUsername = username;
-    m_sHostname = hostname;
-    m_nPort = port;
-    m_aProxy = proxy;
+    m_aJSch = aJSch;
+    m_sUsername = sUsername;
+    m_sHostname = sHostname;
+    m_nPort = nPort;
+    m_aProxy = aProxy;
   }
 
   private void _clearIdentityRepository () throws JSchException
@@ -163,9 +166,9 @@ public class DefaultSessionFactory implements ISessionFactory
   {
     if (m_aDotSshDir == null)
     {
-      final String dotSshString = System.getProperty (PROPERTY_JSCH_DOT_SSH);
-      if (dotSshString != null)
-        m_aDotSshDir = new File (dotSshString);
+      final String sDotSsh = System.getProperty (PROPERTY_JSCH_DOT_SSH);
+      if (sDotSsh != null)
+        m_aDotSshDir = new File (sDotSsh);
       else
         m_aDotSshDir = new File (new File (System.getProperty ("user.home")), ".ssh");
     }
@@ -180,13 +183,13 @@ public class DefaultSessionFactory implements ISessionFactory
    * String)}. Details on the supported options can be found in the source for
    * <code>com.jcraft.jsch.Session#applyConfig()</code>
    *
-   * @param config
+   * @param aConfig
    *        The configuration options
    * @see com.jcraft.jsch.Session#setConfig(java.util.Hashtable)
    */
-  public void setConfig (final ICommonsMap <String, String> config)
+  public void setConfig (final ICommonsMap <String, String> aConfig)
   {
-    m_aConfig = config;
+    m_aConfig = aConfig;
   }
 
   /**
@@ -194,20 +197,21 @@ public class DefaultSessionFactory implements ISessionFactory
    * supported options can be found in the source for
    * <code>com.jcraft.jsch.Session#applyConfig()</code>
    *
-   * @param key
+   * @param sKey
    *        The name of the option
-   * @param value
+   * @param sValue
    *        The value of the option
    * @see #setConfig(ICommonsMap)
    * @see com.jcraft.jsch.Session#setConfig(java.util.Hashtable)
    */
-  public void setConfig (@NonNull final String key, @NonNull final String value)
+  public void setConfig (@NonNull final String sKey, @NonNull final String sValue)
   {
     if (m_aConfig == null)
       m_aConfig = new CommonsHashMap <> ();
-    m_aConfig.put (key, value);
+    m_aConfig.put (sKey, sValue);
   }
 
+  @Nullable
   public String getHostname ()
   {
     return m_sHostname;
@@ -216,12 +220,12 @@ public class DefaultSessionFactory implements ISessionFactory
   /**
    * Sets the hostname.
    *
-   * @param hostname
+   * @param sHostname
    *        The hostname.
    */
-  public void setHostname (final String hostname)
+  public void setHostname (final String sHostname)
   {
-    m_sHostname = hostname;
+    m_sHostname = sHostname;
   }
 
   /**
@@ -230,12 +234,12 @@ public class DefaultSessionFactory implements ISessionFactory
    * a heap dump, it would be available. Using {@link Identity} would be better, or even using ssh
    * agent support.
    *
-   * @param password
+   * @param sPassword
    *        the password for {@code username}
    */
-  public void setPassword (final String password)
+  public void setPassword (final String sPassword)
   {
-    m_sPassword = password;
+    m_sPassword = sPassword;
   }
 
   public int getPort ()
@@ -246,14 +250,15 @@ public class DefaultSessionFactory implements ISessionFactory
   /**
    * Sets the port.
    *
-   * @param port
+   * @param nPort
    *        The port
    */
-  public void setPort (final int port)
+  public void setPort (final int nPort)
   {
-    m_nPort = port;
+    m_nPort = nPort;
   }
 
+  @Nullable
   public Proxy getProxy ()
   {
     return m_aProxy;
@@ -262,12 +267,12 @@ public class DefaultSessionFactory implements ISessionFactory
   /**
    * Sets the proxy through which all connections will be piped.
    *
-   * @param proxy
+   * @param aProxy
    *        The proxy
    */
-  public void setProxy (@Nullable final Proxy proxy)
+  public void setProxy (@Nullable final Proxy aProxy)
   {
-    m_aProxy = proxy;
+    m_aProxy = aProxy;
   }
 
   public @Nullable String getUsername ()
@@ -335,12 +340,12 @@ public class DefaultSessionFactory implements ISessionFactory
     }
     if (!bIdentitiesSet)
     {
-      final List <String> aPrivateKeyFiles = new ArrayList <> ();
-      for (final File file : new File [] { new File (_dotSshDir (), "id_rsa"),
-                                           new File (_dotSshDir (), "id_dsa"),
-                                           new File (_dotSshDir (), "id_ecdsa") })
-        if (file.exists ())
-          aPrivateKeyFiles.add (file.getAbsolutePath ());
+      final ICommonsList <String> aPrivateKeyFiles = new CommonsArrayList <> ();
+      for (final File aFile : new File [] { new File (_dotSshDir (), "id_rsa"),
+                                            new File (_dotSshDir (), "id_dsa"),
+                                            new File (_dotSshDir (), "id_ecdsa") })
+        if (aFile.exists ())
+          aPrivateKeyFiles.add (aFile.getAbsolutePath ());
       LOGGER.info ("Using local identities: " + aPrivateKeyFiles);
       setIdentitiesFromPrivateKeys (aPrivateKeyFiles);
     }
@@ -392,17 +397,17 @@ public class DefaultSessionFactory implements ISessionFactory
    * The private keys should be the paths to a private key files in OpenSSH format. Clears out the
    * current {@link IdentityRepository} before adding these keys.
    *
-   * @param privateKeys
+   * @param aPrivateKeys
    *        A list of paths to private key files
    * @throws JSchException
    *         If one (or more) of the keys are invalid
    */
-  public void setIdentitiesFromPrivateKeys (@NonNull final List <String> privateKeys) throws JSchException
+  public void setIdentitiesFromPrivateKeys (@NonNull final List <String> aPrivateKeys) throws JSchException
   {
     _clearIdentityRepository ();
-    for (final String privateKey : privateKeys)
+    for (final String sPrivateKey : aPrivateKeys)
     {
-      m_aJSch.addIdentity (privateKey);
+      m_aJSch.addIdentity (sPrivateKey);
     }
   }
 
@@ -482,6 +487,7 @@ public class DefaultSessionFactory implements ISessionFactory
                                               m_aUserInfo)
     {
       @Override
+      @NonNull
       public ISessionFactory build ()
       {
         final DefaultSessionFactory ret = new DefaultSessionFactory (m_aJsch,

@@ -25,13 +25,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.codec.base64.Base64;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.security.messagedigest.EMessageDigestAlgorithm;
 import com.helger.security.messagedigest.MessageDigestValue;
@@ -39,11 +40,12 @@ import com.helger.xml.microdom.IMicroDocument;
 import com.helger.xml.microdom.serialize.MicroReader;
 
 /**
- * Represents a single UA profile diff.
+ * Represents a single UA profile diff. This class is not thread-safe, because the parsed XML
+ * document is mutable and handed out without a copy.
  *
  * @author Philip Helger
  */
-@Immutable
+@NotThreadSafe
 public class UAProfileDiff
 {
   public static final int EXPECTED_MD5_DIGEST_BYTES = 16;
@@ -78,7 +80,7 @@ public class UAProfileDiff
     }
     m_aDocument = MicroReader.readMicroXML (sData);
     if (m_aDocument == null)
-      LOGGER.warn ("Failed to parse profile diff data as XML '" + sData + "'");
+      LOGGER.warn ("Failed to parse profile diff data as XML '" + LogEscapeHelper.getEscaped (sData) + "'");
   }
 
   @NonNull

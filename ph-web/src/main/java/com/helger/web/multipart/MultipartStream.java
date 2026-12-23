@@ -24,6 +24,8 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.CheckForSigned;
+import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.charset.CharsetHelper;
@@ -92,6 +94,7 @@ import com.helger.base.system.SystemHelper;
  * @author Sean C. Sullivan
  * @version $Id: MultipartStream.java 735374 2009-01-18 02:18:45Z jochen $
  */
+@NotThreadSafe
 public class MultipartStream
 {
   /**
@@ -213,7 +216,7 @@ public class MultipartStream
    *        The notifier, which is used for calling the progress listener, if any.
    * @see #MultipartStream(InputStream, byte[],MultipartProgressNotifier)
    */
-  public MultipartStream (final InputStream aIS,
+  public MultipartStream (@WillNotClose final InputStream aIS,
                           final byte [] aBoundary,
                           final int nBufSize,
                           final MultipartProgressNotifier aNotifier)
@@ -251,7 +254,9 @@ public class MultipartStream
    *        An object for calling the progress listener, if any.
    * @see #MultipartStream(InputStream, byte[], int, MultipartProgressNotifier)
    */
-  public MultipartStream (final InputStream aIS, final byte [] aBoundary, final MultipartProgressNotifier aNotifier)
+  public MultipartStream (@WillNotClose final InputStream aIS,
+                          final byte [] aBoundary,
+                          final MultipartProgressNotifier aNotifier)
   {
     this (aIS, aBoundary, DEFAULT_BUFSIZE, aNotifier);
   }
@@ -400,14 +405,14 @@ public class MultipartStream
       int nSize = 0;
       while (nHeaderSepIndex < HEADER_SEPARATOR.length)
       {
-        byte b;
+        byte nByte;
         try
         {
-          b = readByte ();
+          nByte = readByte ();
         }
-        catch (final IOException e)
+        catch (final IOException ex)
         {
-          throw new MultipartMalformedStreamException ("Stream ended unexpectedly after " + nSize + " bytes", e);
+          throw new MultipartMalformedStreamException ("Stream ended unexpectedly after " + nSize + " bytes", ex);
         }
         if (++nSize > HEADER_PART_SIZE_MAX)
         {
@@ -415,11 +420,11 @@ public class MultipartStream
                                                        HEADER_PART_SIZE_MAX +
                                                        " bytes (maybe it is not properly terminated)");
         }
-        if (b == HEADER_SEPARATOR[nHeaderSepIndex])
+        if (nByte == HEADER_SEPARATOR[nHeaderSepIndex])
           nHeaderSepIndex++;
         else
           nHeaderSepIndex = 0;
-        aBAOS.write (b);
+        aBAOS.write (nByte);
       }
 
       final Charset aCharsetToUse = CharsetHelper.getCharsetFromNameOrDefault (m_sHeaderEncoding,
@@ -661,11 +666,11 @@ public class MultipartStream
           return -1;
 
       ++m_nTotal;
-      final int b = m_aBuffer[m_nHead++];
-      if (b >= 0)
-        return b;
+      final int nByte = m_aBuffer[m_nHead++];
+      if (nByte >= 0)
+        return nByte;
 
-      return b + BYTE_POSITIVE_OFFSET;
+      return nByte + BYTE_POSITIVE_OFFSET;
     }
 
     /**
@@ -690,18 +695,18 @@ public class MultipartStream
       if (nLen == 0)
         return 0;
 
-      int res = available ();
-      if (res == 0)
+      int nRead = available ();
+      if (nRead == 0)
       {
-        res = _makeAvailable ();
-        if (res == 0)
+        nRead = _makeAvailable ();
+        if (nRead == 0)
           return -1;
       }
-      res = Math.min (res, nLen);
-      System.arraycopy (m_aBuffer, m_nHead, aBuf, nOfs, res);
-      m_nHead += res;
-      m_nTotal += res;
-      return res;
+      nRead = Math.min (nRead, nLen);
+      System.arraycopy (m_aBuffer, m_nHead, aBuf, nOfs, nRead);
+      m_nHead += nRead;
+      m_nTotal += nRead;
+      return nRead;
     }
 
     /**
@@ -818,10 +823,10 @@ public class MultipartStream
         m_nTail += nBytesRead;
 
         _findSeparator ();
-        final int av = available ();
+        final int nAvailable = available ();
 
-        if (av > 0 || m_nPos != -1)
-          return av;
+        if (nAvailable > 0 || m_nPos != -1)
+          return nAvailable;
       }
     }
 

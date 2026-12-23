@@ -45,168 +45,168 @@ public final class ScpStreamTest extends AbstractScpTestBase
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ScpStreamTest.class);
 
-  private File dir1;
-  private String dir1Name;
-  private File dir2;
-  private String dir2Name;
-  private final String expected1 = "This is a test";
-  private final String expected2 = "This is only a test";
-  private final String expected3 = "Of the Emergency Broadcast System";
-  private File file1;
-  private String file1Name;
-  private File file2;
-  private String file2Name;
-  private File file3;
-  private String file3Name;
-  private Session session;
+  private File m_aDir1;
+  private String m_sDir1Name;
+  private File m_aDir2;
+  private String m_sDir2Name;
+  private final String m_sExpected1 = "This is a test";
+  private final String m_sExpected2 = "This is only a test";
+  private final String m_sExpected3 = "Of the Emergency Broadcast System";
+  private File m_aFile1;
+  private String m_sFile1Name;
+  private File m_aFile2;
+  private String m_sFile2Name;
+  private File m_aFile3;
+  private String m_sFile3Name;
+  private Session m_aSession;
 
   @After
   public void after ()
   {
-    if (session != null && session.isConnected ())
+    if (m_aSession != null && m_aSession.isConnected ())
     {
-      session.disconnect ();
+      m_aSession.disconnect ();
     }
 
-    FileOperationManager.INSTANCE.deleteFileIfExisting (file3);
-    FileOperationManager.INSTANCE.deleteFileIfExisting (file2);
-    FileOperationManager.INSTANCE.deleteFileIfExisting (file1);
-    FileOperationManager.INSTANCE.deleteDirIfExisting (dir2);
-    FileOperationManager.INSTANCE.deleteDirIfExisting (dir1);
+    FileOperationManager.INSTANCE.deleteFileIfExisting (m_aFile3);
+    FileOperationManager.INSTANCE.deleteFileIfExisting (m_aFile2);
+    FileOperationManager.INSTANCE.deleteFileIfExisting (m_aFile1);
+    FileOperationManager.INSTANCE.deleteDirIfExisting (m_aDir2);
+    FileOperationManager.INSTANCE.deleteDirIfExisting (m_aDir1);
   }
 
   @Before
   public void before ()
   {
-    dir1Name = UUID.randomUUID ().toString ();
-    dir2Name = "dir";
+    m_sDir1Name = UUID.randomUUID ().toString ();
+    m_sDir2Name = "dir";
 
-    dir1 = new File (s_sFileSystemPath, dir1Name);
-    dir2 = new File (dir1, dir2Name);
-    assertTrue (dir2.mkdirs ());
-    LOGGER.info ((dir2.exists () ? "successfully" : "failed to") + " created dir " + dir2);
+    m_aDir1 = new File (s_sFileSystemPath, m_sDir1Name);
+    m_aDir2 = new File (m_aDir1, m_sDir2Name);
+    assertTrue (m_aDir2.mkdirs ());
+    LOGGER.info ((m_aDir2.exists () ? "successfully" : "failed to") + " created dir " + m_aDir2);
 
-    file1Name = "file1.txt";
-    file1 = new File (dir1, file1Name);
-    file2Name = "file2.txt";
-    file2 = new File (dir2, file2Name);
-    file3Name = "file3.txt";
-    file3 = new File (dir1, file3Name);
+    m_sFile1Name = "file1.txt";
+    m_aFile1 = new File (m_aDir1, m_sFile1Name);
+    m_sFile2Name = "file2.txt";
+    m_aFile2 = new File (m_aDir2, m_sFile2Name);
+    m_sFile3Name = "file3.txt";
+    m_aFile3 = new File (m_aDir1, m_sFile3Name);
 
     try
     {
-      session = s_aSessionFactory.createSession ();
+      m_aSession = s_aSessionFactory.createSession ();
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed to initialize session from factory " + s_aSessionFactory.getAsString (), e);
-      fail (e.getMessage ());
+      LOGGER.error ("failed to initialize session from factory " + s_aSessionFactory.getAsString (), ex);
+      fail (ex.getMessage ());
     }
   }
 
-  private static String _joinPath (final List <String> dirs, final String file)
+  private static String _joinPath (final List <String> aDirs, final String sFile)
   {
-    final int fileIndex = dirs.size ();
-    final String [] parts = dirs.toArray (new String [fileIndex + 1]);
-    parts[fileIndex] = file;
-    return _joinPath (parts);
+    final int nFileIndex = aDirs.size ();
+    final String [] aParts = aDirs.toArray (new String [nFileIndex + 1]);
+    aParts[nFileIndex] = sFile;
+    return _joinPath (aParts);
   }
 
   @NonNull
-  private static String _joinPath (final String... parts)
+  private static String _joinPath (final String... aParts)
   {
-    return StringImplode.imploder ().source (parts).separator ('/').build ();
+    return StringImplode.imploder ().source (aParts).separator ('/').build ();
   }
 
   @Test
   public void testInputStream ()
   {
-    SimpleFileIO.writeFile (file1, expected1, StandardCharsets.UTF_8);
-    SimpleFileIO.writeFile (file2, expected2, StandardCharsets.UTF_8);
-    SimpleFileIO.writeFile (file3, expected3, StandardCharsets.UTF_8);
+    SimpleFileIO.writeFile (m_aFile1, m_sExpected1, StandardCharsets.UTF_8);
+    SimpleFileIO.writeFile (m_aFile2, m_sExpected2, StandardCharsets.UTF_8);
+    SimpleFileIO.writeFile (m_aFile3, m_sExpected3, StandardCharsets.UTF_8);
 
-    try (ScpInputStream inputStream = new ScpInputStream (s_aSessionFactory,
-                                                          _joinPath (s_sScpPath, dir1Name, "*"),
-                                                          ECopyMode.RECURSIVE))
+    try (ScpInputStream aIS = new ScpInputStream (s_aSessionFactory,
+                                                  _joinPath (s_sScpPath, m_sDir1Name, "*"),
+                                                  ECopyMode.RECURSIVE))
     {
-      final Map <String, String> fileNameToContents = new HashMap <> ();
-      final List <String> dirs = new ArrayList <> ();
+      final Map <String, String> aFileNameToContents = new HashMap <> ();
+      final List <String> aDirs = new ArrayList <> ();
       while (true)
       {
-        final ScpEntry entry = inputStream.getNextEntry ();
-        if (entry == null)
+        final ScpEntry aEntry = aIS.getNextEntry ();
+        if (aEntry == null)
           break;
-        if (entry.isDirectory ())
+        if (aEntry.isDirectory ())
         {
-          dirs.add (entry.getName ());
+          aDirs.add (aEntry.getName ());
         }
         else
-          if (entry.isEndOfDirectory ())
+          if (aEntry.isEndOfDirectory ())
           {
-            dirs.remove (dirs.size () - 1);
+            aDirs.remove (aDirs.size () - 1);
           }
-        if (entry.isFile ())
+        if (aEntry.isFile ())
         {
-          final String path = _joinPath (dirs, entry.getName ());
-          final String data = StreamHelper.getAllBytesAsString (inputStream, StandardCharsets.UTF_8);
-          fileNameToContents.put (path, data);
+          final String sPath = _joinPath (aDirs, aEntry.getName ());
+          final String sData = StreamHelper.getAllBytesAsString (aIS, StandardCharsets.UTF_8);
+          aFileNameToContents.put (sPath, sData);
         }
       }
 
-      Assert.assertEquals (expected1, fileNameToContents.get (file1Name));
-      Assert.assertEquals (expected2, fileNameToContents.get (_joinPath (dir2Name, file2Name)));
-      Assert.assertEquals (expected3, fileNameToContents.get (file3Name));
+      Assert.assertEquals (m_sExpected1, aFileNameToContents.get (m_sFile1Name));
+      Assert.assertEquals (m_sExpected2, aFileNameToContents.get (_joinPath (m_sDir2Name, m_sFile2Name)));
+      Assert.assertEquals (m_sExpected3, aFileNameToContents.get (m_sFile3Name));
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed to write to ScpInputStream:", e);
-      Assert.fail (e.getMessage ());
+      LOGGER.error ("failed to write to ScpInputStream:", ex);
+      Assert.fail (ex.getMessage ());
     }
   }
 
   @Test
   public void testOutputStream ()
   {
-    try (final ScpOutputStream outputStream = new ScpOutputStream (s_aSessionFactory,
-                                                                   _joinPath (s_sScpPath, dir1Name),
-                                                                   ECopyMode.RECURSIVE))
+    try (final ScpOutputStream aOS = new ScpOutputStream (s_aSessionFactory,
+                                                          _joinPath (s_sScpPath, m_sDir1Name),
+                                                          ECopyMode.RECURSIVE))
     {
-      outputStream.putNextEntry (file1Name, expected1.length ());
-      outputStream.write (expected1.getBytes (StandardCharsets.UTF_8));
-      outputStream.closeEntry ();
+      aOS.putNextEntry (m_sFile1Name, m_sExpected1.length ());
+      aOS.write (m_sExpected1.getBytes (StandardCharsets.UTF_8));
+      aOS.closeEntry ();
 
-      outputStream.putNextEntry (dir2Name);
+      aOS.putNextEntry (m_sDir2Name);
 
-      outputStream.putNextEntry (file2Name, expected2.length ());
-      outputStream.write (expected2.getBytes (StandardCharsets.UTF_8));
-      outputStream.closeEntry ();
+      aOS.putNextEntry (m_sFile2Name, m_sExpected2.length ());
+      aOS.write (m_sExpected2.getBytes (StandardCharsets.UTF_8));
+      aOS.closeEntry ();
 
       // instead of outputStream.closeEntry() lets try this:
-      outputStream.putNextEntry (ScpEntry.newEndOfDirectory ());
+      aOS.putNextEntry (ScpEntry.newEndOfDirectory ());
 
-      outputStream.putNextEntry (file3Name, expected3.length ());
-      outputStream.write (expected3.getBytes (StandardCharsets.UTF_8));
-      outputStream.closeEntry ();
+      aOS.putNextEntry (m_sFile3Name, m_sExpected3.length ());
+      aOS.write (m_sExpected3.getBytes (StandardCharsets.UTF_8));
+      aOS.closeEntry ();
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed to write to ScpOutputStream:", e);
-      Assert.fail (e.getMessage ());
+      LOGGER.error ("failed to write to ScpOutputStream:", ex);
+      Assert.fail (ex.getMessage ());
     }
 
     try
     {
-      Assert.assertTrue (file1.exists ());
-      Assert.assertEquals (expected1, SimpleFileIO.getFileAsString (file1, StandardCharsets.UTF_8));
-      Assert.assertTrue (file2.exists ());
-      Assert.assertEquals (expected2, SimpleFileIO.getFileAsString (file2, StandardCharsets.UTF_8));
-      Assert.assertTrue (file3.exists ());
-      Assert.assertEquals (expected3, SimpleFileIO.getFileAsString (file3, StandardCharsets.UTF_8));
+      Assert.assertTrue (m_aFile1.exists ());
+      Assert.assertEquals (m_sExpected1, SimpleFileIO.getFileAsString (m_aFile1, StandardCharsets.UTF_8));
+      Assert.assertTrue (m_aFile2.exists ());
+      Assert.assertEquals (m_sExpected2, SimpleFileIO.getFileAsString (m_aFile2, StandardCharsets.UTF_8));
+      Assert.assertTrue (m_aFile3.exists ());
+      Assert.assertEquals (m_sExpected3, SimpleFileIO.getFileAsString (m_aFile3, StandardCharsets.UTF_8));
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed to read file contents:", e);
-      Assert.fail (e.getMessage ());
+      LOGGER.error ("failed to read file contents:", ex);
+      Assert.fail (ex.getMessage ());
     }
   }
 }

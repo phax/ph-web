@@ -30,13 +30,14 @@ import org.xbill.DNS.NAPTRRecord;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.dns.dnssec.EDnsSecValidationStatus;
+import com.helger.unittest.support.TestHelper;
 
 /**
  * Test class for {@link NaptrLookupResult}.
  *
  * @author Philip Helger
  */
-public class NaptrLookupResultTest
+public final class NaptrLookupResultTest
 {
   @Test
   public void testSuccessFactoryEmpty ()
@@ -106,9 +107,6 @@ public class NaptrLookupResultTest
     aCopy.clear ();
     // Mutating the returned list must not affect the result
     assertEquals (0, aResult.getRecords ().size ());
-    // Mutating the original list passed in also stays internal (defensive copy on construction
-    // is NOT promised by the constructor, but getRecords always returns a fresh copy so the
-    // caller cannot poison subsequent reads through the returned reference)
   }
 
   @Test
@@ -122,6 +120,18 @@ public class NaptrLookupResultTest
 
     final NaptrLookupResult c = NaptrLookupResult.failure (ENaptrLookupStatus.HOST_NOT_FOUND, "x");
     assertFalse (a.equals (c));
+
+    TestHelper.testDefaultImplementationWithEqualContentObject (a, b);
+    TestHelper.testDefaultImplementationWithEqualContentObject (c,
+                                                                NaptrLookupResult.failure (ENaptrLookupStatus.HOST_NOT_FOUND,
+                                                                                           "x"));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (a, c);
+    TestHelper.testDefaultImplementationWithDifferentContentObject (c,
+                                                                    NaptrLookupResult.failure (ENaptrLookupStatus.HOST_NOT_FOUND,
+                                                                                               "y"));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (a,
+                                                                    NaptrLookupResult.success (new CommonsArrayList <> (),
+                                                                                               EDnsSecValidationStatus.SECURE));
   }
 
   @Test

@@ -17,9 +17,12 @@
 package com.helger.network.port;
 
 import java.io.IOException;
+import java.net.ConnectException;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.net.SocketAddress;
+import java.net.SocketTimeoutException;
+import java.net.UnknownHostException;
 
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
@@ -121,36 +124,25 @@ public final class NetworkPortHelper
       aSocket.connect (aSocketAddr, nTimeoutMillisecs);
       ret = ENetworkPortStatus.PORT_IS_OPEN;
     }
-    catch (final java.net.UnknownHostException ex)
+    catch (final UnknownHostException ex)
     {
       ret = ENetworkPortStatus.HOST_NOT_EXISTING;
     }
-    catch (final java.net.SocketTimeoutException ex)
+    catch (final SocketTimeoutException ex)
     {
       ret = ENetworkPortStatus.CONNECTION_TIMEOUT;
     }
-    catch (final java.net.ConnectException ex)
+    catch (final ConnectException ex)
     {
-      // "Connection refused" or e.g. for port 0
-      final String sMsg = ex.getMessage ();
-      if (sMsg != null && sMsg.startsWith ("Connection refused"))
-        ret = ENetworkPortStatus.PORT_IS_CLOSED;
-      else
-        ret = ENetworkPortStatus.GENERIC_IO_ERROR;
+      // Signals that the connection was refused remotely (e.g. no process is listening on the
+      // port). The exception message is not evaluated, as it is platform and locale specific.
+      ret = ENetworkPortStatus.PORT_IS_CLOSED;
     }
     catch (final IOException ex)
     {
-      // Can also be:
-      // Connection refused: connect
-      final String sMsg = ex.getMessage ();
-      if (sMsg != null && sMsg.startsWith ("Connection refused"))
-        ret = ENetworkPortStatus.PORT_IS_CLOSED;
-      else
-      {
-        if (!bSilentMode)
-          LOGGER.error ("Other error checking TCP port status", ex);
-        ret = ENetworkPortStatus.GENERIC_IO_ERROR;
-      }
+      if (!bSilentMode)
+        LOGGER.error ("Other error checking TCP port status", ex);
+      ret = ENetworkPortStatus.GENERIC_IO_ERROR;
     }
 
     if (!bSilentMode)

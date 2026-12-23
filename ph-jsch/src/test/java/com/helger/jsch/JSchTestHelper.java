@@ -30,7 +30,7 @@ import com.helger.base.string.StringParser;
 import com.helger.jsch.session.DefaultSessionFactory;
 import com.jcraft.jsch.JSchException;
 
-public class JSchTestHelper
+public final class JSchTestHelper
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (JSchTestHelper.class);
 

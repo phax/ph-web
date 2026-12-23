@@ -20,7 +20,7 @@ import java.util.Collection;
 
 import org.jspecify.annotations.NonNull;
 
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsArrayList;
@@ -36,7 +36,7 @@ import jakarta.mail.internet.MimeMessage;
  *
  * @author Philip Helger
  */
-@Immutable
+@NotThreadSafe ("The MimeMessage and the email data are handed out without a copy")
 public class EmailDataTransportEvent
 {
   private final ISMTPSettings m_aSMTPSettings;

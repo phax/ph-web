@@ -19,6 +19,7 @@ package com.helger.useragent;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.base.version.Version;
@@ -36,6 +37,7 @@ import com.helger.useragent.spider.WebSpiderManager;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class UserAgent implements IUserAgent
 {
   private static final String GECKO_SEARCH_STRING = "Gecko";

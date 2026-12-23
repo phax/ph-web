@@ -32,15 +32,15 @@ public final class UriTest
   @Test
   public void testUri () throws URISyntaxException
   {
-    final URI uri1 = new URI ("ssh.unix://ltheisen@localhost:22/root/path/");
-    LOGGER.info ("uri1 is '" + uri1 + "'");
-    final URI uri2 = uri1.resolve ("relative/part");
-    LOGGER.info ("uri2 is '" + uri2 + "'");
-    final URI uri3 = uri2.resolve ("/new/root/");
-    LOGGER.info ("uri3 is '" + uri3 + "'");
+    final URI aURI1 = new URI ("ssh.unix://ltheisen@localhost:22/root/path/");
+    LOGGER.info ("uri1 is '" + aURI1 + "'");
+    final URI aURI2 = aURI1.resolve ("relative/part");
+    LOGGER.info ("uri2 is '" + aURI2 + "'");
+    final URI aURI3 = aURI2.resolve ("/new/root/");
+    LOGGER.info ("uri3 is '" + aURI3 + "'");
 
-    assertEquals ("ltheisen", uri1.getUserInfo ());
-    assertEquals ("localhost", uri1.getHost ());
-    assertEquals (22, uri1.getPort ());
+    assertEquals ("ltheisen", aURI1.getUserInfo ());
+    assertEquals ("localhost", aURI1.getHost ());
+    assertEquals (22, aURI1.getPort ());
   }
 }

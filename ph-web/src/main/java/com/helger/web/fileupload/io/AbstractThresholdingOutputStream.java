@@ -22,6 +22,7 @@ import java.io.OutputStream;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -39,6 +40,7 @@ import com.helger.base.enforce.ValueEnforcer;
  * @author <a href="mailto:martinc@apache.org">Martin Cooper</a>
  * @version $Id: ThresholdingOutputStream.java 736890 2009-01-23 02:02:22Z niallp $
  */
+@NotThreadSafe
 public abstract class AbstractThresholdingOutputStream extends OutputStream
 {
   /**

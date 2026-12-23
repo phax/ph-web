@@ -21,6 +21,7 @@ import java.io.IOException;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.http.CHttpHeader;
 import com.helger.http.header.specific.AcceptEncodingList;
 import com.helger.scope.mgr.ScopeManager;
@@ -46,6 +47,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public class CompressFilter extends AbstractHttpServletFilter
 {
   private static final String REQUEST_ATTR = ScopeManager.SCOPE_ATTRIBUTE_PREFIX_INTERNAL +

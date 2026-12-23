@@ -225,6 +225,7 @@ public abstract class AbstractXServlet extends HttpServlet
   /**
    * @return Settings for this servlet. May not be <code>null</code>.
    */
+  @NonNull
   public final XServletSettings settings ()
   {
     return m_aSettings;

@@ -22,6 +22,8 @@ import java.io.InputStream;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.WrappedInputStream;
 import com.helger.base.state.ICloseable;
@@ -30,6 +32,7 @@ import com.helger.base.state.ICloseable;
  * An input stream, which limits its data size. This stream is used, if the content length is
  * unknown.
  */
+@NotThreadSafe
 public abstract class AbstractLimitedInputStream extends WrappedInputStream implements ICloseable
 {
   /**
@@ -53,7 +56,7 @@ public abstract class AbstractLimitedInputStream extends WrappedInputStream impl
    * @param nSizeMax
    *        The limit; no more than this number of bytes shall be returned by the source stream.
    */
-  public AbstractLimitedInputStream (@NonNull final InputStream aIS, @Nonnegative final long nSizeMax)
+  public AbstractLimitedInputStream (@NonNull @WillCloseWhenClosed final InputStream aIS, @Nonnegative final long nSizeMax)
   {
     super (aIS);
     m_nSizeMax = ValueEnforcer.isGE0 (nSizeMax, "SizeMax");
@@ -100,13 +103,13 @@ public abstract class AbstractLimitedInputStream extends WrappedInputStream impl
   @Override
   public int read () throws IOException
   {
-    final int res = super.read ();
-    if (res != -1)
+    final int nRet = super.read ();
+    if (nRet != -1)
     {
       m_nCount++;
       _checkLimit ();
     }
-    return res;
+    return nRet;
   }
 
   /**
@@ -137,13 +140,13 @@ public abstract class AbstractLimitedInputStream extends WrappedInputStream impl
                    @Nonnegative final int nLen) throws IOException
   {
     ValueEnforcer.isArrayOfsLen (b, nOfs, nLen);
-    final int res = super.read (b, nOfs, nLen);
-    if (res > 0)
+    final int nRet = super.read (b, nOfs, nLen);
+    if (nRet > 0)
     {
-      m_nCount += res;
+      m_nCount += nRet;
       _checkLimit ();
     }
-    return res;
+    return nRet;
   }
 
   /**

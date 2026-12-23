@@ -22,6 +22,8 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.reflection.GenericReflection;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.scope.IScope;
@@ -35,6 +37,7 @@ import com.helger.web.scope.mgr.WebScopeManager;
  * @author Philip Helger
  * @since 9.0.2
  */
+@Immutable
 public class SessionBackedRequestFieldDataMultiValue extends RequestFieldDataMultiValue
 {
   public SessionBackedRequestFieldDataMultiValue (@NonNull final String sFieldName)
@@ -73,6 +76,8 @@ public class SessionBackedRequestFieldDataMultiValue extends RequestFieldDataMul
   }
 
   @Override
+  @NonNull
+  @ReturnsMutableObject ("The list stored in the session scope is returned")
   public ICommonsList <String> getDefaultValues ()
   {
     final ICommonsList <String> aSuperDefaultValues = super.getDefaultValues ();

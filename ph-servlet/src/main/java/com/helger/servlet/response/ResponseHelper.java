@@ -24,6 +24,7 @@ import java.util.zip.GZIPOutputStream;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillClose;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -148,7 +149,7 @@ public final class ResponseHelper
     return aOS;
   }
 
-  public static void finishReponseOutputStream (@NonNull final OutputStream aOS) throws IOException
+  public static void finishReponseOutputStream (@NonNull @WillClose final OutputStream aOS) throws IOException
   {
     ValueEnforcer.notNull (aOS, "OutputStream");
 

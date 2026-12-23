@@ -44,6 +44,7 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.ESuccess;
 import com.helger.base.state.ISuccessIndicator;
 import com.helger.base.string.StringHelper;
@@ -420,7 +421,11 @@ public class DiskFileItem implements IFileItem, IFileItemHeadersSupport
   {
     final String sSecureName = FilenameHelper.getWithoutPath (FilenameHelper.getAsSecureValidFilename (m_sFilename));
     if (!EqualsHelper.equals (sSecureName, m_sFilename))
-      LOGGER.info ("FileItem filename was changed from '" + m_sFilename + "' to '" + sSecureName + "'");
+      LOGGER.info ("FileItem filename was changed from '" +
+                   LogEscapeHelper.getEscaped (m_sFilename) +
+                   "' to '" +
+                   LogEscapeHelper.getEscaped (sSecureName) +
+                   "'");
     return sSecureName;
   }
 

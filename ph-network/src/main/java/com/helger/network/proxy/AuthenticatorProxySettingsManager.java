@@ -26,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.commons.ICommonsOrderedSet;
 import com.helger.network.proxy.settings.IProxySettings;
 import com.helger.network.proxy.settings.ProxySettingsManager;
@@ -35,6 +36,7 @@ import com.helger.network.proxy.settings.ProxySettingsManager;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AuthenticatorProxySettingsManager extends Authenticator
 {
   public static final AuthenticatorProxySettingsManager INSTANCE = new AuthenticatorProxySettingsManager ();

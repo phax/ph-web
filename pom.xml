@@ -232,10 +232,11 @@
             <exclude>**/SafeHttpServletRequest.class</exclude>
             <exclude>**/LoggingHttpServletRequestWrapper.class</exclude>
             <exclude>**/MockHttpServletRequest.class</exclude>
-            
+            <!-- jakarta.mail Session.getInstance requires java.util.Properties -->
             <exclude>**/MailTransport.class</exclude>
             <!-- dnsjava ValidatingResolver.init requires java.util.Properties -->
             <exclude>**/DnsSecHelper.class</exclude>
+            <!-- console demo programs (test code) printing to System.out and reading via BufferedReader -->
             <exclude>**/samples/*</exclude>
             <!-- uses reflection -->
             <exclude>**/HttpClientFactoryProxyRoutePlannerTest.class</exclude>

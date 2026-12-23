@@ -16,6 +16,10 @@
  */
 package com.helger.servlet.spec;
 
+import org.jspecify.annotations.NonNull;
+
+import com.helger.annotation.style.UnsupportedOperation;
+
 import jakarta.servlet.ServletContext;
 
 /**
@@ -26,6 +30,8 @@ import jakarta.servlet.ServletContext;
  */
 public interface IServletContext300To310Migration extends ServletContext
 {
+  @NonNull
+  @UnsupportedOperation
   default String getVirtualServerName ()
   {
     throw new UnsupportedOperationException ();

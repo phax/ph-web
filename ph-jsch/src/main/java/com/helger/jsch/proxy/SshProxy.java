@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.jsch.session.ISessionProvider;
 import com.jcraft.jsch.Channel;
@@ -33,6 +34,7 @@ import com.jcraft.jsch.Proxy;
 import com.jcraft.jsch.Session;
 import com.jcraft.jsch.SocketFactory;
 
+@NotThreadSafe
 public class SshProxy implements Proxy, AutoCloseable
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SshProxy.class);
@@ -72,11 +74,13 @@ public class SshProxy implements Proxy, AutoCloseable
     aChannel.connect (nTimeoutMS);
   }
 
+  @Nullable
   public InputStream getInputStream ()
   {
     return m_aIS;
   }
 
+  @Nullable
   public OutputStream getOutputStream ()
   {
     return m_aOS;

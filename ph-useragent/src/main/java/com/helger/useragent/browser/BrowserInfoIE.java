@@ -20,6 +20,7 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.base.version.Version;
 
@@ -28,6 +29,7 @@ import com.helger.base.version.Version;
  *
  * @author Philip Helger
  */
+@Immutable
 public class BrowserInfoIE extends BrowserInfo
 {
   /** Is it not */
@@ -55,6 +57,7 @@ public class BrowserInfoIE extends BrowserInfo
   }
 
   @Override
+  @NonNull
   public String getDisplayText (@NonNull final Locale aContentLocale)
   {
     return super.getDisplayText (aContentLocale) +

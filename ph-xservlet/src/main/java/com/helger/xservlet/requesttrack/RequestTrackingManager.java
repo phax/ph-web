@@ -25,9 +25,11 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.base.callback.CallbackList;
 import com.helger.base.callback.ICallbackList;
 import com.helger.base.concurrent.SimpleReadWriteLock;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.collection.commons.CommonsLinkedHashMap;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.commons.ICommonsOrderedMap;
@@ -71,7 +73,12 @@ public final class RequestTrackingManager
       if (aOldTR != null && aOldTR.getRequestScope () != aRequestScope)
       {
         // Should never happen
-        LOGGER.error ("Request ID '" + sRequestID + "' is already registered! Old TR: " + aOldTR + "; New TR: " + aTR);
+        LOGGER.error ("Request ID '" +
+                      sRequestID +
+                      "' is already registered! Old TR: " +
+                      LogEscapeHelper.getEscaped (aOldTR.toString ()) +
+                      "; New TR: " +
+                      LogEscapeHelper.getEscaped (aTR.toString ()));
       }
       if (RequestTrackerSettings.isParallelRunningRequestsCheckEnabled () &&
           m_aOpenRequests.size () >= RequestTrackerSettings.getParallelRunningRequestBarrier ())
@@ -95,6 +102,7 @@ public final class RequestTrackingManager
     }
   }
 
+  @ChangeNextMajorRelease ("Return EChange")
   public void removeRequest (@NonNull @Nonempty final String sRequestID,
                              @NonNull final CallbackList <IParallelRunningRequestCallback> aCallbacks)
   {

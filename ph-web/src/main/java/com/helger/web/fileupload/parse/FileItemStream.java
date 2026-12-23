@@ -170,6 +170,7 @@ public class FileItemStream implements IFileItemStream, Closeable
    *
    * @return Field name.
    */
+  @Nullable
   public String getFieldName ()
   {
     return m_sFieldName;

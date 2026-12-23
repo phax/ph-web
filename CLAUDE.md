@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-ph-web is a Java library of web utilities published under `com.helger.web` on Maven Central. It requires Java 17+ and targets Jakarta EE 10 (Servlet 6.0.0). The parent dependency is `ph-commons` (12.6.0).
+ph-web is a Java library of web utilities published under `com.helger.web` on Maven Central. It requires Java 17+ and targets Jakarta EE 10 (Servlet 6.0.0). The parent dependency is `ph-commons` (12.9.4, which is also the minimum version).
 
 ## Build Commands
 

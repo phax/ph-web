@@ -20,6 +20,8 @@ import java.io.IOException;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
@@ -35,6 +37,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 8.8.0
  */
+@NotThreadSafe
 public abstract class AbstractHttpServletFilter extends AbstractServletFilter
 {
   /**

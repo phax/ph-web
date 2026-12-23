@@ -133,8 +133,8 @@ public final class EmailAddressValidator
     final String sUnifiedEmail = EmailAddressHelper.getUnifiedEmailAddress (sEmail);
 
     // MX record checking
-    final int i = sUnifiedEmail.indexOf ('@');
-    final String sHostName = sUnifiedEmail.substring (i + 1);
+    final int nIndex = sUnifiedEmail.indexOf ('@');
+    final String sHostName = sUnifiedEmail.substring (nIndex + 1);
     return _hasMXRecord (sHostName);
   }
 }

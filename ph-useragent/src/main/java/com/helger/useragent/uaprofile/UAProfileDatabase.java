@@ -35,6 +35,7 @@ import com.helger.base.CGlobal;
 import com.helger.base.codec.base64.Base64;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringParser;
 import com.helger.base.url.URLHelper;
@@ -100,19 +101,19 @@ public final class UAProfileDatabase
   }
 
   @NonNull
-  private static String _getUnifiedHeaderName (@NonNull final String s)
+  private static String _getUnifiedHeaderName (@NonNull final String sHeaderName)
   {
-    return s.toLowerCase (Locale.US);
+    return sHeaderName.toLowerCase (Locale.US);
   }
 
   @Nullable
-  private static String _getCleanedUp (@Nullable final String s)
+  private static String _getCleanedUp (@Nullable final String sText)
   {
-    if (StringHelper.isEmpty (s))
-      return s;
+    if (StringHelper.isEmpty (sText))
+      return sText;
 
     // trim string
-    String sValue = s.trim ();
+    String sValue = sText.trim ();
 
     // Cut surrounding quotes (if any)
     if (StringHelper.getFirstChar (sValue) == '"')
@@ -144,14 +145,18 @@ public final class UAProfileDatabase
       final int nSemicolonIndex = sProfileDiff.indexOf (';');
       if (nSemicolonIndex == -1)
       {
-        LOGGER.warn ("Failed to find ';' in profile diff header value '" + sProfileDiff + "'!");
+        LOGGER.warn ("Failed to find ';' in profile diff header value '" +
+                     LogEscapeHelper.getEscaped (sProfileDiff) +
+                     "'!");
         continue;
       }
       final String sProfileDiffIndex = sProfileDiff.substring (0, nSemicolonIndex);
       final int nIndex = StringParser.parseInt (sProfileDiffIndex, CGlobal.ILLEGAL_UINT);
       if (nIndex == CGlobal.ILLEGAL_UINT)
       {
-        LOGGER.warn ("Failed to convert UAProf difference index '" + sProfileDiffIndex + "' to a number!");
+        LOGGER.warn ("Failed to convert UAProf difference index '" +
+                     LogEscapeHelper.getEscaped (sProfileDiffIndex) +
+                     "' to a number!");
         continue;
       }
       // Cut the leading number
@@ -180,7 +185,9 @@ public final class UAProfileDatabase
           }
           else
           {
-            LOGGER.warn ("Failed to extract numerical number from header name '" + sHeaderName + "'");
+            LOGGER.warn ("Failed to extract numerical number from header name '" +
+                         LogEscapeHelper.getEscaped (sHeaderName) +
+                         "'");
           }
         }
       }
@@ -215,11 +222,13 @@ public final class UAProfileDatabase
             {
               aProfiles = aHeaderProvider.getHeaders (sExtNSValue + "-Profile");
               if (aProfiles.isEmpty ())
-                LOGGER.warn ("Found CCPP header namespace '" + sExtNSValue + "' but found no profile header!");
+                LOGGER.warn ("Found CCPP header namespace '" +
+                             LogEscapeHelper.getEscaped (sExtNSValue) +
+                             "' but found no profile header!");
             }
             else
             {
-              LOGGER.warn ("Failed to extract namespace value from CCPP header '" + sExt + "'");
+              LOGGER.warn ("Failed to extract namespace value from CCPP header '" + LogEscapeHelper.getEscaped (sExt) + "'");
             }
           }
         }
@@ -267,20 +276,20 @@ public final class UAProfileDatabase
                   else
                   {
                     LOGGER.warn ("Failed to decode Base64 profile diff digest '" +
-                                 sDiffDigest +
+                                 LogEscapeHelper.getEscaped (sDiffDigest) +
                                  "' from token '" +
-                                 sToken +
+                                 LogEscapeHelper.getEscaped (sToken) +
                                  "'");
                   }
                 }
                 else
                 {
-                  LOGGER.warn ("Found no diff digest in token '" + sToken + "'");
+                  LOGGER.warn ("Found no diff digest in token '" + LogEscapeHelper.getEscaped (sToken) + "'");
                 }
               }
               else
               {
-                LOGGER.warn ("Failed to parse profile diff index from '" + sToken + "'");
+                LOGGER.warn ("Failed to parse profile diff index from '" + LogEscapeHelper.getEscaped (sToken) + "'");
               }
             }
             else
@@ -290,7 +299,7 @@ public final class UAProfileDatabase
                 aProfileData.add (sToken);
               else
               {
-                LOGGER.error ("Failed to convert profile token '" + sToken + "' to a URL!");
+                LOGGER.error ("Failed to convert profile token '" + LogEscapeHelper.getEscaped (sToken) + "' to a URL!");
               }
             }
           }
@@ -348,7 +357,7 @@ public final class UAProfileDatabase
       if (bAdded)
       {
         if (LOGGER.isDebugEnabled ())
-          LOGGER.debug ("Found UA-Profile info: " + aUAProfile.toString ());
+          LOGGER.debug ("Found UA-Profile info: " + LogEscapeHelper.getEscaped (aUAProfile.toString ()));
 
         RW_LOCK.readLocked (() -> {
           if (s_aNewUAProfileCallback != null)

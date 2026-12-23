@@ -18,6 +18,7 @@ package com.helger.xservlet.filter;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EContinue;
 import com.helger.http.CHttpHeader;
@@ -34,6 +35,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 9.0.0
  */
+@Immutable
 public class XServletFilterSecurityHttpReferrerPolicy implements IXServletLowLevelFilter
 {
   private final EHttpReferrerPolicy m_eHttpReferrerPolicy;

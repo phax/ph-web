@@ -28,6 +28,7 @@ import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.concurrent.SimpleReadWriteLock;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsSet;
 import com.helger.collection.map.LRUSet;
@@ -89,7 +90,7 @@ public final class UserAgentDatabase
     if (bAdded)
     {
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Found new UserAgent '" + sUserAgent + "'");
+        LOGGER.debug ("Found new UserAgent '" + LogEscapeHelper.getEscaped (sUserAgent) + "'");
 
       RW_LOCK.readLocked (() -> {
         if (s_aNewUserAgentCallback != null)

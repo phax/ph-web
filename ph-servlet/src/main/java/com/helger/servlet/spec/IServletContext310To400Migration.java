@@ -16,6 +16,10 @@
  */
 package com.helger.servlet.spec;
 
+import org.jspecify.annotations.Nullable;
+
+import com.helger.annotation.style.UnsupportedOperation;
+
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.ServletRegistration;
 import jakarta.servlet.ServletRegistration.Dynamic;
@@ -57,6 +61,8 @@ public interface IServletContext310To400Migration extends IServletContext300To31
    *         {@link jakarta.servlet.annotation.WebListener}
    * @since Servlet 4.0
    */
+  @Nullable
+  @UnsupportedOperation
   default Dynamic addJspFile (final String sServletName, final String sJspFile)
   {
     throw new UnsupportedOperationException ();
@@ -76,6 +82,7 @@ public interface IServletContext310To400Migration extends IServletContext300To31
    *         {@link jakarta.servlet.annotation.WebListener}
    * @since Servlet 4.0
    */
+  @UnsupportedOperation
   default int getSessionTimeout ()
   {
     throw new UnsupportedOperationException ();
@@ -96,6 +103,7 @@ public interface IServletContext310To400Migration extends IServletContext300To31
    *         {@link jakarta.servlet.annotation.WebListener}
    * @since Servlet 4.0
    */
+  @UnsupportedOperation
   default void setSessionTimeout (final int nSessionTimeout)
   {
     throw new UnsupportedOperationException ();
@@ -117,6 +125,8 @@ public interface IServletContext310To400Migration extends IServletContext300To31
    *         {@link jakarta.servlet.annotation.WebListener}
    * @since Servlet 4.0
    */
+  @Nullable
+  @UnsupportedOperation
   default String getRequestCharacterEncoding ()
   {
     throw new UnsupportedOperationException ();
@@ -137,6 +147,7 @@ public interface IServletContext310To400Migration extends IServletContext300To31
    *         {@link jakarta.servlet.annotation.WebListener}
    * @since Servlet 4.0
    */
+  @UnsupportedOperation
   default void setRequestCharacterEncoding (final String sEncoding)
   {
     throw new UnsupportedOperationException ();
@@ -158,6 +169,8 @@ public interface IServletContext310To400Migration extends IServletContext300To31
    *         {@link jakarta.servlet.annotation.WebListener}
    * @since Servlet 4.0
    */
+  @Nullable
+  @UnsupportedOperation
   default String getResponseCharacterEncoding ()
   {
     throw new UnsupportedOperationException ();
@@ -178,6 +191,7 @@ public interface IServletContext310To400Migration extends IServletContext300To31
    *         {@link jakarta.servlet.annotation.WebListener}
    * @since Servlet 4.0
    */
+  @UnsupportedOperation
   default void setResponseCharacterEncoding (final String sEncoding)
   {
     throw new UnsupportedOperationException ();

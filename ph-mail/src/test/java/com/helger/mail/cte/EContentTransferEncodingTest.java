@@ -30,7 +30,7 @@ import com.helger.base.codec.IByteArrayCodec;
  *
  * @author Philip Helger
  */
-public class EContentTransferEncodingTest
+public final class EContentTransferEncodingTest
 {
   @Test
   public void testEncodeDecode ()

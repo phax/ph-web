@@ -24,6 +24,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.ContainsSoftMigration;
 import com.helger.base.email.EmailAddress;
 import com.helger.base.email.IEmailAddress;
@@ -39,6 +40,7 @@ import com.helger.xml.microdom.util.MicroHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class EmailDataMicroTypeConverter implements IMicroTypeConverter <EmailData>
 {
   private static final String ATTR_TYPE = "type";

@@ -21,6 +21,7 @@ import java.io.IOException;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
@@ -33,6 +34,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ByteArrayDataSource implements IExtendedDataSource
 {
   private class WrappedOutputStream extends NonBlockingByteArrayOutputStream

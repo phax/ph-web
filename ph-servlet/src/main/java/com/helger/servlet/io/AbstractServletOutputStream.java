@@ -16,6 +16,9 @@
  */
 package com.helger.servlet.io;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.UnsupportedOperation;
+
 import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.WriteListener;
 
@@ -24,6 +27,7 @@ import jakarta.servlet.WriteListener;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractServletOutputStream extends ServletOutputStream
 {
   @Override
@@ -33,6 +37,7 @@ public abstract class AbstractServletOutputStream extends ServletOutputStream
   }
 
   @Override
+  @UnsupportedOperation
   public void setWriteListener (final WriteListener aWriteListener)
   {
     throw new UnsupportedOperationException ("setWriteListener is not supported!");

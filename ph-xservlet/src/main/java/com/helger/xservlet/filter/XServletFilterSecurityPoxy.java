@@ -22,6 +22,8 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EContinue;
 import com.helger.http.CHttpHeader;
 import com.helger.http.EHttpMethod;
@@ -38,6 +40,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 9.0.0
  */
+@Immutable
 public class XServletFilterSecurityPoxy implements IXServletLowLevelFilter
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (XServletFilterSecurityPoxy.class);
@@ -57,7 +60,7 @@ public class XServletFilterSecurityPoxy implements IXServletLowLevelFilter
     if (sPoxy != null)
     {
       // potentially malicious request - log and block
-      LOGGER.warn ("httpoxy request successfully blocked: " + aHttpRequest);
+      LOGGER.warn ("httpoxy request successfully blocked: " + LogEscapeHelper.getEscaped (aHttpRequest.toString ()));
       RequestLogger.logRequestComplete (aHttpRequest);
       aHttpResponse.sendError (HttpServletResponse.SC_BAD_REQUEST);
       return EContinue.BREAK;

@@ -20,6 +20,7 @@ import java.io.IOException;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.EContinue;
 import com.helger.servlet.filter.AbstractHttpServletFilter;
 import com.helger.web.scope.IRequestWebScope;
@@ -39,6 +40,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractScopeAwareFilter extends AbstractHttpServletFilter
 {
   protected AbstractScopeAwareFilter ()

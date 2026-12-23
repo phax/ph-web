@@ -33,6 +33,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.CheckForSigned;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.reflection.GenericReflection;
@@ -81,6 +82,7 @@ import jakarta.servlet.http.Part;
  * @author Philip Helger
  * @since 11.4.3
  */
+@NotThreadSafe
 public class SafeHttpServletRequest extends HttpServletRequestWrapper
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SafeHttpServletRequest.class);
@@ -707,6 +709,7 @@ public class SafeHttpServletRequest extends HttpServletRequestWrapper
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public ICommonsList <String> getHeadersAsList (final String sName)
   {
     return new CommonsArrayList <> (getHeaders (sName));

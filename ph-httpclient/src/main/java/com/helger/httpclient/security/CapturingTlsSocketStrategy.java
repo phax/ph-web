@@ -31,6 +31,8 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.reflection.GenericReflection;
 import com.helger.collection.commons.CommonsArrayList;
@@ -52,6 +54,7 @@ import com.helger.collection.commons.ICommonsList;
  * @author Philip Helger
  * @since 11.2.6
  */
+@Immutable
 public class CapturingTlsSocketStrategy implements TlsSocketStrategy
 {
   /**
@@ -115,6 +118,7 @@ public class CapturingTlsSocketStrategy implements TlsSocketStrategy
    *         reuse without new handshake, or no context was provided).
    */
   @Nullable
+  @ReturnsMutableObject ("The list stored in the HTTP context")
   public static ICommonsList <X509Certificate> getRemoteTLSCertificates (@Nullable final HttpContext aHttpContext)
   {
     if (aHttpContext == null)

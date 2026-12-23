@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.junit.Rule;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.servlet.mock.MockHttpServletRequest;
 import com.helger.servlet.mock.MockServletContext;
 import com.helger.servlet.mock.MockServletPool;
@@ -32,6 +33,7 @@ import jakarta.servlet.http.HttpSession;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractWebScopeAwareTestCase
 {
   protected static final String MOCK_CONTEXT = WebScopeAwareTestSetup.MOCK_CONTEXT_PATH;

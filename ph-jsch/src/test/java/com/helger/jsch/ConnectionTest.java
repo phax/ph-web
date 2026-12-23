@@ -53,54 +53,54 @@ public final class ConnectionTest
     s_sIncorrectPassword = s_sCorrectPassword == null ? null : s_sCorrectPassword + ".";
   }
 
-  private ISessionFactory _getKeyboardInteractiveAuthenticatingSessionFactory (final String password)
+  private ISessionFactory _getKeyboardInteractiveAuthenticatingSessionFactory (final String sPassword)
   {
-    final DefaultSessionFactory defaultSessionFactory = JSchTestHelper.createSessionFactoryFromConfig ();
-    defaultSessionFactory.setConfig ("PreferredAuthentications", "keyboard-interactive");
-    defaultSessionFactory.setUserInfo (new MockUserInfo (password));
-    return defaultSessionFactory;
+    final DefaultSessionFactory aDefaultSessionFactory = JSchTestHelper.createSessionFactoryFromConfig ();
+    aDefaultSessionFactory.setConfig ("PreferredAuthentications", "keyboard-interactive");
+    aDefaultSessionFactory.setUserInfo (new MockUserInfo (sPassword));
+    return aDefaultSessionFactory;
   }
 
-  private ISessionFactory _getPasswordAuthenticatingSessionFactory (final String password)
+  private ISessionFactory _getPasswordAuthenticatingSessionFactory (final String sPassword)
   {
-    final DefaultSessionFactory defaultSessionFactory = JSchTestHelper.createSessionFactoryFromConfig ();
-    defaultSessionFactory.setConfig ("PreferredAuthentications", "password");
-    defaultSessionFactory.setPassword (password);
-    return defaultSessionFactory;
+    final DefaultSessionFactory aDefaultSessionFactory = JSchTestHelper.createSessionFactoryFromConfig ();
+    aDefaultSessionFactory.setConfig ("PreferredAuthentications", "password");
+    aDefaultSessionFactory.setPassword (sPassword);
+    return aDefaultSessionFactory;
   }
 
-  private void _testKeyboardInteractiveConnectionWithPassword (final String password) throws Exception
+  private void _testKeyboardInteractiveConnectionWithPassword (final String sPassword) throws Exception
   {
-    Session session = null;
+    Session aSession = null;
     try
     {
-      session = _getKeyboardInteractiveAuthenticatingSessionFactory (password).createSession ();
-      if (!session.isConnected ())
-        session.connect ();
+      aSession = _getKeyboardInteractiveAuthenticatingSessionFactory (sPassword).createSession ();
+      if (!aSession.isConnected ())
+        aSession.connect ();
     }
     finally
     {
-      if (session != null)
+      if (aSession != null)
       {
-        session.disconnect ();
+        aSession.disconnect ();
       }
     }
   }
 
-  private void _testPasswordConnectionWithPassword (final String password) throws Exception
+  private void _testPasswordConnectionWithPassword (final String sPassword) throws Exception
   {
-    Session session = null;
+    Session aSession = null;
     try
     {
-      session = _getPasswordAuthenticatingSessionFactory (password).createSession ();
-      if (!session.isConnected ())
-        session.connect ();
+      aSession = _getPasswordAuthenticatingSessionFactory (sPassword).createSession ();
+      if (!aSession.isConnected ())
+        aSession.connect ();
     }
     finally
     {
-      if (session != null)
+      if (aSession != null)
       {
-        session.disconnect ();
+        aSession.disconnect ();
       }
     }
   }
@@ -115,9 +115,9 @@ public final class ConnectionTest
     {
       _testKeyboardInteractiveConnectionWithPassword (s_sCorrectPassword);
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      fail (e.getMessage ());
+      fail (ex.getMessage ());
     }
   }
 
@@ -131,13 +131,13 @@ public final class ConnectionTest
     {
       _testKeyboardInteractiveConnectionWithPassword (s_sIncorrectPassword);
     }
-    catch (final JSchException e)
+    catch (final JSchException ex)
     {
-      assertEquals ("Auth fail", e.getMessage ());
+      assertEquals ("Auth fail", ex.getMessage ());
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      fail ("Unexpected exception: " + e.getMessage ());
+      fail ("Unexpected exception: " + ex.getMessage ());
     }
   }
 
@@ -149,9 +149,9 @@ public final class ConnectionTest
     {
       _testPasswordConnectionWithPassword (s_sCorrectPassword);
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      fail (e.getMessage ());
+      fail (ex.getMessage ());
     }
   }
 
@@ -163,13 +163,13 @@ public final class ConnectionTest
     {
       _testPasswordConnectionWithPassword (s_sIncorrectPassword);
     }
-    catch (final JSchException e)
+    catch (final JSchException ex)
     {
-      assertEquals ("Auth fail", e.getMessage ());
+      assertEquals ("Auth fail", ex.getMessage ());
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      fail ("Unexpected exception: " + e.getMessage ());
+      fail ("Unexpected exception: " + ex.getMessage ());
     }
   }
 
@@ -177,17 +177,17 @@ public final class ConnectionTest
   {
     private final String m_sPassword;
 
-    public MockUserInfo (final String password)
+    public MockUserInfo (final String sPassword)
     {
-      m_sPassword = password;
+      m_sPassword = sPassword;
     }
 
     @Override
-    public String [] promptKeyboardInteractive (final String destination,
-                                                final String name,
-                                                final String instruction,
-                                                final String [] prompt,
-                                                final boolean [] echo)
+    public String [] promptKeyboardInteractive (final String sDestination,
+                                                final String sName,
+                                                final String sInstruction,
+                                                final String [] aPrompt,
+                                                final boolean [] aEcho)
     {
       LOGGER.info ("getPassphrase()");
       return new String [] { m_sPassword };
@@ -208,30 +208,30 @@ public final class ConnectionTest
     }
 
     @Override
-    public boolean promptPassword (final String message)
+    public boolean promptPassword (final String sMessage)
     {
-      LOGGER.info ("promptPassword(" + message + ")");
+      LOGGER.info ("promptPassword(" + sMessage + ")");
       return false;
     }
 
     @Override
-    public boolean promptPassphrase (final String message)
+    public boolean promptPassphrase (final String sMessage)
     {
-      LOGGER.info ("promptPassphrase(" + message + ")");
+      LOGGER.info ("promptPassphrase(" + sMessage + ")");
       return false;
     }
 
     @Override
-    public boolean promptYesNo (final String message)
+    public boolean promptYesNo (final String sMessage)
     {
-      LOGGER.info ("promptYesNo(" + message + ")");
+      LOGGER.info ("promptYesNo(" + sMessage + ")");
       return false;
     }
 
     @Override
-    public void showMessage (final String message)
+    public void showMessage (final String sMessage)
     {
-      LOGGER.info ("showMessage(" + message + ")");
+      LOGGER.info ("showMessage(" + sMessage + ")");
     }
   }
 }

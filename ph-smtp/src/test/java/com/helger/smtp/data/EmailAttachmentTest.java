@@ -35,12 +35,12 @@ public final class EmailAttachmentTest
   @Test
   public void testBasic ()
   {
-    final EmailAttachment a = new EmailAttachment ("test.txt", "Inhalt".getBytes (StandardCharsets.ISO_8859_1));
-    assertEquals ("test.txt", a.getFilename ());
-    assertEquals ("text/plain", a.getContentType ());
-    assertNotNull (a.getInputStreamProvider ());
-    assertNotNull (a.getAsDataSource ());
+    final EmailAttachment aAttachment = new EmailAttachment ("test.txt", "Inhalt".getBytes (StandardCharsets.ISO_8859_1));
+    assertEquals ("test.txt", aAttachment.getFilename ());
+    assertEquals ("text/plain", aAttachment.getContentType ());
+    assertNotNull (aAttachment.getInputStreamProvider ());
+    assertNotNull (aAttachment.getAsDataSource ());
 
-    XMLTestHelper.testMicroTypeConversion (a);
+    XMLTestHelper.testMicroTypeConversion (aAttachment);
   }
 }

@@ -29,6 +29,7 @@ import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.CollectionFind;
 import com.helger.collection.CollectionHelper;
@@ -63,7 +64,7 @@ public class UAProfile
     if (nUrls == 0 && nDiffs == 0)
       throw new IllegalArgumentException ("Neither profile nor diff data found!");
     if (nUrls > 1)
-      LOGGER.warn ("Found more than one profile URL: " + aProfileUrls);
+      LOGGER.warn ("Found more than one profile URL: " + LogEscapeHelper.getEscaped (aProfileUrls.toString ()));
     m_sProfileUrl = CollectionFind.getFirstElement (aProfileUrls);
     m_aProfileDiffData = CollectionHelper.isEmpty (aProfileDiffData) ? null : new CommonsTreeMap <> (aProfileDiffData);
   }

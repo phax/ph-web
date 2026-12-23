@@ -35,9 +35,9 @@ public final class PhMimetypesFileTypeMapTest
   @Test
   public void testBasic ()
   {
-    final PhMimetypesFileTypeMap m = new PhMimetypesFileTypeMap ();
-    assertEquals ("www/mime", m.getContentType (new File ("bla.mime")));
+    final PhMimetypesFileTypeMap aMap = new PhMimetypesFileTypeMap ();
+    assertEquals ("www/mime", aMap.getContentType (new File ("bla.mime")));
     // Uses the last matching entry
-    assertEquals ("zz-application/zz-winassoc-doc", m.getContentType ("test.doc"));
+    assertEquals ("zz-application/zz-winassoc-doc", aMap.getContentType ("test.doc"));
   }
 }

@@ -19,6 +19,7 @@ package com.helger.web.fileupload;
 import java.io.IOException;
 import java.io.InputStream;
 
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.web.fileupload.exception.InvalidFileNameException;
@@ -51,6 +52,7 @@ public interface IFileItemStream extends IFileItemHeadersSupport
    * @throws IOException
    *         An I/O error occurred.
    */
+  @NonNull
   InputStream openStream () throws IOException;
 
   /**
@@ -58,6 +60,7 @@ public interface IFileItemStream extends IFileItemHeadersSupport
    *
    * @return The content type passed by the browser or <code>null</code> if not defined.
    */
+  @Nullable
   String getContentType ();
 
   /**
@@ -74,6 +77,7 @@ public interface IFileItemStream extends IFileItemHeadersSupport
    *             replaces invalid characters. This method only checks for NUL bytes.
    */
   @Deprecated (since = "11.3.0", forRemoval = false)
+  @Nullable
   String getName ();
 
   /**
@@ -86,6 +90,7 @@ public interface IFileItemStream extends IFileItemHeadersSupport
    * @return The original filename in the client's filesystem.
    * @since 6.1.0
    */
+  @Nullable
   String getNameSecure ();
 
   /**
@@ -104,6 +109,7 @@ public interface IFileItemStream extends IFileItemHeadersSupport
    *
    * @return The name of the form field.
    */
+  @Nullable
   String getFieldName ();
 
   /**

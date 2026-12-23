@@ -20,7 +20,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xbill.DNS.ResolverConfig;
 
-public class MainFindConfiguredDNSServer
+public final class MainFindConfiguredDNSServer
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (MainFindConfiguredDNSServer.class);
 

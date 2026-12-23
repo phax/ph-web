@@ -28,12 +28,14 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.id.factory.GlobalIDFactory;
 import com.helger.base.lang.clazz.ClassHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EChange;
 import com.helger.base.string.StringHex;
 import com.helger.base.string.StringImplode;
@@ -67,6 +69,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("Headers and request parameter map are lazily initialised without locking")
 public class RequestWebScope extends AbstractScope implements IRequestWebScope
 {
   /**
@@ -170,7 +173,7 @@ public class RequestWebScope extends AbstractScope implements IRequestWebScope
     // done initialization
     if (ScopeHelper.isDebugRequestScopeLifeCycle ())
       LOGGER.info ("Created request web scope '" +
-                   super.getID () +
+                   LogEscapeHelper.getEscaped (super.getID ()) +
                    "' of class " +
                    ClassHelper.getClassLocalName (RequestWebScope.class),
                    ScopeHelper.getDebugException ());
@@ -295,7 +298,7 @@ public class RequestWebScope extends AbstractScope implements IRequestWebScope
     final IAttributeContainerAny <String> aAttrs = attrs ();
     if (aAttrs.getAndSetFlag (REQUEST_ATTR_SCOPE_INITED))
     {
-      LOGGER.warn ("Scope was already inited: " + toString ());
+      LOGGER.warn ("Scope was already inited: " + LogEscapeHelper.getEscaped (toString ()));
       return;
     }
     final IRequestParamContainer aParams = params ();
@@ -361,7 +364,10 @@ public class RequestWebScope extends AbstractScope implements IRequestWebScope
     }
     // done initialization
     if (ScopeHelper.isDebugRequestScopeLifeCycle ())
-      LOGGER.info ("Initialized request web scope '" + getID () + "' of class " + ClassHelper.getClassLocalName (this),
+      LOGGER.info ("Initialized request web scope '" +
+                   LogEscapeHelper.getEscaped (getID ()) +
+                   "' of class " +
+                   ClassHelper.getClassLocalName (this),
                    ScopeHelper.getDebugException ());
   }
 
@@ -378,11 +384,15 @@ public class RequestWebScope extends AbstractScope implements IRequestWebScope
             aFileItem.onEndOfRequest ();
 
     if (ScopeHelper.isDebugRequestScopeLifeCycle ())
-      LOGGER.info ("Destroyed request web scope '" + getID () + "' of class " + ClassHelper.getClassLocalName (this),
+      LOGGER.info ("Destroyed request web scope '" +
+                   LogEscapeHelper.getEscaped (getID ()) +
+                   "' of class " +
+                   ClassHelper.getClassLocalName (this),
                    ScopeHelper.getDebugException ());
   }
 
   @NonNull
+  @ReturnsMutableObject
   public final HttpHeaderMap headers ()
   {
     HttpHeaderMap ret = m_aHeaders;
@@ -399,6 +409,7 @@ public class RequestWebScope extends AbstractScope implements IRequestWebScope
   }
 
   @NonNull
+  @ReturnsMutableObject
   public final IRequestParamMap getRequestParamMap ()
   {
     IRequestParamMap ret = m_aRequestParamMap;

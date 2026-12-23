@@ -36,6 +36,7 @@ public interface ISessionFactory extends ISessionProvider
   /**
    * @return the hostname that sessions built by this factory will connect to.
    */
+  @Nullable
   String getHostname ();
 
   /**
@@ -53,11 +54,13 @@ public interface ISessionFactory extends ISessionProvider
   /**
    * @return the username that sessions built by this factory will connect with.
    */
+  @Nullable
   String getUsername ();
 
   /**
    * @return the userInfo that sessions built by this factory will connect with.
    */
+  @Nullable
   UserInfo getUserInfo ();
 
   /**

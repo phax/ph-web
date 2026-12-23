@@ -76,6 +76,7 @@ public interface IXServletSimpleHandler extends IXServletBasicHandler
    *         {@link EContinue#CONTINUE} to continue processing as usual.
    */
   @OverrideOnDemand
+  @NonNull
   default EContinue initRequestState (@NonNull final IRequestWebScopeWithoutResponse aRequestScope,
                                       @NonNull final UnifiedResponse aUnifiedResponse)
   {

@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.clone.ICloneable;
@@ -40,6 +41,7 @@ import com.helger.collection.commons.ICommonsOrderedSet;
  * @since 10.5.0
  */
 @NotThreadSafe
+@ChangeNextMajorRelease ("Use IGenericImplTrait for the fluent setters")
 public class HttpProxySettings implements IHttpProxySettings, ICloneable <HttpProxySettings>
 {
   private HttpHost m_aProxyHost;

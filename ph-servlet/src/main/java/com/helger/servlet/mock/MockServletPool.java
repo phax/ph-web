@@ -27,6 +27,7 @@ import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.reflection.GenericReflection;
@@ -143,6 +144,7 @@ public class MockServletPool
    * @param sServletName
    *        The name of the servlet. May neither be <code>null</code> nor empty.
    */
+  @ChangeNextMajorRelease ("Return EChange")
   public void registerServlet (@NonNull final Class <? extends Servlet> aServletClass,
                                @NonNull @Nonempty final String sServletPath,
                                @NonNull @Nonempty final String sServletName)
@@ -163,6 +165,7 @@ public class MockServletPool
    * @param aServletInitParams
    *        An optional map of servlet init parameters. May be <code>null</code> or empty.
    */
+  @ChangeNextMajorRelease ("Return EChange")
   public void registerServlet (@NonNull final Class <? extends Servlet> aServletClass,
                                @NonNull @Nonempty final String sServletPath,
                                @NonNull @Nonempty final String sServletName,

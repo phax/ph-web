@@ -30,7 +30,7 @@ import com.helger.scope.IScope;
  */
 public final class MockSessionWebSingletonWithScopeCtor extends AbstractSessionWebSingleton
 {
-  private int i = 0;
+  private int m_nCounter = 0;
   private final IScope m_aScope;
 
   @Deprecated (forRemoval = false)
@@ -48,12 +48,12 @@ public final class MockSessionWebSingletonWithScopeCtor extends AbstractSessionW
 
   public void inc ()
   {
-    i++;
+    m_nCounter++;
   }
 
   public int get ()
   {
-    return i;
+    return m_nCounter;
   }
 
   @NonNull
@@ -70,12 +70,12 @@ public final class MockSessionWebSingletonWithScopeCtor extends AbstractSessionW
       return true;
     if (o == null || !getClass ().equals (o.getClass ()))
       return false;
-    return i == ((MockSessionWebSingletonWithScopeCtor) o).i;
+    return m_nCounter == ((MockSessionWebSingletonWithScopeCtor) o).m_nCounter;
   }
 
   @Override
   public int hashCode ()
   {
-    return new HashCodeGenerator (this).append (i).getHashCode ();
+    return new HashCodeGenerator (this).append (m_nCounter).getHashCode ();
   }
 }

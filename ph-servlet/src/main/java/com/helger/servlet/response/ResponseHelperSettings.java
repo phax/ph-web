@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.CGlobal;
@@ -57,9 +58,13 @@ public final class ResponseHelperSettings
   private static final Logger LOGGER = LoggerFactory.getLogger (ResponseHelperSettings.class);
 
   private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+  @GuardedBy ("RW_LOCK")
   private static int s_nExpirationSeconds = DEFAULT_EXPIRATION_SECONDS;
+  @GuardedBy ("RW_LOCK")
   private static boolean s_bResponseCompressionEnabled = DEFAULT_RESPONSE_COMPRESSION_ENABLED;
+  @GuardedBy ("RW_LOCK")
   private static boolean s_bResponseGzipEnabled = DEFAULT_RESPONSE_GZIP_ENABLED;
+  @GuardedBy ("RW_LOCK")
   private static boolean s_bResponseDeflateEnabled = DEFAULT_RESPONSE_DERFLATE_ENABLED;
 
   @PresentForCodeCoverage

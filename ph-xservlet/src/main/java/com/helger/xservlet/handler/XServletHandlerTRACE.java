@@ -20,6 +20,7 @@ import java.io.IOException;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.http.CHttp;
 import com.helger.http.EHttpMethod;
@@ -43,6 +44,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Servlet Spec 3.1
  * @since 9.0.0
  */
+@Immutable
 public class XServletHandlerTRACE implements IXServletHandler
 {
   private static final String CONTENT_TYPE = EMimeContentType.MESSAGE.buildMimeType ("http").getAsString ();

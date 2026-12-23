@@ -28,6 +28,8 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EHandled;
@@ -42,6 +44,7 @@ import com.helger.network.proxy.settings.ProxySettingsManager;
  *
  * @author Philip Helger
  */
+@Immutable
 public class ProxySelectorProxySettingsManager extends ProxySelector
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ProxySelectorProxySettingsManager.class);
@@ -76,6 +79,7 @@ public class ProxySelectorProxySettingsManager extends ProxySelector
    */
   @Nullable
   @OverrideOnDemand
+  @ChangeNextMajorRelease ("Return ICommonsList")
   protected List <Proxy> selectProxies (@NonNull final URI aURI)
   {
     // 1. search from ProxySettingsManager

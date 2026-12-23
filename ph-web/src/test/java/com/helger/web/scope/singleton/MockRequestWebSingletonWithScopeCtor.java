@@ -30,7 +30,7 @@ import com.helger.scope.IScope;
  */
 public final class MockRequestWebSingletonWithScopeCtor extends AbstractRequestWebSingleton
 {
-  private int i = 0;
+  private int m_nCounter = 0;
   private final IScope m_aScope;
 
   @Deprecated (forRemoval = false)
@@ -48,12 +48,12 @@ public final class MockRequestWebSingletonWithScopeCtor extends AbstractRequestW
 
   public void inc ()
   {
-    i++;
+    m_nCounter++;
   }
 
   public int get ()
   {
-    return i;
+    return m_nCounter;
   }
 
   @NonNull
@@ -70,12 +70,12 @@ public final class MockRequestWebSingletonWithScopeCtor extends AbstractRequestW
       return true;
     if (o == null || !getClass ().equals (o.getClass ()))
       return false;
-    return i == ((MockRequestWebSingletonWithScopeCtor) o).i;
+    return m_nCounter == ((MockRequestWebSingletonWithScopeCtor) o).m_nCounter;
   }
 
   @Override
   public int hashCode ()
   {
-    return new HashCodeGenerator (this).append (i).getHashCode ();
+    return new HashCodeGenerator (this).append (m_nCounter).getHashCode ();
   }
 }

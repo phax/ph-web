@@ -23,9 +23,11 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EContinue;
 import com.helger.base.string.StringHelper;
 import com.helger.http.CHttp;
@@ -50,6 +52,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 9.0.0
  */
+@ThreadSafe
 public class XServletFilterConsistency implements IXServletLowLevelFilter
 {
   public static final XServletFilterConsistency INSTANCE = new XServletFilterConsistency ();
@@ -112,7 +115,7 @@ public class XServletFilterConsistency implements IXServletLowLevelFilter
                      " in response to " +
                      eHttpMethod.getName () +
                      " '" +
-                     sRequestURL +
+                     LogEscapeHelper.getEscaped (sRequestURL) +
                      "'");
   }
 
@@ -147,7 +150,7 @@ public class XServletFilterConsistency implements IXServletLowLevelFilter
                      " response to " +
                      eHttpMethod.getName () +
                      " '" +
-                     sRequestURL +
+                     LogEscapeHelper.getEscaped (sRequestURL) +
                      "'");
   }
 
@@ -174,7 +177,7 @@ public class XServletFilterConsistency implements IXServletLowLevelFilter
                      " response to " +
                      eHttpMethod.getName () +
                      " '" +
-                     sRequestURL +
+                     LogEscapeHelper.getEscaped (sRequestURL) +
                      "'");
   }
 
@@ -204,7 +207,7 @@ public class XServletFilterConsistency implements IXServletLowLevelFilter
                        " response to " +
                        eHttpMethod.getName () +
                        " '" +
-                       sRequestURL +
+                       LogEscapeHelper.getEscaped (sRequestURL) +
                        "': " +
                        aHeaders);
   }

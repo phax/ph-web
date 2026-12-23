@@ -26,6 +26,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
 import com.helger.http.CHttpHeader;
@@ -43,6 +45,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractCompressedServletOutputStream extends AbstractServletOutputStream
 {
   private static final int DEFAULT_BUFSIZE = 8192;
@@ -106,7 +109,7 @@ public abstract class AbstractCompressedServletOutputStream extends AbstractServ
   }
 
   @NonNull
-  protected abstract DeflaterOutputStream createDeflaterOutputStream (@NonNull OutputStream aOS) throws IOException;
+  protected abstract DeflaterOutputStream createDeflaterOutputStream (@NonNull @WillCloseWhenClosed OutputStream aOS) throws IOException;
 
   public final void doCompress (@Nullable final String sDebugInfo) throws IOException
   {

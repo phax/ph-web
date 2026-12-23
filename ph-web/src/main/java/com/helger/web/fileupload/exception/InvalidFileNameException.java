@@ -16,6 +16,8 @@
  */
 package com.helger.web.fileupload.exception;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * This exception is thrown in case of an invalid file name. A file name is invalid, if it contains
  * a NUL character. Attackers might use this to circumvent security checks: For example, a malicious
@@ -44,6 +46,7 @@ public class InvalidFileNameException extends RuntimeException
   /**
    * @return the invalid file name.
    */
+  @Nullable
   public String getName ()
   {
     return m_sName;

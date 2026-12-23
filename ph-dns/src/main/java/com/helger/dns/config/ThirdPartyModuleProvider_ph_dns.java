@@ -18,6 +18,7 @@ package com.helger.dns.config;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.thirdparty.ELicense;
 import com.helger.base.thirdparty.IThirdPartyModule;
@@ -31,6 +32,7 @@ import com.helger.base.version.Version;
  * @author Philip Helger
  */
 @IsSPIImplementation
+@Immutable
 public final class ThirdPartyModuleProvider_ph_dns implements IThirdPartyModuleProviderSPI
 {
   public static final IThirdPartyModule DNSJAVA = ThirdPartyModule.builder ()

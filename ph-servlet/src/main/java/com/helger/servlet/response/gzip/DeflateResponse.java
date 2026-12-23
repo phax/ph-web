@@ -24,12 +24,15 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.statistics.api.IMutableStatisticsHandlerCounter;
 import com.helger.statistics.impl.StatisticsManager;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+@NotThreadSafe
 public final class DeflateResponse extends AbstractCompressedResponseWrapper
 {
   public static class DeflateServletOutputStream extends AbstractCompressedServletOutputStream
@@ -45,7 +48,7 @@ public final class DeflateResponse extends AbstractCompressedResponseWrapper
 
     @Override
     @NonNull
-    protected DeflaterOutputStream createDeflaterOutputStream (@NonNull final OutputStream aOS)
+    protected DeflaterOutputStream createDeflaterOutputStream (@NonNull @WillCloseWhenClosed final OutputStream aOS)
     {
       return new DeflaterOutputStream (aOS);
     }

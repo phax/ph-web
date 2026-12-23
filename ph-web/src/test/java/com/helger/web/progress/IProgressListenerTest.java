@@ -47,33 +47,33 @@ public final class IProgressListenerTest extends AbstractFileUploadTestCase
 
   private static class ProgressListenerImpl implements IProgressListener
   {
-    private final long expectedContentLength;
-    private final int expectedItems;
-    private Long bytesRead;
-    private Integer items;
+    private final long m_nExpectedContentLength;
+    private final int m_nExpectedItems;
+    private Long m_aBytesRead;
+    private Integer m_aItems;
 
-    ProgressListenerImpl (final long pContentLength, final int pItems)
+    ProgressListenerImpl (final long nContentLength, final int nItems)
     {
-      expectedContentLength = pContentLength;
-      expectedItems = pItems;
+      m_nExpectedContentLength = nContentLength;
+      m_nExpectedItems = nItems;
     }
 
-    public void update (final long pBytesRead, final long pContentLength, final int pItems)
+    public void update (final long nBytesRead, final long nContentLength, final int nItems)
     {
-      assertTrue (pBytesRead >= 0 && pBytesRead <= expectedContentLength);
-      assertTrue (pContentLength == -1 || pContentLength == expectedContentLength);
-      assertTrue (pItems >= 0 && pItems <= expectedItems);
+      assertTrue (nBytesRead >= 0 && nBytesRead <= m_nExpectedContentLength);
+      assertTrue (nContentLength == -1 || nContentLength == m_nExpectedContentLength);
+      assertTrue (nItems >= 0 && nItems <= m_nExpectedItems);
 
-      assertTrue (bytesRead == null || pBytesRead >= bytesRead.longValue ());
-      bytesRead = Long.valueOf (pBytesRead);
-      assertTrue (items == null || pItems >= items.intValue ());
-      items = Integer.valueOf (pItems);
+      assertTrue (m_aBytesRead == null || nBytesRead >= m_aBytesRead.longValue ());
+      m_aBytesRead = Long.valueOf (nBytesRead);
+      assertTrue (m_aItems == null || nItems >= m_aItems.intValue ());
+      m_aItems = Integer.valueOf (nItems);
     }
 
     private void _checkFinished ()
     {
-      assertEquals (expectedContentLength, bytesRead.longValue ());
-      assertEquals (expectedItems, items.intValue ());
+      assertEquals (m_nExpectedContentLength, m_aBytesRead.longValue ());
+      assertEquals (m_nExpectedItems, m_aItems.intValue ());
     }
   }
 

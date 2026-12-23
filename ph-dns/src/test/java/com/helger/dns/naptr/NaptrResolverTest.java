@@ -34,7 +34,7 @@ import com.helger.collection.commons.CommonsArrayList;
  *
  * @author Philip Helger
  */
-public class NaptrResolverTest
+public final class NaptrResolverTest
 {
   private static final String DOMAIN = "example.org";
 

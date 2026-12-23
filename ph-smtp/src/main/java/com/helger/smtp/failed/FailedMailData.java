@@ -21,7 +21,7 @@ import java.time.LocalDateTime;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.email.IEmailAddress;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -40,7 +40,7 @@ import com.helger.smtp.transport.MailTransportError;
  *
  * @author Philip Helger
  */
-@Immutable
+@NotThreadSafe ("The mutable email data is handed out without a copy")
 public class FailedMailData implements ITypedObject <String>
 {
   public static final ObjectType TYPE_FAILEDMAIL = new ObjectType ("failedmail");

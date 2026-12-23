@@ -85,6 +85,19 @@ public class NaptrResolver
     return sServiceName::equalsIgnoreCase;
   }
 
+  /**
+   * Constructor using the default flags matcher for {@link #DEFAULT_FLAGS}.
+   *
+   * @param sDomainName
+   *        Domain name to resolve. May not be <code>null</code>.
+   * @param aNaptrRecords
+   *        The NAPTR records to use. May not be <code>null</code>.
+   * @param aServiceNameMatcher
+   *        The service name matcher to use. May not be <code>null</code>.
+   * @deprecated Use
+   *             {@link #NaptrResolver(String, ICommonsList, Predicate, Predicate)}
+   *             or the builder instead
+   */
   @Deprecated (forRemoval = true, since = "11.1.2")
   public NaptrResolver (@NonNull final String sDomainName,
                         @NonNull final ICommonsList <NAPTRRecord> aNaptrRecords,
@@ -104,7 +117,7 @@ public class NaptrResolver
     ValueEnforcer.notNull (aServiceNameMatcher, "ServiceNameMatcher");
 
     m_sDomainName = sDomainName;
-    m_aNaptrRecords = aNaptrRecords;
+    m_aNaptrRecords = aNaptrRecords.getClone ();
     m_aFlagsMatcher = aFlagsMatcher;
     m_aServiceNameMatcher = aServiceNameMatcher;
   }

@@ -20,8 +20,10 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.lang.clazz.ClassHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EContinue;
 import com.helger.web.scope.IRequestWebScope;
 
@@ -31,6 +33,7 @@ import com.helger.web.scope.IRequestWebScope;
  * @author Philip Helger
  * @since 9.0.0
  */
+@Immutable
 public class XServletLoggingExceptionHandler implements IXServletExceptionHandler
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (XServletLoggingExceptionHandler.class);
@@ -41,9 +44,9 @@ public class XServletLoggingExceptionHandler implements IXServletExceptionHandle
     final String sMsg = "Internal error on " +
                         aRequestScope.getHttpVersion ().getName () +
                         " " +
-                        aRequestScope.getMethod () +
+                        LogEscapeHelper.getEscaped (aRequestScope.getMethod ()) +
                         " on resource '" +
-                        aRequestScope.getURLEncoded () +
+                        LogEscapeHelper.getEscaped (aRequestScope.getURLEncoded ()) +
                         "'";
 
     if (StreamHelper.isKnownEOFException (t))

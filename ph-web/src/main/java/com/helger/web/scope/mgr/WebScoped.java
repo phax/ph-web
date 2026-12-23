@@ -18,6 +18,7 @@ package com.helger.web.scope.mgr;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.servlet.mock.MockHttpServletResponse;
 import com.helger.servlet.mock.OfflineHttpServletRequest;
 import com.helger.web.scope.IRequestWebScope;
@@ -33,6 +34,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 9.0.0
  */
+@NotThreadSafe
 public class WebScoped implements AutoCloseable
 {
   private IRequestWebScope m_aRequestScope;

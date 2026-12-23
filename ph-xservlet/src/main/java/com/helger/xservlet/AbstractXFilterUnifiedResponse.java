@@ -20,6 +20,7 @@ import java.io.IOException;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.state.EContinue;
 import com.helger.http.EHttpMethod;
@@ -39,6 +40,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Philip Helger
  * @since 9.0.3
  */
+@NotThreadSafe
 public abstract class AbstractXFilterUnifiedResponse extends AbstractXFilter
 {
   protected AbstractXFilterUnifiedResponse ()

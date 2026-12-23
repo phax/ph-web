@@ -45,93 +45,93 @@ public final class CommandRunnerTest
   @Test
   public void testCommandRunner ()
   {
-    try (CommandRunner commandRunner = new CommandRunner (s_aSessionFactory))
+    try (CommandRunner aCommandRunner = new CommandRunner (s_aSessionFactory))
     {
       LOGGER.info ("run a command");
-      ExecuteResult result = commandRunner.execute ("echo " + EXPECTED);
-      assertEquals (0, result.getExitCode ());
-      assertEquals (EXPECTED + "\n", result.getStdout ());
-      assertEquals ("", result.getStderr ());
+      ExecuteResult aResult = aCommandRunner.execute ("echo " + EXPECTED);
+      assertEquals (0, aResult.getExitCode ());
+      assertEquals (EXPECTED + "\n", aResult.getStdout ());
+      assertEquals ("", aResult.getStderr ());
 
       // test automatic reconnect...
-      commandRunner.close ();
+      aCommandRunner.close ();
 
       LOGGER.info ("now try a second command");
-      result = commandRunner.execute ("echo second " + EXPECTED);
-      assertEquals (0, result.getExitCode ());
-      assertEquals ("second " + EXPECTED + "\n", result.getStdout ());
-      assertEquals ("", result.getStderr ());
+      aResult = aCommandRunner.execute ("echo second " + EXPECTED);
+      assertEquals (0, aResult.getExitCode ());
+      assertEquals ("second " + EXPECTED + "\n", aResult.getStdout ());
+      assertEquals ("", aResult.getStderr ());
 
       LOGGER.info ("and a third command");
-      result = commandRunner.execute ("echo third " + EXPECTED);
-      assertEquals (0, result.getExitCode ());
-      assertEquals ("third " + EXPECTED + "\n", result.getStdout ());
-      assertEquals ("", result.getStderr ());
+      aResult = aCommandRunner.execute ("echo third " + EXPECTED);
+      assertEquals (0, aResult.getExitCode ());
+      assertEquals ("third " + EXPECTED + "\n", aResult.getStdout ());
+      assertEquals ("", aResult.getStderr ());
 
       LOGGER.info ("wow, they all worked");
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed for command runner", e);
-      LOGGER.info ("failed:", e);
-      fail (e.getMessage ());
+      LOGGER.error ("failed for command runner", ex);
+      LOGGER.info ("failed:", ex);
+      fail (ex.getMessage ());
     }
   }
 
   @Test
   public void testSlowCommand ()
   {
-    try (final CommandRunner commandRunner = new CommandRunner (s_aSessionFactory))
+    try (final CommandRunner aCommandRunner = new CommandRunner (s_aSessionFactory))
     {
       LOGGER.info ("run a command");
-      final ExecuteResult result = commandRunner.execute ("sleep 3;echo " + EXPECTED);
-      assertEquals (0, result.getExitCode ());
-      assertEquals (EXPECTED + "\n", result.getStdout ());
-      assertEquals ("", result.getStderr ());
+      final ExecuteResult aResult = aCommandRunner.execute ("sleep 3;echo " + EXPECTED);
+      assertEquals (0, aResult.getExitCode ());
+      assertEquals (EXPECTED + "\n", aResult.getStdout ());
+      assertEquals ("", aResult.getStderr ());
 
       // test automatic reconnect...
-      commandRunner.close ();
+      aCommandRunner.close ();
 
       LOGGER.info ("cool, even slow commands work");
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed for command runner", e);
-      LOGGER.info ("failed:", e);
-      fail (e.getMessage ());
+      LOGGER.error ("failed for command runner", ex);
+      LOGGER.info ("failed:", ex);
+      fail (ex.getMessage ());
     }
   }
 
   @Test
   public void testDetectOs ()
   {
-    try (final CommandRunner commandRunner = new CommandRunner (s_aSessionFactory))
+    try (final CommandRunner aCommandRunner = new CommandRunner (s_aSessionFactory))
     {
       LOGGER.info ("run a command");
-      ExecuteResult result = commandRunner.execute ("ver");
-      if (result.getExitCode () == 0)
+      ExecuteResult aResult = aCommandRunner.execute ("ver");
+      if (aResult.getExitCode () == 0)
       {
-        LOGGER.info ("likely windows: " + result.getStdout ());
+        LOGGER.info ("likely windows: " + aResult.getStdout ());
       }
       else
       {
-        result = commandRunner.execute ("uname -a");
-        if (result.getExitCode () == 0)
+        aResult = aCommandRunner.execute ("uname -a");
+        if (aResult.getExitCode () == 0)
         {
-          LOGGER.info ("likely unix: " + result.getStdout ());
+          LOGGER.info ("likely unix: " + aResult.getStdout ());
         }
         else
         {
-          LOGGER.info ("unknown os: " + result.getStdout ());
+          LOGGER.info ("unknown os: " + aResult.getStdout ());
         }
       }
       LOGGER.info ("wow, they all worked");
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed for command runner", e);
-      LOGGER.info ("failed:", e);
-      fail (e.getMessage ());
+      LOGGER.error ("failed for command runner", ex);
+      LOGGER.info ("failed:", ex);
+      fail (ex.getMessage ());
     }
   }
 }

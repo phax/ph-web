@@ -21,6 +21,9 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.io.UnsupportedEncodingException;
 
+import org.jspecify.annotations.NonNull;
+
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.CHttpHeader;
 
 import jakarta.servlet.ServletOutputStream;
@@ -35,6 +38,7 @@ import jakarta.servlet.http.HttpServletResponseWrapper;
  * @author Servlet Spec 3.1
  * @since 8.8.0
  */
+@NotThreadSafe
 public class CountingOnlyHttpServletResponse extends HttpServletResponseWrapper
 {
   private final CountingOnlyServletOutputStream m_aCountOnlyOS;
@@ -112,6 +116,7 @@ public class CountingOnlyHttpServletResponse extends HttpServletResponseWrapper
   }
 
   @Override
+  @NonNull
   public ServletOutputStream getOutputStream () throws IOException
   {
     if (m_aWriter != null)
@@ -121,6 +126,7 @@ public class CountingOnlyHttpServletResponse extends HttpServletResponseWrapper
   }
 
   @Override
+  @NonNull
   public PrintWriter getWriter () throws UnsupportedEncodingException
   {
     if (m_bUsingOutputStream)

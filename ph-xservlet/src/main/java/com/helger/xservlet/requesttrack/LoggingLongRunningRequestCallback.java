@@ -22,7 +22,9 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.diagnostics.error.level.EErrorLevel;
 import com.helger.diagnostics.error.level.IErrorLevel;
@@ -35,6 +37,7 @@ import com.helger.web.scope.IRequestWebScope;
  * @author Philip Helger
  * @since 9.0.0
  */
+@NotThreadSafe
 public class LoggingLongRunningRequestCallback implements ILongRunningRequestCallback
 {
   public static final boolean DEFAULT_LOG_REMOTE_ADDR = true;
@@ -93,7 +96,7 @@ public class LoggingLongRunningRequestCallback implements ILongRunningRequestCal
                          nRunningMilliseconds +
                          (m_bLogRemoteAddr ? "; Remote IP=" + aRequestScope.getRemoteAddr () : "") +
                          "; URL=" +
-                         aRequestScope.getURLEncoded ());
+                         LogEscapeHelper.getEscaped (aRequestScope.getURLEncoded ()));
   }
 
   @Override

@@ -30,6 +30,7 @@ import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.hashcode.IHashCodeGenerator;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.io.resource.IReadableResource;
 
@@ -83,14 +84,14 @@ public class FileItemResource implements IReadableResource
   @Nullable
   public URL getAsURL ()
   {
-    LOGGER.warn ("Cannot convert an IFileItem to a URL: " + toString ());
+    LOGGER.warn ("Cannot convert an IFileItem to a URL: " + LogEscapeHelper.getEscaped (toString ()));
     return null;
   }
 
   @Nullable
   public File getAsFile ()
   {
-    LOGGER.warn ("Cannot convert an IFileItem to a File: " + toString ());
+    LOGGER.warn ("Cannot convert an IFileItem to a File: " + LogEscapeHelper.getEscaped (toString ()));
     return null;
   }
 

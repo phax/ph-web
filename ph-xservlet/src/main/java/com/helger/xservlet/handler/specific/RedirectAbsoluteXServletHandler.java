@@ -21,7 +21,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.servlet.response.UnifiedResponse;
 import com.helger.url.ISimpleURL;
 import com.helger.url.URLBuilder;
@@ -33,6 +35,7 @@ import com.helger.xservlet.handler.simple.IXServletSimpleHandler;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("The passed ISimpleURL may be mutable and is shared with callers")
 public class RedirectAbsoluteXServletHandler implements IXServletSimpleHandler
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (RedirectAbsoluteXServletHandler.class);
@@ -84,7 +87,7 @@ public class RedirectAbsoluteXServletHandler implements IXServletSimpleHandler
     final String sRedirectURL = aTargetURL.build ().getAsString ();
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("Sending redirect to '" + sRedirectURL + "'");
+      LOGGER.debug ("Sending redirect to '" + LogEscapeHelper.getEscaped (sRedirectURL) + "'");
 
     aUnifiedResponse.setRedirect (sRedirectURL);
   }

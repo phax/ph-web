@@ -16,6 +16,9 @@
  */
 package com.helger.servlet.io;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.UnsupportedOperation;
+
 import jakarta.servlet.ReadListener;
 import jakarta.servlet.ServletInputStream;
 
@@ -24,6 +27,7 @@ import jakarta.servlet.ServletInputStream;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractServletInputStream extends ServletInputStream
 {
   @Override
@@ -39,7 +43,8 @@ public abstract class AbstractServletInputStream extends ServletInputStream
   }
 
   @Override
-  public void setReadListener (final ReadListener readListener)
+  @UnsupportedOperation
+  public void setReadListener (final ReadListener aReadListener)
   {
     throw new UnsupportedOperationException ("setReadListener is not supported!");
   }

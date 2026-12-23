@@ -19,6 +19,7 @@ package com.helger.smtp.data;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.iface.IHasInputStream;
 import com.helger.base.tostring.ToStringGenerator;
@@ -29,6 +30,7 @@ import com.helger.mail.datasource.InputStreamProviderDataSource;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class EmailAttachmentDataSource extends InputStreamProviderDataSource implements IEmailAttachmentDataSource
 {
   private final EEmailAttachmentDisposition m_eDisposition;

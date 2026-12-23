@@ -24,12 +24,15 @@ import org.apache.hc.core5.ssl.TrustStrategy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * A simple implementation of {@link TrustStrategy} that trust all callers.
  *
  * @author Philip Helger
  * @since 9.1.9
  */
+@Immutable
 public class TrustStrategyTrustAll implements TrustStrategy
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (TrustStrategyTrustAll.class);

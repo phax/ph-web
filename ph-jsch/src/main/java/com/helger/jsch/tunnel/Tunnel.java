@@ -19,8 +19,10 @@ package com.helger.jsch.tunnel;
 import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -30,6 +32,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @see <a href="http://tools.ietf.org/html/rfc4254#section-7">rfc4254</a>
  */
+@NotThreadSafe
 public class Tunnel
 {
   private String m_sSpec;
@@ -96,34 +99,34 @@ public class Tunnel
    * Creates a Tunnel to <code>destinationPort</code> on <code>destinationHostname</code> from a
    * dynamically assigned port on <code>localhost</code>. Simply calls
    *
-   * @param destinationHostname
+   * @param sDestinationHostname
    *        The hostname to tunnel to
-   * @param destinationPort
+   * @param nDestinationPort
    *        The port to tunnel to
    * @see #Tunnel(int, String, int)
    * @see <a href="http://tools.ietf.org/html/rfc4254#section-7">rfc4254</a>
    */
-  public Tunnel (final String destinationHostname, final int destinationPort)
+  public Tunnel (final String sDestinationHostname, final int nDestinationPort)
   {
-    this (0, destinationHostname, destinationPort);
+    this (0, sDestinationHostname, nDestinationPort);
   }
 
   /**
    * Creates a Tunnel to <code>destinationPort</code> on <code>destinationHostname</code> from
    * <code>localPort</code> on <code>localhost</code>.
    *
-   * @param localPort
+   * @param nLocalPort
    *        The local port to bind to
-   * @param destinationHostname
+   * @param sDestinationHostname
    *        The hostname to tunnel to
-   * @param destinationPort
+   * @param nDestinationPort
    *        The port to tunnel to
    * @see #Tunnel(String, int, String, int)
    * @see <a href="http://tools.ietf.org/html/rfc4254#section-7">rfc4254</a>
    */
-  public Tunnel (final int localPort, final String destinationHostname, final int destinationPort)
+  public Tunnel (final int nLocalPort, final String sDestinationHostname, final int nDestinationPort)
   {
-    this (null, localPort, destinationHostname, destinationPort);
+    this (null, nLocalPort, sDestinationHostname, nDestinationPort);
   }
 
   /**
@@ -151,26 +154,26 @@ public class Tunnel
    * new Tunnel (&quot;bar&quot;, 1234, &quot;remote_bar&quot;, 1234);
    * </pre>
    *
-   * @param localAlias
+   * @param sLocalAlias
    *        The local interface to bind to
-   * @param localPort
+   * @param nLocalPort
    *        The local port to bind to
-   * @param destinationHostname
+   * @param sDestinationHostname
    *        The hostname to tunnel to
-   * @param destinationPort
+   * @param nDestinationPort
    *        The port to tunnel to
    * @see com.jcraft.jsch.Session#setPortForwardingL(String, int, String, int)
    * @see <a href="http://tools.ietf.org/html/rfc4254#section-7">rfc4254</a>
    */
-  public Tunnel (final String localAlias,
-                 final int localPort,
-                 final String destinationHostname,
-                 final int destinationPort)
+  public Tunnel (final String sLocalAlias,
+                 final int nLocalPort,
+                 final String sDestinationHostname,
+                 final int nDestinationPort)
   {
-    m_sLocalAlias = localAlias;
-    m_nLocalPort = localPort;
-    m_sDestinationHostname = destinationHostname;
-    m_nDestinationPort = destinationPort;
+    m_sLocalAlias = sLocalAlias;
+    m_nLocalPort = nLocalPort;
+    m_sDestinationHostname = sDestinationHostname;
+    m_nDestinationPort = nDestinationPort;
   }
 
   /**
@@ -190,6 +193,7 @@ public class Tunnel
    *
    * @return The hostname of the destination
    */
+  @Nullable
   public String getDestinationHostname ()
   {
     return m_sDestinationHostname;
@@ -210,8 +214,9 @@ public class Tunnel
    * <a href="http://tools.ietf.org/html/rfc4254#section-7">rfc4254</a> for details on acceptible
    * values.
    *
-   * @return The local alias bound to
+   * @return The local alias bound to. May be <code>null</code>.
    */
+  @Nullable
   public String getLocalAlias ()
   {
     return m_sLocalAlias;
@@ -249,9 +254,9 @@ public class Tunnel
     return m_sSpec;
   }
 
-  void setAssignedLocalPort (final int port)
+  void setAssignedLocalPort (final int nPort)
   {
-    m_nAssignedLocalPort = port;
+    m_nAssignedLocalPort = nPort;
   }
 
   @NonNull

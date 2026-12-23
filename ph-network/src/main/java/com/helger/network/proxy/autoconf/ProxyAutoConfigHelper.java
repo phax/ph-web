@@ -31,6 +31,8 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringParser;
@@ -50,6 +52,7 @@ import com.helger.network.proxy.settings.ProxySettings;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class ProxyAutoConfigHelper
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ProxyAutoConfigHelper.class);
@@ -155,12 +158,14 @@ public final class ProxyAutoConfigHelper
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public ICommonsList <IProxySettings> getProxyListForURL (@NonNull final URI aURI) throws ScriptException
   {
     return getProxyListForURL (aURI.toString (), aURI.getHost ());
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public ICommonsList <IProxySettings> getProxyListForURL (@NonNull final String sURL,
                                                            @NonNull final String sHost) throws ScriptException
   {

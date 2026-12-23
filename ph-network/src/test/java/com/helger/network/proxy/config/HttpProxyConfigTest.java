@@ -27,6 +27,7 @@ import java.net.Proxy;
 import org.junit.Test;
 
 import com.helger.collection.commons.CommonsArrayList;
+import com.helger.unittest.support.TestHelper;
 
 /**
  * Test class for class {@link HttpProxyConfig}.
@@ -54,6 +55,66 @@ public final class HttpProxyConfigTest
     {
       HttpProxyConfig.deactivateGlobally ();
     }
+  }
+
+  @Test
+  public void testEqualsHashCode ()
+  {
+    final HttpProxyConfig aPC = new HttpProxyConfig (EHttpProxyType.HTTP,
+                                                     "host",
+                                                     8080,
+                                                     "user",
+                                                     "pw",
+                                                     new CommonsArrayList <> ("localhost"));
+    TestHelper.testDefaultImplementationWithEqualContentObject (aPC,
+                                                                new HttpProxyConfig (EHttpProxyType.HTTP,
+                                                                                     "host",
+                                                                                     8080,
+                                                                                     "user",
+                                                                                     "pw",
+                                                                                     new CommonsArrayList <> ("localhost")));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aPC,
+                                                                    new HttpProxyConfig (EHttpProxyType.HTTPS,
+                                                                                         "host",
+                                                                                         8080,
+                                                                                         "user",
+                                                                                         "pw",
+                                                                                         new CommonsArrayList <> ("localhost")));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aPC,
+                                                                    new HttpProxyConfig (EHttpProxyType.HTTP,
+                                                                                         "host2",
+                                                                                         8080,
+                                                                                         "user",
+                                                                                         "pw",
+                                                                                         new CommonsArrayList <> ("localhost")));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aPC,
+                                                                    new HttpProxyConfig (EHttpProxyType.HTTP,
+                                                                                         "host",
+                                                                                         8081,
+                                                                                         "user",
+                                                                                         "pw",
+                                                                                         new CommonsArrayList <> ("localhost")));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aPC,
+                                                                    new HttpProxyConfig (EHttpProxyType.HTTP,
+                                                                                         "host",
+                                                                                         8080,
+                                                                                         "user2",
+                                                                                         "pw",
+                                                                                         new CommonsArrayList <> ("localhost")));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aPC,
+                                                                    new HttpProxyConfig (EHttpProxyType.HTTP,
+                                                                                         "host",
+                                                                                         8080,
+                                                                                         "user",
+                                                                                         "pw2",
+                                                                                         new CommonsArrayList <> ("localhost")));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aPC,
+                                                                    new HttpProxyConfig (EHttpProxyType.HTTP,
+                                                                                         "host",
+                                                                                         8080,
+                                                                                         "user",
+                                                                                         "pw",
+                                                                                         new CommonsArrayList <> ("127.0.0.1")));
   }
 
   @Test

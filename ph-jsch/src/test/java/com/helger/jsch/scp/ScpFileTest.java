@@ -38,101 +38,101 @@ public final class ScpFileTest extends AbstractScpTestBase
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ScpFileTest.class);
 
-  private File dir;
-  private final String expected = "Oh well, lets just use a different string...";
-  private File file;
-  private String filename;
-  private String rootDir;
+  private File m_aDir;
+  private final String m_sExpected = "Oh well, lets just use a different string...";
+  private File m_aFile;
+  private String m_sFilename;
+  private String m_sRootDir;
 
   @After
   public void after ()
   {
-    FileOperationManager.INSTANCE.deleteFileIfExisting (file);
-    FileOperationManager.INSTANCE.deleteDirIfExisting (dir);
+    FileOperationManager.INSTANCE.deleteFileIfExisting (m_aFile);
+    FileOperationManager.INSTANCE.deleteDirIfExisting (m_aDir);
   }
 
   @Before
   public void before ()
   {
-    rootDir = UUID.randomUUID ().toString ();
+    m_sRootDir = UUID.randomUUID ().toString ();
 
-    dir = new File (s_sFileSystemPath, rootDir);
-    assertTrue (dir.mkdirs ());
-    LOGGER.info ((dir.exists () ? "successfully created" : "failed to create") + " dir " + dir);
-    filename = UUID.randomUUID ().toString () + ".txt";
-    file = new File (dir, filename);
+    m_aDir = new File (s_sFileSystemPath, m_sRootDir);
+    assertTrue (m_aDir.mkdirs ());
+    LOGGER.info ((m_aDir.exists () ? "successfully created" : "failed to create") + " dir " + m_aDir);
+    m_sFilename = UUID.randomUUID ().toString () + ".txt";
+    m_aFile = new File (m_aDir, m_sFilename);
   }
 
   @Test
   public void testCopyFromFile ()
   {
-    final String toFilename = "actual.txt";
-    final File toFile = new File (dir, toFilename);
+    final String sToFilename = "actual.txt";
+    final File aToFile = new File (m_aDir, sToFilename);
     try
     {
-      SimpleFileIO.writeFile (file, expected, StandardCharsets.UTF_8);
-      final ScpFile to = ScpFile.forUnix (s_aSessionFactory, s_sScpPath, rootDir, toFilename);
-      to.copyFrom (file);
-      final String actual = SimpleFileIO.getFileAsString (toFile, StandardCharsets.UTF_8);
-      assertEquals (expected, actual);
+      SimpleFileIO.writeFile (m_aFile, m_sExpected, StandardCharsets.UTF_8);
+      final ScpFile aTo = ScpFile.forUnix (s_aSessionFactory, s_sScpPath, m_sRootDir, sToFilename);
+      aTo.copyFrom (m_aFile);
+      final String sActual = SimpleFileIO.getFileAsString (aToFile, StandardCharsets.UTF_8);
+      assertEquals (m_sExpected, sActual);
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed for " + filename, e);
-      fail (e.getMessage ());
+      LOGGER.error ("failed for " + m_sFilename, ex);
+      fail (ex.getMessage ());
     }
     finally
     {
-      FileOperationManager.INSTANCE.deleteFileIfExisting (toFile);
+      FileOperationManager.INSTANCE.deleteFileIfExisting (aToFile);
     }
   }
 
   @Test
   public void testCopyToFile ()
   {
-    final String fromFilename = "expected.txt";
-    final File fromFile = new File (dir, fromFilename);
+    final String sFromFilename = "expected.txt";
+    final File aFromFile = new File (m_aDir, sFromFilename);
     try
     {
-      SimpleFileIO.writeFile (fromFile, expected, StandardCharsets.UTF_8);
-      final ScpFile from = ScpFile.forUnix (s_aSessionFactory, s_sScpPath, rootDir, fromFilename);
-      from.copyTo (file);
-      final String actual = SimpleFileIO.getFileAsString (file, StandardCharsets.UTF_8);
-      assertEquals (expected, actual);
+      SimpleFileIO.writeFile (aFromFile, m_sExpected, StandardCharsets.UTF_8);
+      final ScpFile aFrom = ScpFile.forUnix (s_aSessionFactory, s_sScpPath, m_sRootDir, sFromFilename);
+      aFrom.copyTo (m_aFile);
+      final String sActual = SimpleFileIO.getFileAsString (m_aFile, StandardCharsets.UTF_8);
+      assertEquals (m_sExpected, sActual);
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed for " + filename, e);
-      fail (e.getMessage ());
+      LOGGER.error ("failed for " + m_sFilename, ex);
+      fail (ex.getMessage ());
     }
     finally
     {
-      FileOperationManager.INSTANCE.deleteFileIfExisting (fromFile);
+      FileOperationManager.INSTANCE.deleteFileIfExisting (aFromFile);
     }
   }
 
   @Test
   public void testCopyToScpFile ()
   {
-    final String fromFilename = "expected.txt";
-    final File fromFile = new File (dir, fromFilename);
+    final String sFromFilename = "expected.txt";
+    final File aFromFile = new File (m_aDir, sFromFilename);
     try
     {
-      SimpleFileIO.writeFile (fromFile, expected, StandardCharsets.UTF_8);
-      final ScpFile from = ScpFile.forUnix (s_aSessionFactory, s_sScpPath, rootDir, fromFilename);
-      final ScpFile to = ScpFile.forUnix (s_aSessionFactory, s_sScpPath, rootDir, filename);
-      from.copyTo (to);
-      final String actual = SimpleFileIO.getFileAsString (file, StandardCharsets.UTF_8);
-      assertEquals (expected, actual);
+      SimpleFileIO.writeFile (aFromFile, m_sExpected, StandardCharsets.UTF_8);
+      final ScpFile aFrom = ScpFile.forUnix (s_aSessionFactory, s_sScpPath, m_sRootDir, sFromFilename);
+      final ScpFile aTo = ScpFile.forUnix (s_aSessionFactory, s_sScpPath, m_sRootDir, m_sFilename);
+      aFrom.copyTo (aTo);
+      final String sActual = SimpleFileIO.getFileAsString (m_aFile, StandardCharsets.UTF_8);
+      assertEquals (m_sExpected, sActual);
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed for" + filename, e);
-      fail (e.getMessage ());
+      LOGGER.error ("failed for" + m_sFilename, ex);
+      fail (ex.getMessage ());
     }
     finally
     {
-      FileOperationManager.INSTANCE.deleteFileIfExisting (fromFile);
+      FileOperationManager.INSTANCE.deleteFileIfExisting (aFromFile);
     }
   }
 
@@ -141,19 +141,19 @@ public final class ScpFileTest extends AbstractScpTestBase
   {
     try
     {
-      SimpleFileIO.writeFile (file, expected, StandardCharsets.UTF_8);
-      final ScpFile scpFile = ScpFile.forUnix (s_aSessionFactory, s_sScpPath, rootDir, filename);
-      try (ScpFileInputStream scpFileInputStream = scpFile.getInputStream ())
+      SimpleFileIO.writeFile (m_aFile, m_sExpected, StandardCharsets.UTF_8);
+      final ScpFile aScpFile = ScpFile.forUnix (s_aSessionFactory, s_sScpPath, m_sRootDir, m_sFilename);
+      try (ScpFileInputStream aIS = aScpFile.getInputStream ())
       {
-        final String actual = StreamHelper.getAllBytesAsString (scpFileInputStream, StandardCharsets.UTF_8);
+        final String sActual = StreamHelper.getAllBytesAsString (aIS, StandardCharsets.UTF_8);
 
-        assertEquals (expected, actual);
+        assertEquals (m_sExpected, sActual);
       }
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed for " + filename, e);
-      fail (e.getMessage ());
+      LOGGER.error ("failed for " + m_sFilename, ex);
+      fail (ex.getMessage ());
     }
   }
 
@@ -162,19 +162,19 @@ public final class ScpFileTest extends AbstractScpTestBase
   {
     try
     {
-      final ScpFile scpFile = ScpFile.forUnix (s_aSessionFactory, s_sScpPath, rootDir, filename);
-      try (ScpFileOutputStream outputStream = scpFile.getOutputStream (expected.length ()))
+      final ScpFile aScpFile = ScpFile.forUnix (s_aSessionFactory, s_sScpPath, m_sRootDir, m_sFilename);
+      try (ScpFileOutputStream aOS = aScpFile.getOutputStream (m_sExpected.length ()))
       {
-        StreamHelper.writeStream (outputStream, expected, StandardCharsets.UTF_8);
+        StreamHelper.writeStream (aOS, m_sExpected, StandardCharsets.UTF_8);
       }
 
-      final String actual = SimpleFileIO.getFileAsString (file, StandardCharsets.UTF_8);
-      assertEquals (expected, actual);
+      final String sActual = SimpleFileIO.getFileAsString (m_aFile, StandardCharsets.UTF_8);
+      assertEquals (m_sExpected, sActual);
     }
-    catch (final Exception e)
+    catch (final Exception ex)
     {
-      LOGGER.error ("failed for " + filename, e);
-      fail (e.getMessage ());
+      LOGGER.error ("failed for " + m_sFilename, ex);
+      fail (ex.getMessage ());
     }
   }
 }

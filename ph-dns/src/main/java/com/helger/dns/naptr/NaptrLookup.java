@@ -36,6 +36,7 @@ import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.builder.IBuilder;
 import com.helger.base.callback.CallbackList;
 import com.helger.base.enforce.ValueEnforcer;
@@ -220,6 +221,7 @@ public class NaptrLookup
    * @see #lookupResult()
    */
   @NonNull
+  @ReturnsMutableCopy
   public ICommonsList <NAPTRRecord> lookup ()
   {
     return lookupResult ().getRecords ();
@@ -687,6 +689,7 @@ public class NaptrLookup
     }
 
     @NonNull
+    @ReturnsMutableCopy
     public ICommonsList <NAPTRRecord> lookup ()
     {
       return build ().lookup ();

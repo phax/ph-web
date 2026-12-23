@@ -108,8 +108,8 @@ public class UserAgentElementList
   public boolean containsString (@Nullable final String sString)
   {
     for (final Object aObj : m_aList)
-      if (aObj instanceof final String s)
-        if (s.equals (sString))
+      if (aObj instanceof final String sElement)
+        if (sElement.equals (sString))
           return true;
     return false;
   }
@@ -120,12 +120,12 @@ public class UserAgentElementList
     int nIdx1 = -1;
     int nIdx = 0;
     for (final Object aObj : m_aList)
-      if (aObj instanceof final String s)
+      if (aObj instanceof final String sElement)
       {
         if (nIdx1 >= 0 && nIdx == nIdx1 + 1)
-          return s;
+          return sElement;
 
-        if (s.equals (sString))
+        if (sElement.equals (sString))
           nIdx1 = nIdx;
         nIdx++;
       }

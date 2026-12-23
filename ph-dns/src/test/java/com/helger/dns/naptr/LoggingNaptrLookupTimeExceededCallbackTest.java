@@ -30,7 +30,7 @@ import org.junit.Test;
  *
  * @author Philip Helger
  */
-public class LoggingNaptrLookupTimeExceededCallbackTest
+public final class LoggingNaptrLookupTimeExceededCallbackTest
 {
   @Test
   public void testConstructorNoStackTrace ()

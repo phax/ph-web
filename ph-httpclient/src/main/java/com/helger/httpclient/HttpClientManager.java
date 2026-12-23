@@ -27,6 +27,7 @@ import org.apache.hc.core5.http.protocol.HttpContext;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
@@ -36,6 +37,7 @@ import com.helger.base.io.stream.StreamHelper;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class HttpClientManager implements AutoCloseable
 {
   private CloseableHttpClient m_aHttpClient;

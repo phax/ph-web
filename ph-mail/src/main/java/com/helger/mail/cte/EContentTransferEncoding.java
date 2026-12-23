@@ -52,6 +52,7 @@ public enum EContentTransferEncoding implements IContentTransferEncoding
   _7BIT ("7bit")
   {
     @Override
+    @NonNull
     public IdentityByteArrayCodec createCodec ()
     {
       // Identity codec
@@ -67,6 +68,7 @@ public enum EContentTransferEncoding implements IContentTransferEncoding
   _8BIT ("8bit")
   {
     @Override
+    @NonNull
     public IdentityByteArrayCodec createCodec ()
     {
       // Identity codec
@@ -79,6 +81,7 @@ public enum EContentTransferEncoding implements IContentTransferEncoding
   BINARY ("binary")
   {
     @Override
+    @NonNull
     public IdentityByteArrayCodec createCodec ()
     {
       // Identity codec
@@ -88,6 +91,7 @@ public enum EContentTransferEncoding implements IContentTransferEncoding
   QUOTED_PRINTABLE ("quoted-printable")
   {
     @Override
+    @NonNull
     public QuotedPrintableCodec createCodec ()
     {
       return new QuotedPrintableCodec (RFC1522QCodec.getAllPrintableChars ());
@@ -96,6 +100,7 @@ public enum EContentTransferEncoding implements IContentTransferEncoding
   BASE64 ("base64")
   {
     @Override
+    @NonNull
     public Base64Codec createCodec ()
     {
       return new Base64Codec ();

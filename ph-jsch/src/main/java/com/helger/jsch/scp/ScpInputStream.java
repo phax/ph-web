@@ -25,9 +25,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.jsch.session.ISessionFactory;
 import com.jcraft.jsch.JSchException;
 
+@NotThreadSafe
 public class ScpInputStream extends InputStream
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ScpInputStream.class);

@@ -17,6 +17,7 @@
 package com.helger.xservlet.requesttrack;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.base.concurrent.SimpleReadWriteLock;
@@ -48,11 +49,16 @@ public final class RequestTrackerSettings
   public static final int DEFAULT_PARALLEL_RUNNING_REQUESTS_BARRIER = 60;
 
   private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+  @GuardedBy ("RW_LOCK")
   private static boolean s_bLRCheckEnabled = DEFAULT_LONG_RUNNING_CHECK_ENABLED;
+  @GuardedBy ("RW_LOCK")
   private static long s_nLRCheckMilliseconds = DEFAULT_LONG_RUNNING_REQUESTS_CHECK_INTERVAL_MILLISECONDS;
+  @GuardedBy ("RW_LOCK")
   private static long s_nLRMinDurationMilliseconds = DEFAULT_LONG_RUNNING_NOTIFICATION_MILLISECONDS;
 
+  @GuardedBy ("RW_LOCK")
   private static boolean s_bPRCheckEnabled = DEFAULT_PARALLEL_RUNNING_REQUESTS_CHECK_ENABLED;
+  @GuardedBy ("RW_LOCK")
   private static int s_nParallelRunningRequestBarrier = DEFAULT_PARALLEL_RUNNING_REQUESTS_BARRIER;
 
   private RequestTrackerSettings ()

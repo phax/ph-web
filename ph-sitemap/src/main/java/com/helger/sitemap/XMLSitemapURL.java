@@ -104,15 +104,15 @@ public class XMLSitemapURL implements IHasLastModificationDateTime
   /**
    * Get the length of a single tag name in XML representation for open AND close together.
    *
-   * @param s
+   * @param sTagName
    *        The tag name without leading and trailing angle brackets
    * @return The length in chars in XML representation
    */
   @Nonnegative
-  private static int _getTagOutputLength (@NonNull final String s)
+  private static int _getTagOutputLength (@NonNull final String sTagName)
   {
     // length + "<" + ">" + "<" + "/>"
-    return s.length () * 2 + 5;
+    return sTagName.length () * 2 + 5;
   }
 
   @Nonnegative

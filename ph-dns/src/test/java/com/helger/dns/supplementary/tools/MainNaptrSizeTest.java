@@ -30,7 +30,7 @@ import org.xbill.DNS.Section;
 import org.xbill.DNS.SimpleResolver;
 import org.xbill.DNS.Type;
 
-public class MainNaptrSizeTest
+public final class MainNaptrSizeTest
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (MainNaptrSizeTest.class);
 

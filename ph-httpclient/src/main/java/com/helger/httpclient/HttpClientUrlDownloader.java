@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.base.url.IURLDownloader;
@@ -35,6 +36,7 @@ import com.helger.httpclient.response.ResponseHandlerByteArray;
  * @author Philip Helger
  * @since 10.4.1
  */
+@NotThreadSafe
 public class HttpClientUrlDownloader implements IURLDownloader
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (HttpClientUrlDownloader.class);

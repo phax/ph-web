@@ -19,6 +19,7 @@ package com.helger.smtp.data;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.base.io.iface.IHasInputStream;
 import com.helger.base.state.EChange;
 import com.helger.base.state.IClearable;
@@ -50,6 +51,7 @@ public interface IMutableEmailAttachmentList extends IEmailAttachmentList, IClea
    * @param aAttachment
    *        The attachment to be added. May not be <code>null</code>.
    */
+  @ChangeNextMajorRelease ("Return EChange")
   void addAttachment (@NonNull IEmailAttachment aAttachment);
 
   /**

@@ -18,6 +18,7 @@ package com.helger.xservlet.filter;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.timing.StopWatch;
 import com.helger.http.EHttpMethod;
 import com.helger.statistics.api.IMutableStatisticsHandlerKeyedTimer;
@@ -32,6 +33,7 @@ import com.helger.xservlet.AbstractXServlet;
  * @author Philip Helger
  * @since 9.0.0
  */
+@NotThreadSafe
 public final class XServletFilterTimer implements IXServletHighLevelFilter
 {
   private final IMutableStatisticsHandlerKeyedTimer m_aTimer;

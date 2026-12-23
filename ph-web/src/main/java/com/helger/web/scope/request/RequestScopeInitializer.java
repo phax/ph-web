@@ -24,6 +24,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.web.scope.IRequestWebScope;
 import com.helger.web.scope.mgr.WebScopeManager;
 import com.helger.web.scope.multipart.RequestWebScopeMultipart;
@@ -116,7 +117,7 @@ public final class RequestScopeInitializer implements AutoCloseable
       }
       // Wow...
       LOGGER.error ("The existing request scope is no longer valid - creating a new one: " +
-                    aExistingRequestScope.toString ());
+                    LogEscapeHelper.getEscaped (aExistingRequestScope.toString ()));
     }
     // No valid scope present
     // -> create a new scope

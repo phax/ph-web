@@ -19,6 +19,7 @@ package com.helger.web.servlets.scope;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.web.scope.mgr.WebScopeManager;
 
 import jakarta.servlet.ServletContextEvent;
@@ -32,6 +33,7 @@ import jakarta.servlet.http.HttpSessionListener;
  *
  * @author Philip Helger
  */
+@Immutable
 public class WebScopeListener implements ServletContextListener, HttpSessionListener
 {
   @OverridingMethodsMustInvokeSuper

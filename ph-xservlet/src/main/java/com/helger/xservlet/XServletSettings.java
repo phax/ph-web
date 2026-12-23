@@ -19,6 +19,8 @@ package com.helger.xservlet;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.clone.ICloneable;
 import com.helger.base.enforce.ValueEnforcer;
@@ -40,6 +42,8 @@ import com.helger.url.ReadOnlyURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
+@ChangeNextMajorRelease ("Add a read-only IXServletSettings interface and use IGenericImplTrait for the fluent setters")
 public class XServletSettings implements ICloneable <XServletSettings>
 {
   public static final EHttpReferrerPolicy DEFAULT_HTTP_REFERRER_POLICY = EHttpReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN;

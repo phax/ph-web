@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsArrayList;
@@ -56,6 +57,7 @@ public class MailTransportError
   }
 
   @NonNull
+  @ReturnsMutableCopy
   public ICommonsList <MailSendDetails> getAllDetails ()
   {
     return m_aDetails.getClone ();

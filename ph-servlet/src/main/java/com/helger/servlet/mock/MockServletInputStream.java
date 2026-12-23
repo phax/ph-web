@@ -21,6 +21,8 @@ import java.io.InputStream;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
 import com.helger.servlet.io.AbstractServletInputStream;
@@ -33,6 +35,7 @@ import jakarta.servlet.ServletInputStream;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class MockServletInputStream extends AbstractServletInputStream
 {
   private final InputStream m_aIS;
@@ -42,7 +45,7 @@ public class MockServletInputStream extends AbstractServletInputStream
     this (new NonBlockingByteArrayInputStream (aContent));
   }
 
-  public MockServletInputStream (@NonNull final InputStream aBaseIS)
+  public MockServletInputStream (@NonNull @WillCloseWhenClosed final InputStream aBaseIS)
   {
     m_aIS = ValueEnforcer.notNull (aBaseIS, "BaseInputStream");
   }

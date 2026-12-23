@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillNotClose;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.enforce.ValueEnforcer;
@@ -48,19 +49,19 @@ public class InputStreamDataSource implements IExtendedDataSource, IHasInputStre
   private final String m_sContentType;
   private final boolean m_bReadMultiple;
 
-  public InputStreamDataSource (@NonNull final InputStream aIS, @NonNull final String sName)
+  public InputStreamDataSource (@NonNull @WillNotClose final InputStream aIS, @NonNull final String sName)
   {
     this (aIS, sName, (String) null, DEFAULT_READ_MULTIPLE);
   }
 
-  public InputStreamDataSource (@NonNull final InputStream aIS,
+  public InputStreamDataSource (@NonNull @WillNotClose final InputStream aIS,
                                 @NonNull final String sName,
                                 final boolean bReadMultiple)
   {
     this (aIS, sName, (String) null, bReadMultiple);
   }
 
-  public InputStreamDataSource (@NonNull final InputStream aIS,
+  public InputStreamDataSource (@NonNull @WillNotClose final InputStream aIS,
                                 @NonNull final String sName,
                                 @Nullable final IMimeType aContentType,
                                 final boolean bReadMultiple)
@@ -68,21 +69,21 @@ public class InputStreamDataSource implements IExtendedDataSource, IHasInputStre
     this (aIS, sName, aContentType == null ? null : aContentType.getAsString (), bReadMultiple);
   }
 
-  public InputStreamDataSource (@NonNull final InputStream aIS,
+  public InputStreamDataSource (@NonNull @WillNotClose final InputStream aIS,
                                 @NonNull final String sName,
                                 @Nullable final IMimeType aContentType)
   {
     this (aIS, sName, aContentType == null ? null : aContentType.getAsString (), DEFAULT_READ_MULTIPLE);
   }
 
-  public InputStreamDataSource (@NonNull final InputStream aIS,
+  public InputStreamDataSource (@NonNull @WillNotClose final InputStream aIS,
                                 @NonNull final String sName,
                                 @Nullable final String sContentType)
   {
     this (aIS, sName, sContentType, DEFAULT_READ_MULTIPLE);
   }
 
-  public InputStreamDataSource (@NonNull final InputStream aIS,
+  public InputStreamDataSource (@NonNull @WillNotClose final InputStream aIS,
                                 @NonNull final String sName,
                                 @Nullable final String sContentType,
                                 final boolean bReadMultiple)

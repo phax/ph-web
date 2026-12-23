@@ -19,6 +19,7 @@ package com.helger.servlet.logging;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.collection.commons.ICommonsMap;
 import com.helger.http.header.HttpHeaderMap;
 import com.helger.json.IJsonObject;
@@ -67,6 +68,7 @@ final class LoggingRequest
   }
 
   @Nullable
+  @ReturnsMutableObject
   public ICommonsMap <String, String> getParams ()
   {
     return m_aParams;

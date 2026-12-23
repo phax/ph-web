@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.jsch.session.ISessionFactory;
 import com.jcraft.jsch.JSchException;
 
@@ -33,6 +34,7 @@ import com.jcraft.jsch.JSchException;
  *
  * @author ltheisen
  */
+@NotThreadSafe
 public class ScpOutputStream extends OutputStream
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ScpOutputStream.class);
@@ -64,15 +66,15 @@ public class ScpOutputStream extends OutputStream
     m_aOS = null;
   }
 
-  public void putNextEntry (final String name) throws IOException
+  public void putNextEntry (final String sName) throws IOException
   {
-    m_aConnection.putNextEntry (ScpEntry.newDirectory (name));
+    m_aConnection.putNextEntry (ScpEntry.newDirectory (sName));
     m_aOS = m_aConnection.getCurrentOuputStream ();
   }
 
-  public void putNextEntry (final String name, final long size) throws IOException
+  public void putNextEntry (final String sName, final long nSize) throws IOException
   {
-    m_aConnection.putNextEntry (ScpEntry.newFile (name, size));
+    m_aConnection.putNextEntry (ScpEntry.newFile (sName, nSize));
     m_aOS = m_aConnection.getCurrentOuputStream ();
   }
 
@@ -83,11 +85,11 @@ public class ScpOutputStream extends OutputStream
   }
 
   @Override
-  public void write (final int b) throws IOException
+  public void write (final int nByte) throws IOException
   {
     if (m_aOS == null)
       throw new IllegalStateException ("no current entry, cannot write");
-    m_aOS.write (b);
+    m_aOS.write (nByte);
   }
 
   @Override

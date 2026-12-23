@@ -18,6 +18,7 @@ package com.helger.smtp.transport.listener;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.callback.ICallback;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -29,6 +30,7 @@ import jakarta.mail.event.ConnectionListener;
  *
  * @author Philip Helger
  */
+@Immutable
 public class DoNothingConnectionListener implements ConnectionListener, ICallback
 {
   public void opened (@NonNull final ConnectionEvent aEvent)
